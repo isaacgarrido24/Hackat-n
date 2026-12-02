@@ -36,4 +36,5 @@ Ver `.claude/memory/glosario.md`.
 - 2026-12-02 · US-1 · Ningún test comprueba que `activa` no se expone ni la forma exacta `{id, nombre, capacidad}`; añadir un test (vía probador) · hallazgo baja 2 del revisor · corregir más adelante
 
 ## Lecciones
+- 2026-12-02 · US-1 · El implementador cerró sin escribir el contrato (`contrato-<id>.md`) ni su resumen (`impl-<id>.md`) y hubo que pedírselos; su ejemplo de contrato además no coincidía con la semilla (ST-01/10 en vez de ST-08/16) · el orquestador comprueba que existen las salidas prometidas y contrasta los ejemplos con la semilla · absorbido por el orquestador
 - <qué falló, qué cambiamos, qué agente lo absorbió>
