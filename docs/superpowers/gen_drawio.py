@@ -361,6 +361,59 @@ r.node("card", 1150, 630, 750, 240,
        "<b>push / PR / merge</b> ya piden confirmación en settings.json; fusiona otra persona")
 r.cells[-1] = r.cells[-1].replace(ST["card"], ST["card"] + "fillColor=#ffe6cc;strokeColor=#d79b00;")
 
+
+# ───────────────────────── Página 4: qué varía por épica ─────────────────────────
+v = Page("4 · Qué varía por épica", "p4")
+v.node("title", 20, 5, 1800, 40, "El flujo es el mismo para todas las épicas; esto es lo que cambia en cada una")
+v.node("note", 20, 45, 1880, 30,
+       "Los rótulos de las páginas 1–3 usan E2 como ejemplo. Toda épica pasa por <b>/epica</b> y cada historia por <b>/historia</b>; "
+       "los cambios de requisitos entran por <b>/cambio</b>.")
+COLS = [("Épica", 170), ("Comando", 110), ("Formato de la épica", 330), ("Particularidad", 400),
+        ("Efecto en el flujo", 470), ("Historias aprox.", 120), ("Depende de", 260)]
+ROWS = [
+    ("haiku", ["<b>E0</b> Contexto", "/epica", "Texto, tablas de roles y usuarios, glosario, RNF",
+               "Sin reglas numeradas ni ejemplos", "<b>No genera historias</b>: alimenta glosario.md y la base común (§7.7)", "0", "—"]),
+    ("sonnet", ["<b>E1</b> Estaciones y flota · S", "/epica", "Tabla de reglas <b>sin columna de código</b> · tabla de ejemplos · datos semilla",
+                "Fuente de verdad de estaciones y flota; solo un 404 como error", "Primera historia incluye <b>seed E0+E1</b>; los CA comprueban cifras (docks, semáforo), no errores", "4", "—"]),
+    ("sonnet", ["<b>E2</b> Préstamo y devolución · M", "/epica", "Tabla de reglas con códigos · 15 ejemplos con reloj 1-dic 09:10",
+                "<b>Orden de validación</b> obligatorio · proceso de mantenimiento con reloj", "CA de «dos fallos a la vez»; historia para el endpoint de mantenimiento; R3 se mueve a E3", "5", "E1 · R3 → E3"]),
+    ("sonnet", ["<b>E3</b> Tarifas y bonos · M", "/epica", "Tablas de tarifa y bono · reglas con códigos · ejemplos",
+                "Casi todo es <b>cálculo</b> (céntimos, redondeos, tope por día de devolución)", "Más tests de <b>dominio</b> (funciones puras) que de API; recibe USUARIO_BLOQUEADO de E2", "6", "E2 (minutos, excedido)"]),
+    ("sonnet", ["<b>E4</b> Incidencias y panel · M", "/epica", "Tablas de tipo/gravedad, reglas, KPI con fórmula · ejemplos",
+                "<b>Roles</b> OPERARIO y GESTOR · ciclo de vida · panel de KPI", "Usa el middleware de roles; el panel necesita datos de E2 y E3; R7 toca la tarifa de E3", "5", "E2, E3"]),
+    ("script", ["<b>E5</b> CSV · stretch", "/epica", "Reglas como <b>lista numerada</b> · <b>sin ejemplos</b>",
+                "Solo si sobra tiempo; no puntúa más", "extraer-reglas debe leer listas; el analista escribe los CA sin ejemplos de la épica", "1", "E3"]),
+    ("orq", ["<b>CR1</b> Zonas · M", "/cambio", "Tabla con columna «<b>Afecta a</b>» · ejemplos como <b>lista</b>",
+             "<b>Modifica</b> E1, E2 y E3 · nuevo estado FUERA_DE_ESTACION · orden de validación ampliado", "Lectores ×3 → impacto → G-CR → historias nuevas → /historia con changes MODIFIED (specs ya en main)", "4", "E1, E2, E3 en main"]),
+    ("orq", ["<b>CR2</b>", "/cambio", "Se publica el día 2 a las 18:15", "Desconocida", "Mismo camino que CR1; se descarga de la wiki", "?", "?"]),
+]
+FILL = {"haiku": "#d5e8d4", "sonnet": "#dae8fc", "script": "#f5f5f5", "orq": "#ffe6cc"}
+y0, hh, rh = 95, 36, 78
+x = 20
+for name, w in COLS:
+    v.node("card", x, y0, w, hh, f"<b>{name}</b>")
+    v.cells[-1] = v.cells[-1].replace(ST["card"], ST["card"] + "fillColor=#333333;fontColor=#ffffff;verticalAlign=middle;arcSize=0;")
+    x += w
+for i, (kind, vals) in enumerate(ROWS):
+    x, y = 20, y0 + hh + i * rh
+    for (name, w), val in zip(COLS, vals):
+        v.node("card", x, y, w, rh, val)
+        v.cells[-1] = v.cells[-1].replace(ST["card"], ST["card"] + f"fillColor={FILL[kind] if name == 'Épica' else '#ffffff'};strokeColor=#999999;verticalAlign=middle;arcSize=0;")
+        x += w
+yb = y0 + hh + len(ROWS) * rh + 25
+v.node("card", 20, yb, 920, 170,
+       "<font style='font-size:14px'><b>Comprobaciones antes del día 1</b></font><br><br>"
+       "1. <b>extraer-reglas.mjs</b> con las 7 épicas: tablas con código (E2–E4), sin código (E1), listas (E5, ejemplos de CR1).<br>"
+       "2. El <b>probador</b> necesita instrucciones para la historia de interfaz (tests de React), no solo Supertest.<br>"
+       "3. El <b>analista</b> debe mover reglas entre épicas cuando una depende de otra (E2 R3 → E3).")
+v.cells[-1] = v.cells[-1].replace(ST["card"], ST["card"] + "fillColor=#fff2cc;strokeColor=#d6b656;")
+v.node("card", 960, yb, 940, 170,
+       "<font style='font-size:14px'><b>Para el pitch</b></font><br><br>"
+       "Los ejemplos concretos (P-018, US-14) hacen el esquema legible, pero el sistema es una <b>plantilla</b>.<br>"
+       "Enseñad una ejecución real con <b>otra épica</b> (p. ej. E4) para demostrar que no está hecho a medida de E2.<br>"
+       "Total previsto: ~25 historias · ~23 h-persona · 50–125 $ de 200 $ (estimado, medir con la primera historia).")
+v.cells[-1] = v.cells[-1].replace(ST["card"], ST["card"] + "fillColor=#dae8fc;strokeColor=#6c8ebf;")
+
 with open(OUT, "w", encoding="utf-8") as f:
-    f.write('<mxfile host="app.diagrams.net" type="device">' + p.xml() + q.xml() + r.xml() + "</mxfile>\n")
+    f.write('<mxfile host="app.diagrams.net" type="device">' + p.xml() + q.xml() + r.xml() + v.xml() + "</mxfile>\n")
 print("ok", OUT)
