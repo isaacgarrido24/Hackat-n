@@ -1,6 +1,8 @@
 # Diseño del sistema de agentes · BiciCampus
 
-Estado: **borrador para aprobar por el equipo** · 2026-12-02
+Estado: **borrador para aprobar por el equipo** · 2026-12-02 · **actualizado con las épicas reales**
+(`docs/epicas/E0–E5.md` y `CR1.md`, commit `9dced97`). Los cambios por las épicas están en §1.1, §7.1, §7.7, §8,
+§10, §12, §14, §16 y §17.
 
 Las decisiones que tomé yo sin que el equipo las haya confirmado van marcadas **[propuesta]**.
 Lo que depende de comportamiento de Claude Code no probado aún va marcado **[verificar]**.
@@ -19,8 +21,31 @@ trazabilidad automática, que absorba CR1 y CR2 sin parchear código, y que sea 
 - Coste por historia medido y explicable en el pitch.
 - Cada una de las 4 personas diseña y prueba al menos un agente (criterio G).
 
+### 1.1 Lo que piden las épicas
+
+| Épica | Prioridad · tamaño | Reglas | Códigos de error | Endpoints | Depende de |
+|---|---|---|---|---|---|
+| **E0** Contexto | Info | RNF: SQLite + seed, `409/422 {code,message}`, reloj inyectable `Europe/Madrid`, céntimos, castellano, sin login (selector de usuario demo), sin mapa, sin IA | — | — | — |
+| **E1** Estaciones y flota | Alta · S | R1–R7 | (404 en estación inactiva) | `GET /estaciones`, `GET /estaciones/:id`, `GET /vehiculos?tipo&estacionId&soloDisponibles&bateriaMin` | — (es la fuente de los datos semilla) |
+| **E2** Préstamo y devolución | Crítica · M | R1–R12 | `FUERA_DE_SERVICIO` `VEHICULO_NO_DISPONIBLE` `USUARIO_BLOQUEADO` `PRESTAMO_ACTIVO` `BATERIA_INSUFICIENTE` `RESERVA_CADUCADA` `NO_ES_TITULAR` `ESTACION_NO_OPERATIVA` `ESTACION_LLENA` | `POST /vehiculos/:id/reservar`, `…/desbloquear`, `POST /prestamos/:id/devolver` + proceso de mantenimiento | E1; R3 necesita E3 R5 |
+| **E3** Tarifas, bonos, penalizaciones | Alta · M | R1–R9 | `FECHA_NO_PERMITIDA` `BONO_YA_ACTIVO` `NO_ES_TITULAR` | `POST /usuarios/:id/bonos`, "Mi cuenta" | E2 (minutos, excedido) |
+| **E4** Incidencias y panel | Media · M | R1–R11 + 5 KPI | `DESCRIPCION_INVALIDA` `TIPO_NO_APLICABLE` `INCIDENCIA_DUPLICADA` `LIMITE_INCIDENCIAS` `ROL_NO_AUTORIZADO` `TRANSICION_INVALIDA` | `POST /vehiculos/:id/incidencias`, `GET /incidencias`, cambio de estado, `GET /panel` | E2 (estado del vehículo), E3 (R7: viaje no se cobra) |
+| **E5** CSV (stretch) | Baja · S | 6 | `NO_ES_TITULAR` | `GET /usuarios/:id/viajes.csv` | E3 |
+| **CR1** Zonas y devolución libre | Crítica · M | C1–C8 | `DEVOLUCION_LIBRE_NO_PERMITIDA` `ZONA_PROHIBIDA` `DEVOLUCION_LIBRE_BLOQUEADA` + 3 existentes | `POST /zonas` (ruta supuesta: CR1 no la da), devolver con `{ zonaId }`, `POST /vehiculos/:id/recoger` | E1 R2–R3, R5 · E2 R2, R8–R10 · E3 R3–R4 |
+
+**Lo que cambia respecto al diseño original:**
+1. Cada épica trae una tabla **"Ejemplos para los tests de aceptación"** con reloj fijado (martes 1-dic-2026, 09:10)
+   y resultados exactos. Son la mejor materia prima del proyecto: **cada fila es un criterio de aceptación y un test**.
+2. Las reglas **ya vienen numeradas** (`R1…`, `C1…`) y los códigos están en tablas: un script los extrae sin modelo.
+3. Las épicas se encadenan (E2 ↔ E3 ↔ E4 y CR1 toca tres épicas). Una persona por épica (plan 3) chocaría en
+   `Prestamo` y en el estado del vehículo: **refuerza el plan 1**.
+4. Hay decisiones transversales que las épicas no fijan (qué código HTTP lleva cada error, cómo se elige usuario,
+   cómo se dispara el mantenimiento): las fija la base común (§7.7) **antes** de la primera historia.
+5. **CR1 ya está en el repo** aunque la wiki lo anuncia para el día 2 a las 17:45 (§17).
+
 ### No objetivos
 - IA dentro del producto (prohibido por las reglas).
+- Mapa, GPS, tiempo real, login, pasarela de pago (fuera de alcance según E0–E3).
 - Autonomía total: las puertas humanas son parte del diseño, no un estorbo.
 - Cubrir E5 si no da tiempo.
 
@@ -40,7 +65,7 @@ trazabilidad automática, que absorba CR1 y CR2 sin parchear código, y que sea 
 | Stack fijo, puertos 3001/5173, errores `{ code, message }` con los códigos de la épica, reloj inyectable | `hints/stack-y-estandares.md` | El probador puede fijar firmas antes del código |
 | Test con id en el nombre: `it('[US-12] CA2 …')` | idem | Base del script de trazabilidad |
 | 50 $ por persona, sin recarga; el hook avisa a partir del 90 % | `hints/modelos-y-presupuesto.md`, `budget.js` | Haiku para lo mecánico, Opus una sola vez |
-| Épicas reales aún no publicadas | wiki da 404 | El diseño no puede depender del contenido de las épicas |
+| E0–E5 y CR1 ya están en `docs/epicas/` (commit `9dced97`); CR2 se publica el día 2 a las 18:15 | repo | `/epica` lee del repo; solo `/cambio CR2` descargará de la wiki |
 
 ## 3. Enfoques considerados
 
@@ -70,7 +95,7 @@ paralelo. El equipo aún no lo ha elegido.
      │ /epica E1                         │ /historia US-7                     │ /cambio CR1
      │ (sesión principal)                │ (sesión principal = orquestador)   │ (sesión principal)
      │                                   │                                    │
-     │  WebFetch → docs/epicas/E1.md     │  [G2] spec OpenSpec (skill propose)│  WebFetch → docs/epicas/CR1.md
+     │  docs/epicas/E1.md (ya en el repo)│  [G2] spec OpenSpec (skill propose)│  docs/epicas/CR1.md (ya en repo)
      │  [G0] humano compara con la wiki  │  probador   → tests en rojo        │  lector×3 en paralelo (Haiku)
      │  analista → docs/historias/*.md   │  implementador → código            │     specs · tests · código
      │  [G1] humano aprueba historias    │  revisor ⇄ implementador (máx. 2)  │  síntesis → docs/cambios/CR1-impacto.md
@@ -95,8 +120,8 @@ Reglas transversales:
 
 | Artefacto | Ruta | Lo escribe | Id |
 |---|---|---|---|
-| Épica íntegra | `docs/epicas/E1.md` | sesión principal (WebFetch) | `E1` |
-| Índice de reglas y códigos de error | `docs/epicas/E1-reglas.md` | analista | `E1-R5` (`BATERIA_INSUFICIENTE`) |
+| Épica íntegra | `docs/epicas/E1.md` | ya en el repo (CR2: descarga en `/cambio`) | `E1` |
+| Índice de reglas, códigos y ejemplos | `docs/epicas/indice-reglas.md` | script `extraer-reglas.mjs` (0 tokens) | regla `E2-R5` (`BATERIA_INSUFICIENTE`), ejemplo `E2-EJ «Batería»` |
 | Historia | `docs/historias/US-7.md` (espejo del issue) | analista | `US-7`, criterios `CA1…` |
 | Change OpenSpec | `openspec/changes/us-7-<slug>/` | skill `openspec-propose` | nombre del change |
 | Contrato de interfaz | `openspec/changes/us-7-*/design.md` § Interfaz | skill propose + humano en G2 | — |
@@ -149,11 +174,21 @@ NOTAS: <máx. 5 líneas>
 ```
 
 ### 7.1 `analista` · Sonnet
-- **Entrada:** `docs/epicas/E0.md`, `docs/epicas/En.md`, `.claude/memory/glosario.md`.
-- **Salida:** `docs/epicas/En-reglas.md` (cada regla y código de error con id), `docs/historias/US-*.md` con la plantilla de `.github/ISSUE_TEMPLATE/historia-usuario.md`, Gherkin, reglas cubiertas, estimación S/M/L y dependencias propuestas.
-- **Herramientas:** `Read, Grep, Glob, Write` (solo bajo `docs/historias/` y `docs/epicas/*-reglas.md`, por hook).
-- **Nunca:** inventar reglas que no estén en la épica; si algo es ambiguo, lo lista en `NOTAS` como pregunta para G1.
-- **Hecho cuando:** cada regla de `En-reglas.md` está cubierta por al menos un criterio.
+- **Entrada:** `docs/epicas/E0.md`, `docs/epicas/En.md`, `docs/epicas/indice-reglas.md`, `.claude/memory/glosario.md`.
+- **Salida:** `docs/historias/En-xx.md` con la plantilla de `.github/ISSUE_TEMPLATE/historia-usuario.md`, Gherkin, reglas cubiertas, estimación S/M/L y dependencias propuestas.
+- **Herramientas:** `Read, Grep, Glob, Write` (solo bajo `docs/historias/`, por hook).
+- **Cómo escribe los CA** (las épicas traen ejemplos con resultados exactos):
+  1. **Cada fila de "Ejemplos para los tests de aceptación" es un CA**, con sus datos literales y la referencia
+     `(E2-EJ «Batería»)`. Ejemplo: *Dado el reloj en 2026-12-01 09:10 y P-018 con batería 19 %, cuando u1 lo desbloquea,
+     entonces recibe 409 `BATERIA_INSUFICIENTE`*.
+  2. Cada regla con código de error que no tenga fila de ejemplo recibe un CA propio con datos semilla.
+  3. Si una regla define **orden de validación** (E2: "la primera según el orden de la tabla"; CR1: orden de devolución),
+     hay un CA que provoca dos fallos a la vez y comprueba que gana el primero.
+  4. Si una regla necesita otra épica (E2 R3 `USUARIO_BLOQUEADO` necesita E3 R5), el CA va en la historia de la épica
+     que la hace posible y la historia lleva `Depende de`.
+  5. Respeta "Fuera de alcance" de cada épica; no inventa reglas. Ambigüedades → `NOTAS` para G1.
+- **Tamaño de historia:** un endpoint o un cálculo; máximo ~6 CA. Una historia de interfaz por épica, aparte.
+- **Hecho cuando:** cada regla y cada fila de ejemplo de `indice-reglas.md` para esa épica está en algún CA.
 
 ### 7.2 `probador` · Sonnet
 - **Entrada:** `docs/historias/US-n.md`, `openspec/changes/us-n-*/` (specs y § Interfaz de `design.md`).
@@ -203,6 +238,23 @@ El probador escribe tests antes del código; si la base no está fijada, cada hi
 - **Capa de cada test:** cada CA se prueba **por la API con Supertest** (los códigos de error son contrato HTTP);
   los límites finos de una regla, además, con tests del dominio.
 
+**Decisiones que las épicas dejan abiertas y fija la base común [propuesta → registrar en `decisiones.md`]:**
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| Prefijo | Todo bajo `/api` (`GET /api/estaciones`); las épicas omiten el prefijo | hint de stack |
+| Usuario actual | Cabecera `X-Usuario-Id: u1…u5`; la web la pone desde el selector "Usuario de demo" | E0: sin login |
+| Roles | `OPERARIO` (u4) y `GESTOR` (u5) se comprueban con un middleware `requiereRol` | E4 R8, panel, CR1 C1/C7 |
+| Reloj | `createApp({ db, now })`; en tests, `now` por defecto **2026-12-01T09:10 Europe/Madrid** | todos los ejemplos usan ese reloj |
+| Zona horaria | Fechas en UTC en BD; día natural, horario 07–22 y tope diario se calculan en `Europe/Madrid` | E0, E2 R1, E3 R3 |
+| Mantenimiento | `POST /api/mantenimiento/ejecutar`: caduca reservas (E2 R6) y marca excedidos (E2 R12) con el reloj inyectado | E2 R12: "endpoint o tarea, sin cron" |
+| zod frente a códigos de la épica | zod solo valida **forma** (tipos, campos presentes). Las restricciones con código propio (`descripcion` 5–200 → `DESCRIPCION_INVALIDA`, `desde` pasado → `FECHA_NO_PERMITIDA`) las comprueba el dominio. Si zod las valida antes, devuelve `VALIDACION` y rompe el contrato | E4 R1, E3 R6 |
+| Dinero | Enteros en céntimos; formato `2,00 €` solo en la web | E0 |
+| Códigos HTTP | `422`: datos inválidos (`DESCRIPCION_INVALIDA`, `FECHA_NO_PERMITIDA`, `TIPO_NO_APLICABLE`) · `409`: el resto de errores de negocio · `404`: recurso inexistente o estación inactiva (E1) · validación zod genérica (tipos, campos que faltan): `422 VALIDACION` · `ROL_NO_AUTORIZADO`: **409** para cumplir E0 al pie de la letra, aunque lo natural sería 403 (preguntar a un coach) | E0 dice "409 o 422" sin repartir; hay que fijarlo **una vez** o cada historia lo decide distinto |
+| Orden de reglas | Cada operación es una **lista ordenada de validadores** (`[horario, disponible, bloqueado, activo, bateria, caducada]`); gana el primero que falla | E2 exige orden; CR1 añade validadores en medio |
+| Estado del vehículo | Enum en un solo módulo (`domain/vehiculo.ts`); R2/R3 de E1 se calculan desde ahí | CR1 añade `FUERA_DE_ESTACION` |
+| Datos semilla | `apps/api/src/db/seed/{e0,e1,e3,e4}.ts`; cada épica añade los suyos en su primera historia | E1 es fuente de verdad de estaciones y flota |
+
 ### 7.6 `lector` · Haiku
 - **Entrada:** `docs/epicas/CRn.md` y un área (`specs`, `tests` o `codigo`).
 - **Salida:** `docs/cambios/CRn-impacto-<area>.md`: lista `ruta:línea · qué dice hoy · por qué le afecta el CR`. Sin propuestas de solución.
@@ -238,12 +290,12 @@ su informe lo escribe el orquestador.
 En `.claude/commands/`. Las puertas usan `AskUserQuestion`; la persona responde y el escribano anota quién y cuándo.
 
 ### `/epica <ID>`
-1. `WebFetch` de `…/epicas/<ID>.md` pidiendo el texto íntegro → `docs/epicas/<ID>.md`.
-   **[verificar día 1]** si el repositorio que publica la wiki es público, `gh api repos/<dueño>/<repo>/contents/epicas/<ID>.md`
-   (pide confirmación) da el fichero exacto; es mejor que `WebFetch`, que pasa el texto por un modelo.
-2. `analista` → `docs/epicas/<ID>-reglas.md` primero.
-3. **G0:** la persona abre la versión HTML de la wiki y busca **cada código de error y cada número** de `<ID>-reglas.md`
-   (y al revés: ningún código de la wiki falta en la lista). Es una comprobación concreta, no "leer si se parece".
+1. La épica ya está en `docs/epicas/<ID>.md` (E0–E5 y CR1). Solo si falta (CR2) se descarga de la wiki
+   (`gh api` si el repo de la wiki es público; si no, `WebFetch` pidiendo el texto íntegro).
+2. `npm run reglas` (`packages/tools/extraer-reglas.mjs`, 0 tokens) lee las tablas de reglas, códigos y ejemplos de
+   todas las épicas y genera `docs/epicas/indice-reglas.md`.
+3. **G0 (una vez por fichero):** la persona compara cada código de error y número de `indice-reglas.md` con la versión
+   HTML de la wiki. Para E0–E5 y CR1 basta con hacerlo una vez ahora, porque las subió un compañero.
 4. `analista` → historias.
 5. **G1:** la persona revisa `docs/historias/`, corrige, aprueba. Ajusta prioridades y estimaciones (fase de planificación).
 6. `npm run historias:publicar -- <ID>` → issues con `estado:listo`, `prioridad:*`, `estimacion:*`, dependencias. Commit `<ID>: historias`.
@@ -266,7 +318,7 @@ En `.claude/commands/`. Las puertas usan `AskUserQuestion`; la persona responde 
    Si dos ramas archivan sobre la misma spec, resuelve el conflicto quien fusiona en segundo lugar.
 
 ### `/cambio <CRn>`
-1. `WebFetch` → `docs/epicas/CRn.md`; G0.
+1. CR1 ya está en `docs/epicas/CR1.md`; CR2 se descarga como en `/epica`. `npm run reglas`; G0.
 2. 3 × `lector` en paralelo → síntesis `docs/cambios/CRn-impacto.md`: specs, tests y ficheros afectados, historias tocadas, estimación.
 3. **G-CR:** el equipo aprueba el alcance.
 4. `analista` → **historias nuevas** `[US-n] [CR1] …`, nunca reabre las cerradas. Cada CA nuevo dice `Sustituye a US-14 CA2`,
@@ -297,7 +349,8 @@ Tabla de la pizarra: historias por estado y persona, bloqueos, coste acumulado.
 **Script `packages/tools/trazabilidad.mjs`** (`npm run traza`, sin IA, 0 tokens) **[propuesta de ubicación]**:
 - Cada `CAk` de `docs/historias/US-n.md` tiene un `Scenario` `[US-n] CAk` en `openspec/` y un test `[US-n] CAk`.
 - Los CA marcados `Sustituido por …` no exigen test; el que los sustituye sí.
-- Cada código de error de `docs/epicas/*-reglas.md` aparece en una spec y en un test.
+- Cada código de error de `docs/epicas/indice-reglas.md` aparece en una spec y en un test.
+- Cada fila de ejemplo de las épicas (`E2-EJ «Batería»`) está citada en algún CA.
 - Genera `docs/evidencias/trazabilidad-auto.md` (tabla épica → regla → historia → CA → spec → test → commit).
 - **Dos modos [propuesta]:** `--historia US-n` bloquea (código 1 si falta algo de esa historia) y se usa en `/historia`;
   sin argumentos solo informa de toda la épica (código 0), para no poner en rojo el CI con épicas a medias.
@@ -308,7 +361,7 @@ Tabla de la pizarra: historias por estado y persona, bloqueos, coste acumulado.
 El coste sale de `budget.js report`: la fila más reciente es la sesión actual. **[verificar]** que `total_cost_usd` incluye a los subagentes y que una sesión nueva de `claude` genera un `session_id` nuevo (por eso §4 pide sesión nueva por historia).
 
 **Cómo probamos el sistema (antes del día 1):**
-- `docs/pruebas/epica-falsa.md`: épica inventada pequeña para ensayar `/epica` y `/historia` de punta a punta.
+- **Ensayo con E1 real** en una rama desechable (`ensayo-e1`): `/epica E1` y `/historia` de la primera historia de punta a punta. Ya no hace falta épica falsa. Se borra la rama y se repite de verdad el día 1.
 - **Bugs sembrados:** rama con 5 fallos conocidos (off-by-one en 20 %, código de error equivocado, sin validación zod…). Se mide cuántos detecta el revisor. Resultado en evidencias.
 - **Prueba del hook:** pedir al implementador que modifique un test; debe quedar bloqueado.
 
@@ -328,9 +381,43 @@ El coste sale de `budget.js report`: la fila más reciente es la sesión actual.
 | P3 | `implementador`, `proteger-tests.js`, scaffolding | base común (§7.7): app, BD, errores, helper de tests |
 | P4 | `revisor`, `escribano`, `/historia`, `/estado`, script `estado`, registro | prueba de bugs sembrados, evidencias |
 
-Calendario: día 0 agentes contra la épica falsa · día 1 tarde US-1 de punta a punta y coste medido · día 2 una épica por persona (P4 revisa y empieza E4), CR1/CR2 a las 17:45/18:15 · día 3 cierre, auditoría Opus, evidencias, congelación 17:30.
+### Tamaño del trabajo (estimación para planificar; las historias reales las escribe el analista)
 
-Presupuesto por persona: ~5 $ preparación, ~8 $ primera historia, ~20 $ día 2, ~8 $ CR, ~6 $ cierre, ~3 $ reserva. Recalibrar con el coste real de US-1.
+| Épica | Historias aprox. | Corte orientativo |
+|---|---|---|
+| E1 (S) | 4 | listado con semáforo (R1–R4, R7) + **seed E0/E1** · ficha de estación y 404 · búsqueda con filtros y batería baja (R5–R7) · pantalla catálogo + selector de usuario |
+| E2 (M) | 5 | reservar (R1–R6, orden) · desbloquear y crear préstamo `BC-XXXX` · devolver (R7–R11) · mantenimiento: caducidad y excedido (R6, R12) · pantalla de préstamo |
+| E3 (M) | 6 | tarifa estándar · bonos aplicados (R2) · tope diario y recargo (R3–R4) · penalización y `USUARIO_BLOQUEADO` (R5 + E2 R3) · contratar bono (R6–R8) · Mi cuenta (R9) |
+| E4 (M) | 5 | reportar (R1–R4, R6) · efectos de grave (R5, R7) · cola y transiciones del operario (R8–R11) · panel de KPI · pantallas |
+| CR1 | 4 | zonas (C1) · devolución libre (C2, C3, C5, C6 + orden) · `FUERA_DE_ESTACION` en catálogo (C4, C8) · recoger (C7) |
+| CR2 | ? | se conoce el día 2 a las 18:15 |
+| E5 | 1 | solo si sobra |
+
+**~25 historias × 40–70 min ≈ 23 horas-persona ≈ 6 h de `/historia` por persona**, y **~25 × 2–5 $ ≈ 50–125 $ de los
+200 $** del equipo. Cabe, pero sin holgura para rehacer: el orden E1 → E2 → E3 → E4 que pide E0 es obligatorio en la práctica.
+
+### Orden y paralelismo
+
+```
+E1 seed+listado ─▶ E1 resto ─▶ E2 reservar/desbloquear ─▶ E2 devolver ─┬─▶ E3 (tarifas → bonos → tope → penalización)
+                                                                       ├─▶ E4 (reportar → efectos → cola → panel)
+                                                                       └─▶ E2 mantenimiento
+```
+Hasta tener E2 devolver en `main` el trabajo es casi secuencial: es donde más ayuda el plan 1.
+
+### Calendario con las épicas reales
+
+| Momento | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|
+| Día 0 | `analista`, `/epica`, `extraer-reglas` | `probador`, `config.yaml`, trazabilidad | **base común (§7.7)**, hooks | `revisor`, `escribano`, `/historia`, `estado` |
+| Día 1 tarde | `/epica E1` y `/epica E2` → G1 en equipo | `/historia` **E1 seed+listado** (primera historia, todos miran) | apoya y ajusta la base | revisa y mide coste |
+| Día 2 mañana | E1 resto | E2 reservar/desbloquear | E2 devolver | revisa PRs; `/epica E3`, `/epica E4` |
+| Día 2 tarde | E3 | E3 | E2 mantenimiento → E4 | E4 |
+| Día 2 17:45 | `/cambio CR1` (impacto) | sigue | sigue | revisa |
+| Día 2 18:15 | `/cambio CR2` | | | stakeholders 18:45 |
+| Día 3 | historias de CR1/CR2 | resto E3 | resto E4 | auditoría Opus, evidencias; congelación 17:30 |
+
+Presupuesto por persona: ~5 $ preparación, ~8 $ primera historia, ~20 $ día 2, ~8 $ CR, ~6 $ cierre, ~3 $ reserva. Recalibrar con el coste real de la primera historia.
 
 ## 13. Evidencias que produce el sistema
 
@@ -356,12 +443,17 @@ Presupuesto por persona: ~5 $ preparación, ~8 $ primera historia, ~20 $ día 2,
 | Conflictos al archivar dos changes sobre la misma spec | ramas cortas desde `main` actualizado; resuelve quien fusiona segundo (es Markdown) |
 | Un CR modifica una spec que aún no está en `main` | fusionar primero la historia original (§8 `/cambio` paso 5) |
 | La sesión arranca en Opus por el `/model` guardado | regla 7: comprobar Sonnet en la statusline antes de `/historia` |
+| `Prestamo` crece con cada épica (E3 añade importes, E4 cobro 0, CR1 zona) | migraciones numeradas por historia; un solo módulo de dominio por entidad |
+| Errores de zona horaria y redondeo (`minutos` hacia arriba, `.5` hacia arriba, día natural) | ejemplos de E2/E3 como tests literales; reloj fijado en `Europe/Madrid` |
+| Cada historia decide su código HTTP | tabla de códigos en la base común (§7.7) |
+| CR1 visible antes de tiempo | §17 |
 
 ## 16. Recorrido de validación (2026-12-02)
 
-Recorrido en papel con un caso **inventado** (las épicas reales aún no están publicadas), construido con los ejemplos
-de los hints: *"No se puede desbloquear un patinete con batería < 20 % (`BATERIA_INSUFICIENTE`)"*. Cada fallo
-encontrado ya está corregido en las secciones citadas.
+Recorrido en papel con *"No se puede desbloquear un patinete con batería < 20 % (`BATERIA_INSUFICIENTE`)"*.
+Se hizo antes de tener las épicas, y **coincide con la regla real E2 R5** y sus ejemplos (P-018 con 19 % → error,
+P-017 con 20 % → 201). El CR del recorrido (umbral al 25 %) era inventado; el CR1 real se recorre en §17.
+Cada fallo encontrado ya está corregido en las secciones citadas.
 
 | Paso | Qué pasa | Fallo encontrado → corrección |
 |---|---|---|
@@ -392,5 +484,45 @@ precargada respeta el hook; (4) si el repo de la wiki es público para usar `gh 
 ## 15. Qué queda al implementador del sistema
 - Texto concreto de los prompts de cada agente y de los comandos.
 - Expresiones exactas de los hooks y del script de trazabilidad.
-- Contenido de la épica falsa y de los bugs sembrados.
+- Contenido de los bugs sembrados (sugerencia: P-017 con 20 % rechazado, `ESTACION_LLENA` sin comprobar, minutos redondeados hacia abajo, tope diario por día de inicio, falta zod en `bateriaMin`).
 - Detalle del formato de `registro.md`.
+
+## 16.1 Ambigüedades de las épicas que el analista debe llevar a G1
+
+Revisión del 2026-12-02 (Opus). No son errores del plan, sino huecos de las épicas; hay que decidirlos y anotarlos en `decisiones.md`:
+1. **Reserva caducada (E2 R6 y ejemplo «Caduca»):** tras el mantenimiento el vehículo está `DISPONIBLE`, así que por R2 el
+   desbloqueo debería funcionar, pero el ejemplo exige `RESERVA_CADUCADA`. Propuesta: **si la última reserva del usuario sobre ese vehículo está
+   `CADUCADA` y no ha hecho nada después**, devolver `RESERVA_CADUCADA`. Confirmar con un coach.
+2. **¿Caduca la reserva sin pasar por el mantenimiento?** A las 09:25 sin ejecutar mantenimiento, ¿la reserva de las 09:10
+   cuenta para `PRESTAMO_ACTIVO`? Propuesta: cada operación caduca primero las reservas vencidas con el reloj inyectado
+   (perezoso) y el endpoint de mantenimiento hace lo mismo en bloque.
+3. **Excedido en curso (E2 R12):** el mantenimiento lo marca, pero E3 R5 cuenta excesos "desde la hora del segundo exceso":
+   ¿la hora en que se marcó o la de las 4 h? Propuesta: `inicio + 4 h`.
+4. **E4 R7 con bono o tope:** si el viaje no se cobra, ¿cuenta para el tope diario? Propuesta: no (importe 0).
+
+## 17. CR1 ya está en el repo
+
+`docs/epicas/CR1.md` dice "Publicada el día 2 a las 17:45", pero ya está en `main`, y la pista `epicas.md` pide
+**no adelantarse a los cambios**. Además, el criterio D (10 %) puntúa *cómo absorbe el sistema el cambio*.
+
+**[propuesta]**
+1. Preguntad a un coach si es la versión oficial o una filtración. Si no es oficial, sacadlo de `main` hasta su hora.
+2. **No implementéis CR1 antes de tiempo** ni lo metáis en las historias de E1–E4. Si llega hecho, no hay adaptación que enseñar.
+3. Sí es legítimo que la base común sea extensible por diseño genérico (validadores en lista ordenada, enum de estado en un
+   solo módulo): eso ayuda también con CR2, que no conocemos.
+4. Usadlo para **ensayar `/cambio`** en una rama desechable, nunca en `main`.
+
+### Recorrido de `/cambio CR1` con el texto real
+
+| Paso | Qué saldría | Comprobación del diseño |
+|---|---|---|
+| Lectores (3 × Haiku) | specs: `catalogo` (E1 R2, R3, R5), `prestamos` (E2 R2, R8–R10), `tarifas` (E3 R3–R4) · tests: `[US-*]` de docks libres, disponibles, devolver, tope · código: `domain/vehiculo.ts` (enum), validadores de devolver, cálculo de tarifa | Funciona: cada área encuentra impacto distinto y en paralelo |
+| Síntesis | 4 historias nuevas: zonas (C1) · devolución libre (C2, C3, C5, C6 + orden) · `FUERA_DE_ESTACION` en catálogo (C4, C8) · recoger (C7) | Coincide con el tamaño estimado en §12 |
+| Analista | La devolución libre **no sustituye** CA antiguos: añade casos. Solo C4 cambia E1 R2–R3 (un vehículo fuera de estación no ocupa dock ni cuenta) | Hace falta poder **añadir** CA, no solo sustituir: el formato `Sustituye a` es opcional |
+| Changes | 4 changes con `ADDED` (zona, recoger) y `MODIFIED` (catálogo, devolver, tarifas) | MODIFIED exige que esas specs estén en `main`: CR1 solo se puede aplicar con E1–E3 fusionadas |
+| Orden de validación | CR1 fija 6 códigos en orden; dos son de E2 (`NO_ES_TITULAR` primero, `ESTACION_*` al final) | La lista ordenada de validadores de §7.7 lo absorbe insertando 3 validadores |
+| Tarifa | Recargo de 1,00 € que **no** cuenta para el tope ni tiene descuento: `recargoCent += 100` junto a los 500 de exceso | El modelo de E3 (`recargoCent` separado de `importeCent`) lo absorbe |
+| Coste estimado | 4 historias × 2–5 $ + análisis ~0,5 $ ≈ **9–21 $** y ~4 h-persona | No cabe en la hora previa a stakeholders: enseñad el informe de impacto y una historia |
+
+**Conclusión:** el diseño absorbe CR1 sin cambios de estructura. Dos ajustes, ya incluidos: el analista puede **añadir**
+CA a historias nuevas sin sustituir nada, y la base común tiene validadores ordenados y un único enum de estado.
