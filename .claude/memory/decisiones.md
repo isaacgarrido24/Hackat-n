@@ -31,5 +31,9 @@ Ver `.claude/memory/glosario.md`.
 - Excedido en curso (E2 R12 y E3 R5): ¿cuenta desde que se marca o desde inicio + 4 h?
 - Viaje no cobrado (E4 R7): ¿cuenta para el tope diario?
 
+## Pendientes de corregir
+- 2026-12-02 · US-1 · Spec `catalogo-estaciones`: la frase "No requiere cabecera X-Usuario-Id más allá de la validación general" es ambigua; reformularla (la ruta pasa por el middleware común) · hallazgo baja 1 del revisor (`docs/trabajo/revision-us-1-listar-estaciones.md`) · corregir más adelante, a decisión de una persona
+- 2026-12-02 · US-1 · Ningún test comprueba que `activa` no se expone ni la forma exacta `{id, nombre, capacidad}`; añadir un test (vía probador) · hallazgo baja 2 del revisor · corregir más adelante
+
 ## Lecciones
 - <qué falló, qué cambiamos, qué agente lo absorbió>
