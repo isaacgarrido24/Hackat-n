@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 866" width="1520" height="866" font-family="Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="#FFFFFF"/><defs>
+<marker id="09-entrega-m1F7A4A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A4A"/></marker>
+<marker id="09-entrega-m2E8B57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E8B57"/></marker>
+<marker id="09-entrega-m333" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+<marker id="09-entrega-m3B73B9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B73B9"/></marker>
+<marker id="09-entrega-mC0392B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker>
+</defs>
+<polyline id="09-entrega-n25" data-from="n24" data-to="n23" points="460.0,244.2 540.0,244.2" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#09-entrega-m3B73B9)"/>
+<polyline id="09-entrega-n27" data-from="n26" data-to="n23" points="460.0,340.8 540.0,340.8" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#09-entrega-m3B73B9)"/>
+<polyline id="09-entrega-n29" data-from="n28" data-to="n23" points="460.0,437.2 540.0,437.2" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#09-entrega-m3B73B9)"/>
+<polyline id="09-entrega-n31" data-from="n30" data-to="n23" points="460.0,533.8 540.0,533.8" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#09-entrega-m3B73B9)"/>
+<polyline id="09-entrega-n33" data-from="n23" data-to="n32" points="960.0,228.2 1060.0,228.2" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n35" data-from="n23" data-to="n34" points="960.0,292.5 1060.0,292.5" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n37" data-from="n23" data-to="n36" points="960.0,356.8 1060.0,356.8" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n39" data-from="n23" data-to="n38" points="960.0,421.2 1060.0,421.2" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n41" data-from="n23" data-to="n40" points="960.0,485.5 1060.0,485.5" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n43" data-from="n23" data-to="n42" points="960.0,549.8 1060.0,549.8" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#09-entrega-m2E8B57)"/>
+<polyline id="09-entrega-n45" data-from="n23" data-to="n44" points="750.0,582.0 750.0,630.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#09-entrega-m333)"/>
+<polyline id="09-entrega-n47" data-from="n44" data-to="n46" points="900.0,695.0 1060.0,695.0" fill="none" stroke="#1F7A4A" stroke-width="2" marker-end="url(#09-entrega-m1F7A4A)"/>
+<polyline id="09-entrega-n49" data-from="n44" data-to="n48" points="600.0,695.0 460.0,695.0" fill="none" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#09-entrega-mC0392B)"/>
+<text xml:space="preserve" x="40.0" y="41.4" font-size="24" fill="#14233A" text-anchor="start" font-weight="bold">Etapa 8 · Evidencias, archivo y main</text>
+<text xml:space="preserve" x="40.0" y="66.9" font-size="14" fill="#4A5667" text-anchor="start">Agente: escribano (Haiku) + skill openspec-archive-change + persona · puerta G4</text>
+<rect class="sh" x="40.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="116.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">0 Épica</text>
+<rect class="sh" x="200.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="276.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">1 Historias</text>
+<rect class="sh" x="360.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="436.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">2 Issues</text>
+<rect class="sh" x="520.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="596.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">3 Base común</text>
+<rect class="sh" x="680.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="756.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">4 Spec</text>
+<rect class="sh" x="840.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="916.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">5 Tests</text>
+<rect class="sh" x="1000.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="1076.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">6 Código</text>
+<rect class="sh" x="1160.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="1236.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">7 Revisión</text>
+<rect class="sh" x="1320.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.6"/>
+<text xml:space="preserve" x="1396.0" y="101.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">8 Entrega</text>
+<rect class="sh" x="40.0" y="124.0" width="160.0" height="26.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Ya existe en el repo</text>
+<rect class="sh" x="210.0" y="124.0" width="190.0" height="26.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="305.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Se crea al ejecutar</text>
+<rect class="sh" x="410.0" y="124.0" width="120.0" height="26.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="470.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Sonnet</text>
+<rect class="sh" x="540.0" y="124.0" width="110.0" height="26.0" rx="7" fill="#FFF6DB" stroke="#C39A1B" stroke-width="1.6"/>
+<text xml:space="preserve" x="595.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Haiku</text>
+<rect class="sh" x="660.0" y="124.0" width="200.0" height="26.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="760.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Orquestador / skill / script</text>
+<rect class="sh" x="870.0" y="124.0" width="150.0" height="26.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="945.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Puerta humana</text>
+<rect class="sh" x="1030.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="1115.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Error o vuelta atrás</text>
+<rect class="sh" x="1210.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="1295.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Hueco por decidir</text>
+<text xml:space="preserve" x="40.0" y="184.9" font-size="14" fill="#3B73B9" text-anchor="start" font-weight="bold">LEE</text>
+<text xml:space="preserve" x="540.0" y="184.9" font-size="14" fill="#2E8B57" text-anchor="start" font-weight="bold">QUIÉN LO HACE</text>
+<text xml:space="preserve" x="1060.0" y="184.9" font-size="14" fill="#3B73B9" text-anchor="start" font-weight="bold">ESCRIBE</text>
+<rect class="sh" x="540.0" y="196.0" width="420.0" height="386.0" rx="7" fill="#FFF6DB" stroke="#C39A1B" stroke-width="1.6"/>
+<text xml:space="preserve" x="550.0" y="276.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">escribano</text>
+<text xml:space="preserve" x="550.0" y="294.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">.claude/agents/escribano.md</text>
+<text xml:space="preserve" x="550.0" y="312.6" font-size="13" fill="#1B2430" text-anchor="start"></text>
+<text xml:space="preserve" x="550.0" y="330.6" font-size="13" fill="#1B2430" text-anchor="start">1. Registro, notas de versión y coste</text>
+<text xml:space="preserve" x="550.0" y="348.6" font-size="13" fill="#1B2430" text-anchor="start">2. Texto del PR con Closes #&lt;issue&gt;</text>
+<text xml:space="preserve" x="550.0" y="366.6" font-size="13" fill="#1B2430" text-anchor="start">3. Ejecuta packages/tools/trazabilidad.mjs</text>
+<text xml:space="preserve" x="550.0" y="384.6" font-size="13" fill="#1B2430" text-anchor="start">   (script sin IA)</text>
+<text xml:space="preserve" x="550.0" y="402.6" font-size="13" fill="#1B2430" text-anchor="start">4. Lo que no se sabe: «sin medir»</text>
+<text xml:space="preserve" x="550.0" y="420.6" font-size="13" fill="#1B2430" text-anchor="start"></text>
+<text xml:space="preserve" x="550.0" y="438.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Límite: el hook solo le deja escribir</text>
+<text xml:space="preserve" x="550.0" y="456.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">en docs/evidencias/</text>
+<text xml:space="preserve" x="550.0" y="474.6" font-size="13" fill="#1B2430" text-anchor="start"></text>
+<text xml:space="preserve" x="550.0" y="492.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Después, /ciclo archiva el change</text>
+<text xml:space="preserve" x="550.0" y="510.6" font-size="13" fill="#1B2430" text-anchor="start">skill openspec-archive-change</text>
+<rect class="sh" x="40.0" y="216.2" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="50.0" y="239.8" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/trabajo/revision-&lt;id&gt;.md</text>
+<text xml:space="preserve" x="50.0" y="257.8" font-size="13" fill="#1B2430" text-anchor="start">veredicto aceptado</text>
+<rect class="sh" x="40.0" y="312.8" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="50.0" y="336.3" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/trabajo/tests-&lt;id&gt;.md</text>
+<text xml:space="preserve" x="50.0" y="354.3" font-size="13" fill="#1B2430" text-anchor="start">criterio → test</text>
+<rect class="sh" x="40.0" y="409.2" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="50.0" y="432.8" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/trabajo/historias-E1.md</text>
+<text xml:space="preserve" x="50.0" y="450.8" font-size="13" fill="#1B2430" text-anchor="start">historia</text>
+<rect class="sh" x="40.0" y="505.8" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="529.3" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">node .claude/hooks/budget.js report</text>
+<text xml:space="preserve" x="50.0" y="547.3" font-size="13" fill="#1B2430" text-anchor="start">coste real</text>
+<rect class="sh" x="1060.0" y="200.2" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="223.7" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/evidencias/registro.md</text>
+<text xml:space="preserve" x="1070.0" y="241.7" font-size="13" fill="#1B2430" text-anchor="start">una fila por historia</text>
+<rect class="sh" x="1060.0" y="264.5" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="288.1" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/evidencias/notas-version.md + coste.md</text>
+<text xml:space="preserve" x="1070.0" y="306.1" font-size="13" fill="#1B2430" text-anchor="start">notas y coste</text>
+<rect class="sh" x="1060.0" y="328.8" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="352.4" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/evidencias/pr-&lt;id&gt;.md</text>
+<text xml:space="preserve" x="1070.0" y="370.4" font-size="13" fill="#1B2430" text-anchor="start">texto del PR</text>
+<rect class="sh" x="1060.0" y="393.2" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="416.7" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/evidencias/trazabilidad-auto.md</text>
+<text xml:space="preserve" x="1070.0" y="434.7" font-size="13" fill="#1B2430" text-anchor="start">criterio → test</text>
+<rect class="sh" x="1060.0" y="457.5" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="481.1" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">openspec/specs/&lt;capacidad&gt;/spec.md</text>
+<text xml:space="preserve" x="1070.0" y="499.1" font-size="13" fill="#1B2430" text-anchor="start">spec vigente actualizada</text>
+<rect class="sh" x="1060.0" y="521.8" width="420.0" height="56.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="1070.0" y="545.4" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">openspec/changes/archive/&lt;fecha&gt;-&lt;id&gt;/</text>
+<text xml:space="preserve" x="1070.0" y="563.4" font-size="13" fill="#1B2430" text-anchor="start">change cerrado</text>
+<polygon class="sh" points="750.0,630 900,695.0 750.0,760 600,695.0" fill="#FFE3C2" stroke="#D9730D" stroke-width="2"/>
+<text xml:space="preserve" x="750.0" y="681.5" font-size="13" fill="#1B2430" text-anchor="middle" font-weight="bold">PUERTA G4</text>
+<text xml:space="preserve" x="750.0" y="699.5" font-size="13" fill="#1B2430" text-anchor="middle">¿Push, PR</text>
+<text xml:space="preserve" x="750.0" y="717.5" font-size="13" fill="#1B2430" text-anchor="middle">y merge?</text>
+<rect class="sh" x="1060.0" y="655.0" width="420.0" height="80.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="1070.0" y="681.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">main · issue cerrado por Closes #n</text>
+<text xml:space="preserve" x="1070.0" y="699.5" font-size="13" fill="#1B2430" text-anchor="start">La persona confirma push y PR y</text>
+<text xml:space="preserve" x="1070.0" y="717.5" font-size="13" fill="#1B2430" text-anchor="start">fusiona con el CI en verde</text>
+<rect class="sh" x="40.0" y="655.0" width="420.0" height="80.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="690.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Se queda en la rama us-&lt;n&gt;</text>
+<text xml:space="preserve" x="50.0" y="708.5" font-size="13" fill="#1B2430" text-anchor="start">No cuenta para el jurado</text>
+<rect class="sh" x="40.0" y="784.0" width="1440.0" height="52.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="805.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">HUECO: el escribano necesita el número de issue, que está en docs/trabajo/publicadas-E1.md, y hoy no figura entre sus entradas.</text>
+<text xml:space="preserve" x="50.0" y="823.5" font-size="13" fill="#1B2430" text-anchor="start">docs/evidencias/trazabilidad.md (épica → … → commit) se completa a mano con la primera historia cerrada.</text>
+<rect x="486.9" y="225.2" width="26.3" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="500.0" y="238.2" font-size="12" font-weight="bold" fill="#3B73B9" text-anchor="middle">lee</text>
+<rect x="984.6" y="209.2" width="50.7" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="1010.0" y="222.2" font-size="12" font-weight="bold" fill="#2E8B57" text-anchor="middle">escribe</text>
+<rect x="969.9" y="676.0" width="20.2" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="980.0" y="689.0" font-size="12" font-weight="bold" fill="#1F7A4A" text-anchor="middle">sí</text>
+<rect x="519.9" y="676.0" width="20.2" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="530.0" y="689.0" font-size="12" font-weight="bold" fill="#C0392B" text-anchor="middle">no</text>
+
+</svg>
