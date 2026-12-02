@@ -18,7 +18,7 @@ Ver `.claude/memory/glosario.md`.
 - 2026-12-02 · Orden de construcción: E1 → E2 → E3 → E4 (E5 stretch). E2 R3 depende del bloqueo de E3 R5: en E2 se deja una interfaz de «usuario bloqueado» y E3 la rellena · E0 y dependencias · <persona>
 - 2026-12-02 · Presupuesto de trabajo: 40 $ y unas 5 h por persona; prioridad E1 y E2 antes que más piezas · <persona>
 
-## Base común (PROPUESTA: una persona la confirma antes de la primera historia)
+## Base común (CONFIRMADA 2026-12-02 por PC1)
 - API bajo `/api` (lo fija `stack-y-estandares.md`). Usuario de demo en la cabecera `X-Usuario-Id` (u1…u5).
 - `createApp({ db, now })`; en tests el reloj por defecto es 2026-12-01 09:10 Europe/Madrid.
 - HTTP: 422 para datos inválidos (`DESCRIPCION_INVALIDA`, `FECHA_NO_PERMITIDA`, `TIPO_NO_APLICABLE`, `VALIDACION`); 409 para el resto de errores de negocio, incluido `ROL_NO_AUTORIZADO`; 404 para recurso inexistente o estación inactiva (E1).
