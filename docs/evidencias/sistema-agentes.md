@@ -1,69 +1,67 @@
-# Sistema de agentes · equipo nico
+# Sistema de agentes · BiciCampus
 
 ## Mapa
 
 ```mermaid
 flowchart LR
-  W[Wiki: épicas E0-E5, CR1, CR2] -->|WebFetch| O
-  subgraph O["/ciclo · conversación principal (orquestador)"]
-    direction LR
-    A[analista-requisitos<br/>sonnet] --> G1{{G1 historias}}
-    G1 --> P[publicador-historias<br/>haiku]
-    P --> S[openspec-propose<br/>skill] --> G2{{G2 spec}}
-    G2 --> I[implementador<br/>sonnet]
-    I --> R[revisor-independiente<br/>sonnet]
-    R -. RECHAZADO, máx. 2 vueltas .-> I
-    R --> G3{{G3 QA}}
-  end
-  G3 -->|push y PR piden confirmación| M[(main)]
-  MEM[(.claude/memory)] -.-> O
+  W[Wiki: épicas y CR] -->|WebFetch| A[analista<br/>sonnet] --> G1{{G1 historias}}
+  G1 --> P[publicador<br/>haiku] --> S[openspec-propose<br/>skill] --> G2{{G2 spec}}
+  G2 --> T[probador<br/>sonnet · tests en rojo] --> I[implementador<br/>sonnet]
+  I --> R[revisor<br/>sonnet · sin Edit]
+  R -. rechazado, máx. 2 .-> I
+  I -. test erróneo, decide una persona .-> T
+  R --> G3{{G3 veredicto}}
+  G3 --> E[escribano<br/>haiku · evidencias] --> G4{{G4 push, PR y merge}} --> M[(main)]
+  MEM[(.claude/memory)] -.-> A
   K[skills: redactar-gherkin, contrato-api] -.-> A
   K -.-> I
 ```
 
-| Agente | Fase | Modelo | Entrada | Salida | Herramientas | Puerta humana |
-|---|---|---|---|---|---|---|
-| `/ciclo` (comando, orquestador) | todas | sonnet (principal) | épica (`docs/epicas/<id>.md`) | coordina, rutas entre agentes | WebFetch, subagentes, git local | G1, G2 y G3 |
-| `analista-requisitos` | 1 Requisitos | sonnet | `docs/epicas/<id>.md`, glosario, specs | `docs/trabajo/historias-<id>.md` (`ESTADO: BORRADOR`) | Read, Grep, Glob, Write (sin Bash) | G1: una persona cambia a `ESTADO: APROBADO` |
-| `publicador-historias` | 2 Planificación | haiku | borrador con `ESTADO: APROBADO` | issues `historia` con labels de prioridad y estimación, `publicadas-<id>.md` | Read, Write, Bash (`gh`) | no publica sin G1 |
-| `implementador` | 3 Implementación | sonnet | `openspec/changes/<id>/` + `g2-<id>.ok` | código y tests en `apps/`, `impl-<id>.md`, croquis de contrato | Read, Grep, Glob, Edit, Write, Bash | G2: no arranca sin `g2-<id>.ok` |
-| `revisor-independiente` | 4 Calidad y seguridad | sonnet | spec, contrato, `impl-<id>.md`, diff | veredicto APROBADO/RECHAZADO con evidencias | Read, Grep, Glob, Bash (sin Edit ni Write) | G3: una persona acepta antes de push y PR |
+| Agente | Fase | Modelo | Entrada (rutas) | Salida | Herramientas y límite técnico |
+|---|---|---|---|---|---|
+| `/ciclo` (orquestador) | todas | sonnet | `docs/epicas/<id>.md` | coordina y abre las puertas | conversación principal |
+| `analista-requisitos` | 1 Requisitos | sonnet | épica, glosario, specs | `docs/trabajo/historias-<id>.md` | sin Bash; hook: solo borradores, no puede aprobar |
+| `publicador-historias` | 2 Planificación | haiku | borrador aprobado | issues con prioridad y estimación | hook: solo escribe `publicadas-<id>.md` |
+| `probador` | 3 Implementación | sonnet | change con G2 | tests en rojo, `tests-<id>.md` | hook: solo tests |
+| `implementador` | 3 Implementación | sonnet | change y tests | código, `impl-<id>.md`, croquis de contrato | hook: lista blanca; no edita tests, specs, épicas ni puertas |
+| `revisor-independiente` | 4 Calidad y seguridad | sonnet | spec, contrato, diff, hash de tests | veredicto con evidencias | sin Edit ni Write |
+| `escribano` | 5 Entrega | haiku | revisión y tests | registro, notas de versión, texto del PR, coste | hook: solo `docs/evidencias/` |
 
-Entrega (fase 5): el orquestador archiva el change con OpenSpec, el equipo exporta el coste con `node .claude/hooks/budget.js report` y se actualizan las evidencias de `docs/evidencias/`.
+Los cambios de requisitos entran por `/cambio` (change nuevo sobre las specs existentes). El andamiaje se construye una vez, en el change `base-comun`.
 
 ## Contratos entre agentes
-Todo viaja por rutas: `docs/epicas/` → `docs/trabajo/historias-<id>.md` → issues → `openspec/changes/<id>/` → código → `docs/trabajo/revision-<id>.md`. Ningún agente recibe contenido pegado ni llama a otro: solo el orquestador delega.
+Todo viaja por rutas: `docs/epicas/` → `docs/trabajo/historias-<id>.md` → issues → `openspec/changes/<id>/` → tests → código → `docs/trabajo/revision-<id>.md` → `docs/evidencias/`. Ningún agente recibe contenido pegado ni llama a otro: solo delega el orquestador.
 
 ## Por qué este diseño
-- 4 agentes cierran el ciclo completo; el repo recomienda 4–6 y avisa de que 14 agentes cerraron 1 épica de 13.
-- El publicador es un agente (no una skill) porque así corre en Haiku con herramientas mínimas, en lugar de gastar el modelo principal en una tarea mecánica.
-- El revisor no tiene Edit ni Write: no puede corregir ni aprobarse a sí mismo. El analista no tiene Bash: no puede publicar issues antes de G1.
-- Las skills `redactar-gherkin` y `contrato-api` comparten recetas sin repetirlas en cada prompt. El croquis de contrato permite que la capa web trabaje sin leer el código del backend.
-- Frente a un CR no se rediseña nada: `/cambio` reutiliza el mismo flujo con un change nuevo que modifica las specs.
+- Quien programa no escribe sus tests ni los revisa.
+- Publicar y redactar evidencias son tareas mecánicas: van a Haiku. La trazabilidad criterio → test es un script sin IA.
+- Las skills `redactar-gherkin` y `contrato-api` comparten recetas sin repetirlas en cada prompt. El croquis de contrato permite hacer la web sin leer el código de la API.
+- Ante un CR no se rediseña nada: mismo flujo con un change nuevo.
 
-## Controles técnicos (sin tocar el baseline)
-- Herramientas cerradas por agente (`tools:`) y permisos comunes de `.claude/settings.json` (no se modifica).
-- `git push`, `gh pr create`, `gh pr merge` y `gh issue close` piden confirmación por diseño.
-- Hook de presupuesto: más del 90 % exige confirmar antes de lanzar un subagente.
-- Topes: 2 vueltas de corrección en cualquier bucle y 2 reintentos por agente.
-- Puertas por construcción: línea `ESTADO: APROBADO` (G1) y fichero `g2-<id>.ok` (G2), que los agentes comprueban antes de actuar.
+## Controles técnicos (sin tocar la configuración común)
+- `tools:` cerradas por agente y hook propio `.claude/agents/hooks/guardia.js` en el frontmatter.
+- `git push`, `gh pr create`, `gh pr merge` y `gh issue close` piden confirmación.
+- Hook de presupuesto: por encima del 90 % pide confirmar antes de lanzar un subagente.
+- Topes: 2 vueltas en cada bucle y 2 reintentos por agente.
+
+## Puertas humanas
+G1 historias · G2 spec e interfaz · G3 veredicto · G4 push, PR y merge.
+
+## Límites conocidos
+- El hook intercepta Edit y Write, no las escrituras hechas con Bash.
+- G1 y G2 son una línea y un fichero que escribe el orquestador tras el "aprobado" en el chat.
+- El script de trazabilidad cruza criterio y test; épica, spec y commit se completan en `trazabilidad.md`.
 
 ## Uso de modelos
-- Sonnet por defecto. Haiku solo para el publicador.
-- Opus: no se usa. Si se usara, se justificaría aquí: <fecha · agente · motivo>.
+- Sonnet por defecto; Haiku en `publicador-historias` y `escribano`.
+- Opus: ningún agente lo usa. Uso puntual el 2026-12-02: una revisión del sistema de agentes en la conversación principal, que encontró fallos que bloqueaban el flujo.
 
-## Qué no automatizamos (y por qué)
-- Aprobar historias, specs y el veredicto de QA: deciden personas.
-- Push, PR y merge a `main`: piden confirmación a propósito.
-- Descubrir o editar las épicas y los cambios de requisitos: los publica la organización.
-- <añadid lo que decidáis dejar fuera>
+## Qué no automatizamos
+Aprobar historias, specs y veredicto; fusionar en `main`; decidir lo que la épica no especifica; editar épicas.
 
-## Dueños
-| Pieza | Dueño | Commits |
-|---|---|---|
-| `analista-requisitos` + skill `redactar-gherkin` | <nombre> | <hash> |
-| `publicador-historias` | <nombre> | <hash> |
-| `implementador` + skill `contrato-api` | <nombre> | <hash> |
-| `revisor-independiente` | <nombre> | <hash> |
-| `/cambio`, memoria y evidencias | <nombre> | <hash> |
-| `/ciclo` (orquestador, compartido: nadie es el único dueño) | <todos> | <hashes> |
+## Reparto (rellenar con lo que cada persona revise y commitee)
+| Pieza | Idea de partida | Dueño | Commits |
+|---|---|---|---|
+| analista, publicador, revisor, implementador, `/ciclo`, `/cambio` | rama `nico` | | |
+| probador, escribano, guardia, trazabilidad | plan de la rama `jorge` | | |
+| piezas para las otras dos personas | por acordar | | |

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 698" width="1520" height="698" font-family="Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="#FFFFFF"/><defs>
+<marker id="01-epica-m2E8B57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E8B57"/></marker>
+<marker id="01-epica-m333" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+<marker id="01-epica-m3B73B9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B73B9"/></marker>
+</defs>
+<polyline id="01-epica-n25" data-from="n24" data-to="n23" points="460.0,227.3 540.0,227.3" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#01-epica-m3B73B9)"/>
+<polyline id="01-epica-n27" data-from="n26" data-to="n23" points="460.0,290.0 540.0,290.0" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#01-epica-m3B73B9)"/>
+<polyline id="01-epica-n29" data-from="n28" data-to="n23" points="460.0,352.7 540.0,352.7" fill="none" stroke="#3B73B9" stroke-width="2" marker-end="url(#01-epica-m3B73B9)"/>
+<polyline id="01-epica-n31" data-from="n23" data-to="n30" points="960.0,243.0 1060.0,243.0" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#01-epica-m2E8B57)"/>
+<polyline id="01-epica-n33" data-from="n23" data-to="n32" points="960.0,337.0 1060.0,337.0" fill="none" stroke="#2E8B57" stroke-width="2" marker-end="url(#01-epica-m2E8B57)"/>
+<polyline id="01-epica-n35" data-from="n23" data-to="n34" points="750.0,384.0 750.0,432.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#01-epica-m333)"/>
+<text xml:space="preserve" x="40.0" y="41.4" font-size="24" fill="#14233A" text-anchor="start" font-weight="bold">Etapa 0 · Descargar la épica</text>
+<text xml:space="preserve" x="40.0" y="66.9" font-size="14" fill="#4A5667" text-anchor="start">Comando: /ciclo E1 · lo hace el orquestador (la conversación principal)</text>
+<rect class="sh" x="40.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="1.6"/>
+<text xml:space="preserve" x="116.0" y="101.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">0 Épica</text>
+<rect class="sh" x="200.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="276.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">1 Historias</text>
+<rect class="sh" x="360.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="436.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">2 Issues</text>
+<rect class="sh" x="520.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="596.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">3 Base común</text>
+<rect class="sh" x="680.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="756.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">4 Spec</text>
+<rect class="sh" x="840.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="916.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">5 Tests</text>
+<rect class="sh" x="1000.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="1076.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">6 Código</text>
+<rect class="sh" x="1160.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="1236.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">7 Revisión</text>
+<rect class="sh" x="1320.0" y="82.0" width="152.0" height="30.0" rx="7" fill="#EEF1F5" stroke="#C3CAD4" stroke-width="1.6"/>
+<text xml:space="preserve" x="1396.0" y="101.5" font-size="13" fill="#6B7685" text-anchor="middle">8 Entrega</text>
+<rect class="sh" x="40.0" y="124.0" width="160.0" height="26.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Ya existe en el repo</text>
+<rect class="sh" x="210.0" y="124.0" width="190.0" height="26.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="305.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Se crea al ejecutar</text>
+<rect class="sh" x="410.0" y="124.0" width="120.0" height="26.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="470.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Sonnet</text>
+<rect class="sh" x="540.0" y="124.0" width="110.0" height="26.0" rx="7" fill="#FFF6DB" stroke="#C39A1B" stroke-width="1.6"/>
+<text xml:space="preserve" x="595.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Haiku</text>
+<rect class="sh" x="660.0" y="124.0" width="200.0" height="26.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="760.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Orquestador / skill / script</text>
+<rect class="sh" x="870.0" y="124.0" width="150.0" height="26.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="945.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Puerta humana</text>
+<rect class="sh" x="1030.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="1115.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Error o vuelta atrás</text>
+<rect class="sh" x="1210.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="1295.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Hueco por decidir</text>
+<text xml:space="preserve" x="40.0" y="184.9" font-size="14" fill="#3B73B9" text-anchor="start" font-weight="bold">LEE</text>
+<text xml:space="preserve" x="540.0" y="184.9" font-size="14" fill="#2E8B57" text-anchor="start" font-weight="bold">QUIÉN LO HACE</text>
+<text xml:space="preserve" x="1060.0" y="184.9" font-size="14" fill="#3B73B9" text-anchor="start" font-weight="bold">ESCRIBE</text>
+<rect class="sh" x="540.0" y="196.0" width="420.0" height="188.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="550.0" y="240.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">/ciclo (orquestador)</text>
+<text xml:space="preserve" x="550.0" y="258.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">.claude/commands/ciclo.md</text>
+<text xml:space="preserve" x="550.0" y="276.6" font-size="13" fill="#1B2430" text-anchor="start"></text>
+<text xml:space="preserve" x="550.0" y="294.6" font-size="13" fill="#1B2430" text-anchor="start">1. Lee memoria y glosario</text>
+<text xml:space="preserve" x="550.0" y="312.6" font-size="13" fill="#1B2430" text-anchor="start">2. Comprueba el presupuesto (avisa si pasa del 90 %)</text>
+<text xml:space="preserve" x="550.0" y="330.6" font-size="13" fill="#1B2430" text-anchor="start">3. Descarga la épica con WebFetch</text>
+<text xml:space="preserve" x="550.0" y="348.6" font-size="13" fill="#1B2430" text-anchor="start">4. La guarda ÍNTEGRA, sin resumir</text>
+<rect class="sh" x="40.0" y="199.3" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="222.9" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">.claude/hints/epicas.md</text>
+<text xml:space="preserve" x="50.0" y="240.9" font-size="13" fill="#1B2430" text-anchor="start">URL de la wiki</text>
+<rect class="sh" x="40.0" y="262.0" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="285.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">.claude/memory/decisiones.md</text>
+<text xml:space="preserve" x="50.0" y="303.6" font-size="13" fill="#1B2430" text-anchor="start">decisiones del equipo</text>
+<rect class="sh" x="40.0" y="324.7" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="348.2" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">.claude/memory/glosario.md</text>
+<text xml:space="preserve" x="50.0" y="366.2" font-size="13" fill="#1B2430" text-anchor="start">términos y roles</text>
+<rect class="sh" x="1060.0" y="215.0" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="1070.0" y="238.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/epicas/E1.md</text>
+<text xml:space="preserve" x="1070.0" y="256.6" font-size="13" fill="#1B2430" text-anchor="start">copia íntegra; ya está en el repo</text>
+<rect class="sh" x="1060.0" y="309.0" width="420.0" height="56.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="1070.0" y="332.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/epicas/E0.md</text>
+<text xml:space="preserve" x="1070.0" y="350.6" font-size="13" fill="#1B2430" text-anchor="start">contexto; ya está en el repo</text>
+<rect class="sh" x="540.0" y="432.0" width="420.0" height="64.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="550.0" y="459.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Siguiente: etapa 1 · Historias</text>
+<text xml:space="preserve" x="550.0" y="477.6" font-size="13" fill="#1B2430" text-anchor="start">se pasa la RUTA de la épica, no su texto</text>
+<text xml:space="preserve" x="40.0" y="536.9" font-size="14" fill="#C0392B" text-anchor="start" font-weight="bold">SI ALGO FALLA</text>
+<rect class="sh" x="40.0" y="546.0" width="469.3" height="70.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="567.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">La URL da 404</text>
+<text xml:space="preserve" x="50.0" y="585.5" font-size="13" fill="#1B2430" text-anchor="start">Usar la ortografía</text>
+<text xml:space="preserve" x="50.0" y="603.5" font-size="13" fill="#1B2430" text-anchor="start">NTTDATAxUPV-Agentic-Hackathon</text>
+<rect class="sh" x="525.3" y="546.0" width="469.3" height="70.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="535.3" y="567.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Aún no publicada</text>
+<text xml:space="preserve" x="535.3" y="585.5" font-size="13" fill="#1B2430" text-anchor="start">Esperar. No se adivina</text>
+<text xml:space="preserve" x="535.3" y="603.5" font-size="13" fill="#1B2430" text-anchor="start">el contenido</text>
+<rect class="sh" x="1010.7" y="546.0" width="469.3" height="70.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="1020.7" y="567.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">La épica tiene un error</text>
+<text xml:space="preserve" x="1020.7" y="585.5" font-size="13" fill="#1B2430" text-anchor="start">No se edita:</text>
+<text xml:space="preserve" x="1020.7" y="603.5" font-size="13" fill="#1B2430" text-anchor="start">se avisa a un coach</text>
+<rect class="sh" x="40.0" y="634.0" width="1440.0" height="34.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="655.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Regla: las épicas no se editan nunca. El implementador tiene bloqueada la carpeta docs/epicas/ por el hook (Edit y Write).</text>
+<rect x="486.9" y="208.3" width="26.3" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="500.0" y="221.3" font-size="12" font-weight="bold" fill="#3B73B9" text-anchor="middle">lee</text>
+<rect x="984.6" y="224.0" width="50.7" height="17" fill="#FFFFFF" fill-opacity=".94"/><text x="1010.0" y="237.0" font-size="12" font-weight="bold" fill="#2E8B57" text-anchor="middle">escribe</text>
+
+</svg>

@@ -25,7 +25,7 @@ Un escenario por regla de negocio, en castellano:
 - No inventes funcionalidad fuera del apartado «alcance» de la épica.
 
 ## Nombre del test
-`CA<k> · <resumen>` dentro de `describe('[US-<n>] ...')`, para que la trazabilidad criterio → test sea directa.
+`it('[US-<n>] CA<k> <resumen>')`, para que la trazabilidad criterio → test sea directa.
 
 ## Antes de dar por buena una historia
 - [ ] ¿Cada escenario se puede convertir en un test sin hacer preguntas?

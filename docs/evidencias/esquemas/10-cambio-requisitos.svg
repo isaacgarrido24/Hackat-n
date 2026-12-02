@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1248" width="1520" height="1248" font-family="Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="#FFFFFF"/><defs>
+<marker id="10-cambio-requisitos-m333" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+</defs>
+<polyline id="10-cambio-requisitos-n14" data-from="n11" data-to="n12" points="370.0,222.0 430.0,222.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n15" data-from="n12" data-to="n13" points="900.0,222.0 960.0,222.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n19" data-from="n16" data-to="n17" points="370.0,330.0 430.0,330.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n20" data-from="n17" data-to="n18" points="900.0,330.0 960.0,330.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n21" data-from="n11" data-to="n16" points="205.0,264.0 205.0,288.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n25" data-from="n22" data-to="n23" points="370.0,438.0 430.0,438.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n26" data-from="n23" data-to="n24" points="900.0,438.0 960.0,438.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n27" data-from="n16" data-to="n22" points="205.0,372.0 205.0,396.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n31" data-from="n28" data-to="n29" points="370.0,546.0 430.0,546.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n32" data-from="n29" data-to="n30" points="900.0,546.0 960.0,546.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n33" data-from="n22" data-to="n28" points="205.0,480.0 205.0,504.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n37" data-from="n34" data-to="n35" points="370.0,654.0 430.0,654.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n38" data-from="n35" data-to="n36" points="900.0,654.0 960.0,654.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n39" data-from="n28" data-to="n34" points="205.0,588.0 205.0,612.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n43" data-from="n40" data-to="n41" points="370.0,762.0 430.0,762.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n44" data-from="n41" data-to="n42" points="900.0,762.0 960.0,762.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n45" data-from="n34" data-to="n40" points="205.0,696.0 205.0,720.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n49" data-from="n46" data-to="n47" points="370.0,870.0 430.0,870.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n50" data-from="n47" data-to="n48" points="900.0,870.0 960.0,870.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n51" data-from="n40" data-to="n46" points="205.0,804.0 205.0,828.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n55" data-from="n52" data-to="n53" points="370.0,978.0 430.0,978.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n56" data-from="n53" data-to="n54" points="900.0,978.0 960.0,978.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n57" data-from="n46" data-to="n52" points="205.0,912.0 205.0,936.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n61" data-from="n58" data-to="n59" points="370.0,1086.0 430.0,1086.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n62" data-from="n59" data-to="n60" points="900.0,1086.0 960.0,1086.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<polyline id="10-cambio-requisitos-n63" data-from="n52" data-to="n58" points="205.0,1020.0 205.0,1044.0" fill="none" stroke="#333" stroke-width="2" marker-end="url(#10-cambio-requisitos-m333)"/>
+<text xml:space="preserve" x="40.0" y="41.4" font-size="24" fill="#14233A" text-anchor="start" font-weight="bold">Cambio de requisitos: /cambio CR1</text>
+<text xml:space="preserve" x="40.0" y="66.9" font-size="14" fill="#4A5667" text-anchor="start">No se parchea el código: entra como una épica nueva que modifica las specs. Mismos agentes y mismas puertas.</text>
+<rect class="sh" x="40.0" y="124.0" width="160.0" height="26.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="120.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Ya existe en el repo</text>
+<rect class="sh" x="210.0" y="124.0" width="190.0" height="26.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="305.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Se crea al ejecutar</text>
+<rect class="sh" x="410.0" y="124.0" width="120.0" height="26.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="470.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Sonnet</text>
+<rect class="sh" x="540.0" y="124.0" width="110.0" height="26.0" rx="7" fill="#FFF6DB" stroke="#C39A1B" stroke-width="1.6"/>
+<text xml:space="preserve" x="595.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Agente Haiku</text>
+<rect class="sh" x="660.0" y="124.0" width="200.0" height="26.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="760.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Orquestador / skill / script</text>
+<rect class="sh" x="870.0" y="124.0" width="150.0" height="26.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="945.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Puerta humana</text>
+<rect class="sh" x="1030.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FDE7E7" stroke="#C0392B" stroke-width="1.6"/>
+<text xml:space="preserve" x="1115.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Error o vuelta atrás</text>
+<rect class="sh" x="1210.0" y="124.0" width="170.0" height="26.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="1295.0" y="141.2" font-size="12" fill="#1B2430" text-anchor="middle">Hueco por decidir</text>
+<rect class="sh" x="40.0" y="180.0" width="330.0" height="84.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="217.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">1 · /cambio</text>
+<text xml:space="preserve" x="50.0" y="235.6" font-size="13" fill="#1B2430" text-anchor="start">descarga el CR, íntegro</text>
+<rect class="sh" x="430.0" y="180.0" width="470.0" height="84.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="440.0" y="226.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/epicas/CR1.md</text>
+<rect class="sh" x="960.0" y="180.0" width="520.0" height="84.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="217.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">CR1 ya está en el repo</text>
+<text xml:space="preserve" x="970.0" y="235.6" font-size="13" fill="#1B2430" text-anchor="start">CR2: publicada; /cambio CR2 la descarga</text>
+<rect class="sh" x="40.0" y="288.0" width="330.0" height="84.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="325.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">2 · /cambio</text>
+<text xml:space="preserve" x="50.0" y="343.6" font-size="13" fill="#1B2430" text-anchor="start">lista qué queda afectado</text>
+<rect class="sh" x="430.0" y="288.0" width="470.0" height="84.0" rx="7" fill="#E8F1FD" stroke="#3B73B9" stroke-width="1.6"/>
+<text xml:space="preserve" x="440.0" y="316.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">openspec/specs/</text>
+<text xml:space="preserve" x="440.0" y="334.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">docs/trabajo/historias-*.md</text>
+<text xml:space="preserve" x="440.0" y="352.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">GitHub: issues historia</text>
+<rect class="sh" x="960.0" y="288.0" width="520.0" height="84.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="325.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">CR1 toca E1 R2-R3 y R5, E2 R2 y R8-R10, E3 R3-R4</text>
+<text xml:space="preserve" x="970.0" y="343.6" font-size="13" fill="#1B2430" text-anchor="start">y añade zonas y recogida de vehículos</text>
+<rect class="sh" x="40.0" y="396.0" width="330.0" height="84.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="433.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">3 · analista-requisitos</text>
+<text xml:space="preserve" x="50.0" y="451.6" font-size="13" fill="#1B2430" text-anchor="start">nuevas / modificadas / sin cambios</text>
+<rect class="sh" x="430.0" y="396.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="433.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/trabajo/historias-CR1.md</text>
+<text xml:space="preserve" x="440.0" y="451.6" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">sección ## Cambios CR1</text>
+<rect class="sh" x="960.0" y="396.0" width="520.0" height="84.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="442.6" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">PUERTA G1: persona aprueba</text>
+<rect class="sh" x="40.0" y="504.0" width="330.0" height="84.0" rx="7" fill="#FFF6DB" stroke="#C39A1B" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="541.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">4 · publicador-historias</text>
+<text xml:space="preserve" x="50.0" y="559.5" font-size="13" fill="#1B2430" text-anchor="start">solo nuevas o modificadas</text>
+<rect class="sh" x="430.0" y="504.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="541.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">GitHub: issues</text>
+<text xml:space="preserve" x="440.0" y="559.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">docs/trabajo/publicadas-CR1.md</text>
+<rect class="sh" x="960.0" y="504.0" width="520.0" height="84.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="550.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">HUECO: las modificadas se omiten por [US-n] repetido</text>
+<rect class="sh" x="40.0" y="612.0" width="330.0" height="84.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="649.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">5 · openspec-propose</text>
+<text xml:space="preserve" x="50.0" y="667.5" font-size="13" fill="#1B2430" text-anchor="start">change NUEVO, nunca el anterior</text>
+<rect class="sh" x="430.0" y="612.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="640.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">openspec/changes/&lt;id-cr1&gt;/specs/</text>
+<text xml:space="preserve" x="440.0" y="658.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">ADDED: zonas, recoger</text>
+<text xml:space="preserve" x="440.0" y="676.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">MODIFIED: devolver, catálogo, tarifa</text>
+<rect class="sh" x="960.0" y="612.0" width="520.0" height="84.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="640.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">PUERTA G2: persona aprueba la spec</text>
+<text xml:space="preserve" x="970.0" y="658.5" font-size="13" fill="#1B2430" text-anchor="start">MODIFIED necesita que la spec original ya exista</text>
+<text xml:space="preserve" x="970.0" y="676.5" font-size="13" fill="#1B2430" text-anchor="start">(E1–E3 archivadas)</text>
+<rect class="sh" x="40.0" y="720.0" width="330.0" height="84.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="757.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">6 · probador</text>
+<text xml:space="preserve" x="50.0" y="775.5" font-size="13" fill="#1B2430" text-anchor="start">actualiza tests y añade nuevos</text>
+<rect class="sh" x="430.0" y="720.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="757.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">apps/*/test/</text>
+<text xml:space="preserve" x="440.0" y="775.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">docs/trabajo/tests-&lt;id-cr1&gt;.md</text>
+<rect class="sh" x="960.0" y="720.0" width="520.0" height="84.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="757.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Ejemplo: P-017 en Z-01 → 3,00 €</text>
+<text xml:space="preserve" x="970.0" y="775.5" font-size="13" fill="#1B2430" text-anchor="start">P-017 en Z-02 → ZONA_PROHIBIDA</text>
+<rect class="sh" x="40.0" y="828.0" width="330.0" height="84.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="865.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">7 · implementador</text>
+<text xml:space="preserve" x="50.0" y="883.5" font-size="13" fill="#1B2430" text-anchor="start">código hasta verde</text>
+<rect class="sh" x="430.0" y="828.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="865.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">apps/*/src/</text>
+<text xml:space="preserve" x="440.0" y="883.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">docs/trabajo/impl-&lt;id-cr1&gt;.md</text>
+<rect class="sh" x="960.0" y="828.0" width="520.0" height="84.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="874.5" font-size="13" fill="#1B2430" text-anchor="start">Mismas vueltas atrás que en una historia normal</text>
+<rect class="sh" x="40.0" y="936.0" width="330.0" height="84.0" rx="7" fill="#E6F5EA" stroke="#2E8B57" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="973.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">8 · revisor + escribano</text>
+<text xml:space="preserve" x="50.0" y="991.5" font-size="13" fill="#1B2430" text-anchor="start">veredicto y evidencias</text>
+<rect class="sh" x="430.0" y="936.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="973.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/trabajo/revision-&lt;id-cr1&gt;.md</text>
+<text xml:space="preserve" x="440.0" y="991.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace">docs/evidencias/registro.md</text>
+<rect class="sh" x="960.0" y="936.0" width="520.0" height="84.0" rx="7" fill="#FFE3C2" stroke="#D9730D" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="982.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">PUERTA G3 y PUERTA G4: main</text>
+<rect class="sh" x="40.0" y="1044.0" width="330.0" height="84.0" rx="7" fill="#EEE8FB" stroke="#6B4FBB" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="1081.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">9 · /cambio</text>
+<text xml:space="preserve" x="50.0" y="1099.5" font-size="13" fill="#1B2430" text-anchor="start">con confirmación de una persona</text>
+<rect class="sh" x="430.0" y="1044.0" width="470.0" height="84.0" rx="7" fill="#FFFFFF" stroke="#3B73B9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="440.0" y="1090.5" font-size="12" fill="#1B2430" text-anchor="start" font-family="Menlo,Consolas,monospace" font-weight="bold">docs/evidencias/cambios-requisitos.md</text>
+<rect class="sh" x="960.0" y="1044.0" width="520.0" height="84.0" rx="7" fill="#E9EDF2" stroke="#55606E" stroke-width="1.6"/>
+<text xml:space="preserve" x="970.0" y="1081.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">Qué se rompió, qué se tocó, cuánto costó</text>
+<text xml:space="preserve" x="970.0" y="1099.5" font-size="13" fill="#1B2430" text-anchor="start">y qué lección sale</text>
+<rect class="sh" x="40.0" y="1158.0" width="1440.0" height="60.0" rx="7" fill="#FFFBEA" stroke="#B8A042" stroke-width="1.6"/>
+<text xml:space="preserve" x="50.0" y="1183.5" font-size="13" fill="#1B2430" text-anchor="start" font-weight="bold">A 2 dic, 18:20, openspec/specs/ está vacío: CR1 no puede ser MODIFIED hasta cerrar E1, E2 y E3.</text>
+<text xml:space="preserve" x="50.0" y="1201.5" font-size="13" fill="#1B2430" text-anchor="start">Mientras tanto se pueden hacer los pasos 1 a 3 (impacto e historias).</text>
+
+</svg>
