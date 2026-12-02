@@ -1,0 +1,206 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.0.0">
+  <diagram name="Sistema de agentes BiciCampus" id="bicicampus-agentes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Columna izquierda: disparadores, hooks y permisos -->
+        <mxCell id="wiki" value="Wiki del evento&lt;br&gt;E0-E5 · CR1 17:45 · CR2 18:15&lt;br&gt;WebFetch a dominio permitido" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_ciclo" value="Comando /ciclo {id}&lt;br&gt;.claude/commands/ciclo.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_setup" value="Comando /setup&lt;br&gt;.claude/commands/setup.md&lt;br&gt;solo lectura, antes del hackathon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="hook_session" value="Hook SessionStart&lt;br&gt;budget.js session (timeout 10 s)&lt;br&gt;muestra presupuesto al arrancar" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hook_pre" value="Hook PreToolUse · Task|Agent&lt;br&gt;budget.js pre-agent (timeout 10 s)&lt;br&gt;por encima del 90 % pide confirmación" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="500" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="statusline" value="statusLine&lt;br&gt;budget.js statusline&lt;br&gt;coste de sesión y acumulado" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="settings" value="settings.json · permisos&lt;br&gt;allow: npm, git local, gh lectura, openspec, Edit en apps, docs, openspec, .claude/agents, commands, memory&lt;br&gt;ask: git push, gh pr create, gh api&lt;br&gt;deny: git push --force, secretos, .env, hooks, workflows" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="710" width="260" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Columna central: agentes -->
+        <mxCell id="spec" value="spec-architect · sonnet&lt;br&gt;Read, Write, Edit, Glob, Grep, WebFetch, Bash&lt;br&gt;In: épicas de la wiki, CR, hints, openspec&lt;br&gt;Out: historias, requisitos, contratos, change OpenSpec&lt;br&gt;Escribe solo en docs/ y openspec/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="back" value="backend-builder · sonnet&lt;br&gt;Read, Edit, Write, Glob, Grep, Bash&lt;br&gt;In: change aprobado G2, contrato API&lt;br&gt;Out: apps/api, tasks.md, impl-api-id.md&lt;br&gt;No toca apps/web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="230" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="front" value="frontend-builder · sonnet&lt;br&gt;Read, Edit, Write, Glob, Grep, Bash&lt;br&gt;In: change aprobado G2, contrato API&lt;br&gt;Out: apps/web, tasks.md, impl-web-id.md&lt;br&gt;No toca apps/api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="420" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="qa" value="qa-verifier · sonnet&lt;br&gt;Read, Write, Edit, Glob, Grep, Bash&lt;br&gt;In: historias, contrato, specs&lt;br&gt;Out: tests Vitest, qa-id.md PASA/FALLA&lt;br&gt;No modifica código de producción" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="610" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="human" value="Persona del equipo&lt;br&gt;aprueba G1, G2 y G3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="790" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Puertas humanas -->
+        <mxCell id="g1" value="G1 · historias&lt;br&gt;docs/aprobaciones/G1-id.ok" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="55" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="g2" value="G2 · spec&lt;br&gt;docs/aprobaciones/G2-id.ok" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="255" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="g3" value="G3 · entrega&lt;br&gt;aceptación del informe QA" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="625" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Skills y memoria -->
+        <mxCell id="skill_openspec" value="Skills OpenSpec · .claude/skills/openspec-*&lt;br&gt;propose · apply · archive · explore · sync · update&lt;br&gt;usadas por spec-architect y builders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="960" y="40" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="skill_gherkin" value="Skill redactar-gherkin&lt;br&gt;citada en plantillas, NO existe en el repo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="160" width="260" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory" value=".claude/memory/&lt;br&gt;glosario y decisiones versionadas" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;size=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="260" width="260" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Artefactos -->
+        <mxCell id="art_epicas" value="docs/epicas/E&lt;n&gt;.md · copia íntegra" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="40" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_hist" value="docs/historias · requisitos · contratos" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="110" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_openspec" value="openspec/changes/id · tasks.md" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="180" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_api" value="apps/api · Express 5 · SQLite · seed" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="250" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_web" value="apps/web · React + Vite" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="320" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_tests" value="apps/api/tests · apps/web/tests · Vitest" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="390" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="art_evid" value="docs/evidencias · impl, qa, trazabilidad, coste" style="shape=note;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="460" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="main" value="main · entrega congelada día 3 17:30" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="625" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci" value="GitHub Actions ci.yml · npm ci, build, test&lt;br&gt;en push y PR a main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="710" width="260" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo principal -->
+        <mxCell id="e_wiki" value="WebFetch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="wiki" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ciclo_spec" value="orquesta paso 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="cmd_ciclo" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ciclo_hook" value="cada Agent pasa por el hook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="cmd_ciclo" target="hook_pre">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_spec_g1" value="historias PROPUESTA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="spec" target="g1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_g1_spec" value="si aprueba: change" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="g1" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_spec_g2" value="change OpenSpec + contratos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="spec" target="g2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_g2_back" value="G2 ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="g2" target="back">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_g2_front" value="G2 ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="g2" target="front">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_back_qa" value="npm test" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="back" target="qa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_front_qa" value="npm test" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="front" target="qa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_qa_back" value="FALLA: vuelve al builder, máx. 2 vueltas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="qa" target="back">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_qa_g3" value="informe qa-id.md" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="qa" target="g3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_g3_main" value="solo tras aprobación" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="g3" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_main_ci" value="push" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="main" target="ci">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Humanos -->
+        <mxCell id="e_h_g1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="human" target="g1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_h_g2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="human" target="g2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_h_g3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="human" target="g3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Skills y memoria -->
+        <mxCell id="e_skill_spec" value="propose" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="skill_openspec" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_skill_back" value="apply" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="skill_openspec" target="back">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gherkin_spec" value="formato Gherkin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="skill_gherkin" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_memory_spec" value="lee glosario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="memory" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Artefactos -->
+        <mxCell id="e_spec_epicas" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="spec" target="art_epicas">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_spec_hist" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="spec" target="art_hist">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_spec_openspec" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="spec" target="art_openspec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_back_api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="back" target="art_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_front_web" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="front" target="art_web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_qa_tests" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="qa" target="art_tests">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_qa_evid" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" edge="1" parent="1" source="qa" target="art_evid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Gobernanza -->
+        <mxCell id="e_settings_qa" value="permisos por agente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;" edge="1" parent="1" source="settings" target="qa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_status_pre" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;dashed=1;" edge="1" parent="1" source="statusline" target="hook_pre">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Leyenda -->
+        <mxCell id="legend" value="Leyenda&lt;br&gt;Azul: agentes (.claude/agents) · Amarillo: comandos · Morado: hooks · Naranja: permisos · Rojo: puertas humanas&lt;br&gt;Verde: skills · Gris: artefactos · Línea discontinua: aviso, bucle o consulta" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;align=left;spacingLeft=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="790" width="520" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
