@@ -201,6 +201,19 @@ Notas:
 - Supuesto de R11: la fórmula usa los minutos ya redondeados hacia arriba. 09:10:00 a 09:12:30 son 3 minutos y gastan 1 punto (test de CA4).
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `128/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-21) era 88/256. Los CA1 a CA5 de US-22 aparecen con test en el fichero generado; la salida no se desglosa por historia.
 
+## Actualización US-23 (issue #28, rama `us-23-excedido-devolver`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de `main`, que ya incluye US-22 (PR #86): no hay orden de fusión pendiente.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-23 · Marcar el exceso de 4 h al devolver (issue #28, rama `us-23-excedido-devolver`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-23-excedido-devolver.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Dos hallazgos de baja gravedad: falta test de `excesoDesde` en horario de verano (hallazgo 1, abierto); tests de dominio con cast en lugar de tipo (hallazgo 2, estilo). Detalle en `docs/evidencias/pr-us-23-excedido-devolver.md`. | 5 criterios (CA1 a CA5) con test en `devolucion-excedido.test.ts` y `excedido-devolver.test.ts` (ruta completa no consta en la revisión). En rojo en `c212e4b`: 10 fallos según el encargo (ningún fichero lo registra; no existe `docs/trabajo/tests-us-23-excedido-devolver.md`). En verde en `c857fd9`: API 310 tests en 37 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 22.06 $ de 50 $ en la salida del 2026-12-03 15:45, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Campo nuevo `prestamo.excesoDesde`: suposición de nombre, igual que en el mantenimiento (US-24). No confirmado.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `133/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-22) era 128/256. El script registra US-23 CA1 a CA5 contra `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; la salida no se desglosa por historia.
+
 ## Actualización US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change y revisiones. Hashes de la línea de entrega: tests `23c35ac`, implementación `691c332`, revisión 1 `a56e691`, vuelta 1 `a4682cd`, revisión 2 `42f5619`.
@@ -227,3 +240,18 @@ Fila añadida al final del fichero, sin tocar las anteriores. Dependencia: US-19
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `143/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-25) era 119/256. Los CA1 a CA6 de US-18 aparecen con test en el fichero generado; la salida no se desglosa por historia.
+
+## Actualización rediseño Gestalt US-8 y US-25 (issues #13 y #30, change `us-8-25-rediseno`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `59ead3e`, implementación `659c985`, archivo del change `1375398`, revisión `a49120f`. Las dos issues ya están cerradas: el PR no lleva `Closes`.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Ver la flota, rediseño Gestalt (issue #13, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros (`docs/trabajo/impl-us-8-25-rediseno.md`: «Desviaciones: ninguna») | APROBADO en `docs/trabajo/revision-us-8-25-rediseno.md`, sin hallazgos altos ni medios; 2 hallazgos bajos (ficha sin `role="dialog"` ni cierre con Escape; estado escrito como texto en el chip). G3 aceptado por una persona («ha mejorado bastante»), según el encargo. G2: sin registro en ficheros. | 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (saludo, tarjeta de estación, batería baja con barra, lista vacía). En rojo en `59ead3e`: 3 fallan por aserción (saludo, barra de estación, barra de batería); «Lista vacía» ya pasa sin cambios, así que no tiene fase roja. En verde según la revisión: web 14/14 en 2 ficheros (9 previos de `App.test.tsx` sin editar, más 5 nuevos); total 28 ficheros y 253 tests. El informe no registra el hash del commit en verde. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (el libro no separa por US; total de la máquina 13.53 $ de 50 $ en la salida del 2026-12-03 15:51, 3 sesiones, ver `coste.md`) |
+| US-25 · Ficha del vehículo, rediseño Gestalt (issue #30, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | igual que US-8 (mismo change y misma revisión) | APROBADO en la misma revisión que US-8; G3 aceptado por una persona («ha mejorado bastante»), según el encargo. Los hallazgos bajos de la ficha son los mismos que en US-8. | 1 test de US-25 en `apps/web/test/Rediseno.test.tsx` (`[US-25] Abrir y cerrar la ficha`, botón «Cerrar»). En rojo en `59ead3e` (sin botón «Cerrar»); en verde según la revisión, dentro de los 14/14. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3, sin nombre en ficheros), "Vueltas" por persona y el modelo del escribano (Haiku 5.5) no aparecen en ningún fichero: sin medir.
+- La revisión no declara el modelo del revisor: sin medir.
+- Verificación visual manual en `npm run dev` no realizada por el implementador (`docs/trabajo/impl-us-8-25-rediseno.md`); el contraste AA se eligió por diseño y no se midió con herramienta.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `137/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 119/256. La salida no desglosa por historia, así que la diferencia no se puede atribuir a este change: sin medir.
