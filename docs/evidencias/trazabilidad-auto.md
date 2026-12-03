@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 49
+Criterios: 162 · con test: 53
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -61,10 +61,10 @@ Criterios: 162 · con test: 49
 | US-13 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/routes/horario.test.ts |
 | US-13 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/routes/horario.test.ts |
 | US-13 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/routes/horario.test.ts |
-| US-14 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-14 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-14 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-14 | CA4 | docs/trabajo/historias-E2.md | FALTA |
+| US-14 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/no-disponible.test.ts |
+| US-14 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/no-disponible.test.ts |
+| US-14 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/no-disponible.test.ts |
+| US-14 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/routes/no-disponible.test.ts |
 | US-15 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/bloqueo.test.ts, apps/api/src/routes/bloqueo.test.ts |
 | US-15 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/bloqueo.test.ts |
 | US-15 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/bloqueo.test.ts, apps/api/src/routes/bloqueo.test.ts |

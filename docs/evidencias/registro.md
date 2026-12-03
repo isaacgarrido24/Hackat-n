@@ -78,3 +78,16 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona" (salvo PC2 para G3), "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero del change: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `42/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-16 era 39/162. Los tres criterios de US-15 (CA1 a CA3) ya cuentan con test en el script; el resto de la cifra no se desglosa por historia.
+
+## Actualización US-14 (issue #19, rama `us-14-no-disponibles`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-14 · Rechazar vehículos no disponibles (issue #19, rama `us-14-no-disponibles`) | sin medir | sin medir (una sola revisión registrada; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-14-no-disponibles.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Hallazgo 1 (baja): el commit `0e4205d` ("tests en rojo") no estuvo en rojo, los 4 tests pasaban sin código nuevo; lo declara el implementador. Hallazgo 2 (baja, sin problema): SQL parametrizado solo en tests. Detalle en `docs/evidencias/pr-us-14-no-disponibles.md`. | 4 tests de US-14 en `apps/api/src/routes/no-disponible.test.ts` (CA1 a CA4). Verdes desde `0e4205d`; no hay fase roja real. API: 141 tests en verde (19 ficheros) según la revisión; `npm run build` OK según el implementador (no ejecutado por el revisor). La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 14.43 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `53/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-15 era 42/162. Los CA1 a CA4 de US-14 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
+- `docs/evidencias/trazabilidad.md` no se modifica en esta historia: es el ejemplo de US-37 y ninguna historia posterior lo ha actualizado.
