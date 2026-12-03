@@ -1,15 +1,15 @@
 # Guion del pitch · BiciCampus
 
-Cifras tomadas del repo el 2026-12-03 a las 16:45. **Antes de salir, volved a ejecutar los comandos de la última sección**: si cambia algún número, cambiadlo aquí y en las diapositivas.
+Cifras tomadas del repo el 2026-12-03 a las 17:04. **Antes de salir, volved a ejecutar los comandos de la última sección**: si cambia algún número, cambiadlo aquí y en las diapositivas.
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| Historias cerradas en `main` | **24** de 59 publicadas | `gh issue list --label historia --state closed` |
-| Tests de la API | **253 en verde**, 28 ficheros | `npm test -w apps/api` |
+| Historias cerradas en `main` | **31** de 51 publicadas | `gh issue list --label historia --state closed` |
+| Tests | **332 en verde**: 312 de la API (38 ficheros) y 20 de la web (4 ficheros) | `npm test` |
 | Agentes | **6 subagentes + orquestador** `/ciclo` y `/cambio` | `.claude/agents/`, `.claude/commands/` |
 | Puertas humanas | **4** (G1 historias, G2 spec, G3 veredicto, G4 entrega) | `docs/evidencias/sistema-agentes.md` |
-| Coste en la máquina de PC3 | **7,49 $ de 50 $** (15 %), 25 sesiones | `node .claude/hooks/budget.js report` |
-| Changes de OpenSpec archivados | 16 | `openspec/changes/archive/` |
+| Coste en la máquina de PC3 | **12,21 $ de 50 $** (24 %), 25 sesiones | `node .claude/hooks/budget.js report` |
+| Changes de OpenSpec archivados | 24 | `openspec/changes/archive/` |
 
 ## 1. Problema y enfoque (30 s)
 
@@ -40,21 +40,23 @@ Un ejemplo en vivo de `trazabilidad.md`: épica → historia → criterio Gherki
 - **El bucle funcionó de verdad:** en US-37 el revisor emitió un RECHAZADO (commit `a0cb3b5`), el implementador lo corrigió y la revisión 2 fue APROBADO. El revisor hizo además una «prueba de rojo»: restauró el código anterior y comprobó que 3 tests fallaban (`docs/trabajo/revision-us-37-contratar-bono.md`).
 - CI en GitHub: no se fusiona nada en rojo.
 
+- **Excepción declarada:** US-26 (pantalla de devolución) entró en un ciclo comprimido por el corte de las 17:30, sin change de OpenSpec y sin revisor independiente (PR #92). Lo decimos nosotros antes de que lo pregunten.
+
 ## 5. Cambio de requisitos (45 s) · criterio D
 
 Contadlo con honestidad (`cambios-requisitos.md`): CR1 entró por el flujo `/cambio`, hicimos el análisis de impacto (5 specs, 7 historias modificadas, 5 nuevas, 3 ficheros de test) y **no llegamos a implementarlo**. Lo que nos frenó fueron las dependencias: CR1 modifica la devolución, que estaba en PR. La arquitectura ya lo preveía (estados en un único módulo y reglas como validadores ordenados).
 
 ## 6. Demo (60 s) · criterio F
 
-1. `npm test`: 253 en verde.
+1. `npm test`: 332 en verde (312 de la API y 20 de la web).
 2. `GET /api/estaciones` con disponibilidad y semáforo (US-2, US-3).
 3. `GET /api/vehiculos?tipo=PATINETE&bateriaMin=20` (US-5, US-6).
 4. Reserva y desbloqueo con un error de regla (`BATERIA_INSUFICIENTE`, US-17).
-5. Si da tiempo: la interfaz de Jorge.
+5. La interfaz en vivo (`npm run dev`): estaciones con semáforo (US-8), reservar y desbloquear (US-25) y devolver (US-26).
 
 ## 7. Eficiencia y lecciones (30 s) · criterio E
 
-- 7,49 $ de 50 $ en la máquina de PC3. El libro no separa por persona ni por change: lo decimos como lección.
+- 12,21 $ de 50 $ en la máquina de PC3. El libro no separa por persona ni por change: lo decimos como lección.
 - Lecciones de `lecciones.md`, más una nueva: las puertas humanas son el cuello de botella, no los agentes.
 
 ## Equipo · criterio G
@@ -73,6 +75,6 @@ Cada persona dice qué agente o pieza diseñó (ver `docs/evidencias/propuestas/
 ```
 git pull origin main
 gh issue list --label historia --state closed --limit 100 --json number --jq length
-npm test -w apps/api 2>&1 | grep -E "Test Files|Tests "
+npm test 2>&1 | grep -E "Test Files|Tests "
 node .claude/hooks/budget.js report | head -4
 ```
