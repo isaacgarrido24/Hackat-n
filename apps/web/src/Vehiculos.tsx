@@ -1,15 +1,17 @@
 import type { Estacion, Filtros, Vehiculo } from './api';
+import { Barra } from './Estaciones';
 
 interface Props {
   estaciones: Estacion[]; filtros: Filtros; onFiltros: (f: Filtros) => void;
-  vehiculos: Vehiculo[]; error: string; onElegir: (v: Vehiculo) => void;
+  vehiculos: Vehiculo[]; error: string; cargando: boolean; resaltado: string | null;
+  onElegir: (v: Vehiculo) => void;
 }
 
-export function Vehiculos({ estaciones, filtros, onFiltros, vehiculos, error, onElegir }: Props) {
+export function Vehiculos({ estaciones, filtros, onFiltros, vehiculos, error, cargando, resaltado, onElegir }: Props) {
   const set = (p: Partial<Filtros>) => onFiltros({ ...filtros, ...p });
   return (
-    <section aria-label="Vehículos">
-      <h2>Vehículos</h2>
+    <section aria-label="Vehículos" className="bloque">
+      <h2 className="bloque__titulo">Vehículos</h2>
       <div className="filtros">
         <label>Tipo
           <select value={filtros.tipo} onChange={(e) => set({ tipo: e.target.value })}>
@@ -34,20 +36,30 @@ export function Vehiculos({ estaciones, filtros, onFiltros, vehiculos, error, on
           Solo disponibles
         </label>
       </div>
-      {error && <p role="alert" className="error">{error}</p>}
-      <ul className="vehiculos">
+      {error && <p role="alert" className="mensaje mensaje--error">{error}</p>}
+      <ul className="rejilla">
         {vehiculos.map((v) => (
-          <li key={v.id}>
-            <button type="button" onClick={() => onElegir(v)}>
-              {`${v.id} · ${v.tipo === 'BICI' ? 'Bici' : 'Patinete'}`}
-            </button>
-            <span className="estado">{v.estado}</span>
-            <span>{v.bateria === null ? 'Sin batería' : `Batería ${v.bateria}%`}</span>
-            {v.bateriaBaja && <span className="aviso">batería baja</span>}
+          <li key={v.id} className={`tarjeta tarjeta--vehiculo${resaltado === v.id ? ' resaltada' : ''}`}>
+            <div className="tarjeta__cabecera">
+              <button type="button" className="vehiculo__id" onClick={() => onElegir(v)}>
+                {`${v.id} · ${v.tipo === 'BICI' ? 'Bici' : 'Patinete'}`}
+              </button>
+              <span className="estado">{v.estado}</span>
+            </div>
+            {v.bateria === null ? (
+              <p className="tarjeta__cifras">Sin batería</p>
+            ) : (
+              <>
+                <p className="tarjeta__cifras">Batería {v.bateria}%</p>
+                <Barra valor={v.bateria} nivel={v.bateriaBaja ? 'alerta' : 'ok'} etiqueta="Nivel de carga" />
+              </>
+            )}
+            {v.bateriaBaja && <span className="chip chip--alerta"><span aria-hidden="true">⚠</span> batería baja</span>}
           </li>
         ))}
       </ul>
-      {vehiculos.length === 0 && !error && <p>No hay vehículos con estos filtros.</p>}
+      {cargando && !error && vehiculos.length === 0 && <p className="vacio">Cargando vehículos…</p>}
+      {!cargando && vehiculos.length === 0 && !error && <p className="vacio">No hay vehículos con estos filtros.</p>}
     </section>
   );
 }
