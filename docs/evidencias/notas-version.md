@@ -119,3 +119,7 @@
 - Verificado: 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (3 en rojo en 59ead3e; «Lista vacía» ya pasaba); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona («ha mejorado bastante»).
 - US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
 - Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
+
+## US-43 BATERIA solo sobre patinetes (issue #54, commits b5fcb03, 71cd97b, 0839ba3 y cd74dcd)
+- `POST /api/vehiculos/:id/incidencias` responde 422 `TIPO_NO_APLICABLE` si `tipo` es BATERIA y el vehículo no es un patinete (sin crear incidencia), tras R1 y el 404; sobre un patinete BATERIA da 201 y los demás tipos siguen aceptándose en cualquier vehículo.
+- Verificado: 4 de los 23 tests nuevos en rojo en `71cd97b` y `npm test` 241/241 en verde según la revisión; `npm run build` sin errores; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Sin pendientes; el orden de R2 frente a R3 y R4 se fija en US-44 y US-45.

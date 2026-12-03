@@ -106,7 +106,8 @@ export const validadoresDevolver: Validator<CtxDevolver>[] = [soloTitular, estac
 
 export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioId: string, estacionId: string) {
   return db.transaction(() => {
-    const prestamo = db.prepare('SELECT * FROM prestamos WHERE id = ?').get(prestamoId) as PrestamoFila | undefined;
+    // Acepta el id interno o el código público BC-XXXX (el que devuelve desbloquear), para que la interfaz pueda devolver.
+    const prestamo = db.prepare('SELECT * FROM prestamos WHERE id = ? OR codigo = ?').get(prestamoId, prestamoId) as PrestamoFila | undefined;
     if (!prestamo) throw new DomainError('NO_ENCONTRADO', `Préstamo no encontrado: ${prestamoId}`);
     if (prestamo.estado === 'FINALIZADO') throw new DomainError('PRESTAMO_YA_FINALIZADO', `El préstamo ${prestamoId} ya está finalizado`);
     const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(prestamo.vehiculo_id) as VehiculoFila;
@@ -117,7 +118,7 @@ export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioI
     const minutos = Math.ceil((now.getTime() - new Date(prestamo.inicio).getTime()) / 60000);
     const inicioMs = new Date(prestamo.inicio).getTime();
     const excedido = prestamo.excedido === 1 || now.getTime() - inicioMs > LIMITE_PRESTAMO_MS;
-    db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ? WHERE id = ?").run(fin, minutos, estacionId, excedido ? 1 : 0, prestamoId);
+    db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ? WHERE id = ?").run(fin, minutos, estacionId, excedido ? 1 : 0, prestamo.id);
     const bateria = bateriaTrasViaje(vehiculo.tipo, vehiculo.bateria, minutos);
     db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ?, bateria = ? WHERE id = ?").run(estacionId, bateria, vehiculo.id);
     return {
