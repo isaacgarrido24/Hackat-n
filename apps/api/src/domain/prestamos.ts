@@ -11,7 +11,8 @@ import { docksLibres } from './docks.js';
 import { LIMITE_PRESTAMO_MS, isoMadrid } from './mantenimiento.js';
 
 export interface ReservaFila { id: string; vehiculo_id: string; usuario_id: string; estado: string }
-export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null; actividad?: Actividad; bloqueado?: boolean }
+export interface ReservaUltima { id: string; vehiculo_id: string; usuario_id: string; estado: string; expira_en: string }
+export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null; ultimaReserva?: ReservaUltima | null; actividad?: Actividad; bloqueado?: boolean }
 
 const ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const MAX_INTENTOS_CODIGO = 10;
@@ -23,8 +24,16 @@ export const vehiculoDesbloqueable: Validator<CtxDesbloquear> = ({ vehiculo, usu
   return new DomainError('VEHICULO_NO_DISPONIBLE', `El vehículo ${vehiculo.id} no está disponible (${vehiculo.estado})`);
 };
 
+/** R6: la reserva más reciente del usuario sobre el vehículo no puede estar caducada (ni vencida sin procesar). */
+export const reservaNoCaducada: Validator<CtxDesbloquear> = ({ ultimaReserva }, now) => {
+  if (!ultimaReserva) return null;
+  const vencida = ultimaReserva.estado === 'ACTIVA' && now.getTime() >= new Date(ultimaReserva.expira_en).getTime();
+  if (ultimaReserva.estado === 'CADUCADA' || vencida) return new DomainError('RESERVA_CADUCADA', `La reserva ${ultimaReserva.id} ha caducado`);
+  return null;
+};
+
 /** Lista ordenada (R1..R6); las siguientes historias insertan aquí sus validadores. */
-export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [dentroDeServicio, vehiculoDesbloqueable, usuarioNoBloqueado, sinPrestamoActivo, bateriaSuficiente];
+export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [dentroDeServicio, vehiculoDesbloqueable, usuarioNoBloqueado, sinPrestamoActivo, bateriaSuficiente, reservaNoCaducada];
 
 export function codigoAleatorio(): string {
   let s = 'BC-';
@@ -46,7 +55,8 @@ export function desbloquearVehiculo(db: Db, now: Date, vehiculoId: string, usuar
     const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(vehiculoId) as VehiculoFila | undefined;
     if (!vehiculo) throw new DomainError('NO_ENCONTRADO', `Vehículo no encontrado: ${vehiculoId}`);
     const reservaActiva = (db.prepare("SELECT * FROM reservas WHERE vehiculo_id = ? AND estado = 'ACTIVA'").get(vehiculoId) as ReservaFila | undefined) ?? null;
-    const err = runRules(validadoresDesbloquear, { vehiculo, usuarioId, reservaActiva, actividad: actividadDeUsuario(db, usuarioId), bloqueado: bloqueos.estaBloqueado(usuarioId, now) }, now);
+    const ultimaReserva = (db.prepare('SELECT id, vehiculo_id, usuario_id, estado, expira_en FROM reservas WHERE vehiculo_id = ? AND usuario_id = ? ORDER BY creada_en DESC LIMIT 1').get(vehiculoId, usuarioId) as ReservaUltima | undefined) ?? null;
+    const err = runRules(validadoresDesbloquear, { vehiculo, usuarioId, reservaActiva, ultimaReserva, actividad: actividadDeUsuario(db, usuarioId), bloqueado: bloqueos.estaBloqueado(usuarioId, now) }, now);
     if (err) throw err;
     const prestamo = {
       id: `PR-${randomUUID()}`,
