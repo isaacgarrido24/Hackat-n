@@ -281,3 +281,15 @@ Notas:
 - "Persona" (incluida la que aceptó G3, sin nombre en ficheros) y el modelo del escribano (Haiku 5.5) no aparecen en ningún fichero: sin medir.
 - La revisión no declara el modelo del revisor: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `142/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 137/256. La salida no desglosa por historia: sin medir por criterio de este change.
+## Actualización US-19 (issue #24, rama `us-19-orden-errores`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. Dependencia: esta historia depende de US-18 (PR #93, rama `us-18-caducar-reservas`); fusionar #93 antes.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-19 · Orden de las validaciones de reservar y desbloquear (issue #24, rama `us-19-orden-errores`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-19-orden-errores.md` declara «Desviaciones: ninguna») | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-19-orden-errores.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Historia de solo verificación: sin código de producción; el orden R1 a R6 ya existía. Hallazgos bajos: tests que nacen en verde (sin fase roja, coherente con la historia) y `Inicio.html` sin seguimiento, fuera del diff. | 6 tests de US-19 en `apps/api/src/routes/orden-errores.test.ts` (CA1 a CA6). Nacen en verde: no hay fase roja previa. API: 338 tests en verde (40 ficheros) según la revisión; `npm run build` EXIT=0. La web no se probó (falta jsdom en el equipo). No existe `docs/trabajo/tests-us-19-orden-errores.md` en las fuentes indicadas. | sin medir por historia (el libro no separa por US; total de la máquina 26.24 $ de 50 $ en la salida del 2026-12-03 16:07, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `154/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior del encabezado de ese fichero era 148/256 (la última nota de este registro citaba 137/256); la diferencia no se explica con los ficheros. Los CA1 a CA6 de US-19 ya aparecen con test en el fichero generado (`apps/api/src/routes/orden-errores.test.ts`); la salida no se desglosa por historia.
+- Hallazgos pendientes que filas anteriores asignaban a US-19 (R1 frente a R2 al reservar en US-13, R4 frente a R5 en US-16, R1 frente a R5 en US-17, R3 frente a R4 al desbloquear y R2 y R5 frente a R3 al reservar en US-15): la revisión de US-19 no los menciona por nombre. No se dan por cerrados en este fichero.

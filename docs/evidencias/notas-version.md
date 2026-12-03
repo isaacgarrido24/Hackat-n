@@ -129,3 +129,6 @@
 - US-8 verificado: 4 escenarios en `apps/web/test/Experiencia.test.tsx` (en rojo en c414135; el fixture se corrigió en 49a3eb3 tras un bloqueo); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
 - US-25 (#30): la ficha del vehículo queda dentro del paso 3 «Reserva o desbloquea»; solo capa web, sin cambios de API ni dependencias nuevas.
 - US-25 verificado: sin tests nuevos propios; `App.test.tsx` y `Rediseno.test.tsx` sin cambios y en verde según la revisión; G3 aceptado por una persona. El mensaje de éxito de la ficha sigue sin test.
+## US-19 orden de las validaciones de reservar y desbloquear (issue #24, rama `us-19-orden-errores`)
+- Reservar y desbloquear responden el primer error del orden fijado: FUERA_DE_SERVICIO, VEHICULO_NO_DISPONIBLE, USUARIO_BLOQUEADO, PRESTAMO_ACTIVO, BATERIA_INSUFICIENTE y, solo al desbloquear, RESERVA_CADUCADA. Historia de solo verificación: sin código de producción ni endpoints nuevos; depende de US-18 (PR #93).
+- Verificado: 6 tests de US-19 en `apps/api/src/routes/orden-errores.test.ts` (nacen en verde, sin fase roja); API 338 tests en verde (40 ficheros) y `npm run build` EXIT=0 según la revisión; APROBADO en G3 sin hallazgos altos ni medios. La web no se probó (falta jsdom).
