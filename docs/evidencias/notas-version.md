@@ -93,3 +93,7 @@
 - Verificado: 4 tests de US-7 (en rojo en 5bc09e4, en verde en efca11a); mismo informe APROBADO. Hallazgo bajo: D12 (`reservable=false` fuera de DISPONIBLE) sin criterio que lo cubra.
 - US-9 (#14): los EN_USO no aparecen en la búsqueda; `estacionId` de estación inactiva da 404, y la forma (422) se valida antes que la existencia (D11).
 - Verificado: 4 tests de US-9 (CA3 pasaba ya en rojo por el 404 genérico); en verde en efca11a; mismo informe APROBADO.
+
+## US-22 descontar la batería del patinete al devolver (issue #27, commits f57be69, c6794d0, d9ac5f1 y 62263d6)
+- `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
+- Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
