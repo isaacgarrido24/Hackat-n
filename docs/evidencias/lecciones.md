@@ -49,3 +49,31 @@ Qué falló, qué hicimos y qué cambiaríamos. Cada lección cita dónde está 
 **Qué pasó:** `budget.js report` suma por máquina y por sesión, no por historia. En `registro.md` el coste de US-37 queda como «sin medir».
 
 **Qué cambiaríamos:** exportar el informe al final de cada prompt de historia (el prompt 3 ya lo pide) y anotar en `registro.md` la diferencia con el informe anterior.
+
+## 7. Los ficheros de evidencias compartidos provocan conflictos en cadena
+
+**Qué pasó:** cada historia añade su entrada al final de `registro.md`, `notas-version.md` y `coste.md`, y su montaje de router a `routes/index.ts`. Con 4 personas fusionando en paralelo, el PR #41 (US-37) salió en conflicto, y el #49 (US-33) chocó dos veces: mientras pasaba el CI entró otro merge. Con conflictos, GitHub no lanza el CI en el PR, así que no se puede fusionar.
+
+**Qué hicimos:** integrar `origin/main` en la rama **con merge, nunca con rebase** (los hashes se citan en `trazabilidad.md` y el *force push* está prohibido), conservar las dos partes, regenerar `trazabilidad-auto.md` con su script y fusionar en cuanto el CI pasa, pidiendo antes al equipo unos minutos sin merges.
+
+**Qué cambiaríamos:** que cada historia escriba solo su propio fichero (`pr-<id>.md` ya lo hace) y que los ficheros agregados se generen con un script al final. De paso, `coste.md` y `registro.md` no habrían quedado desordenados (secciones mezcladas y cabeceras de tabla repetidas tras tantos merges). No los reordenamos el último día para no tocar datos de otras personas con la congelación cerca.
+
+## 8. Un `merge` en la rama equivocada
+
+**Qué pasó:** un prompt para resolver los conflictos del #41 se lanzó estando en `evidencias-pc3`. Claude Code ejecutó `git merge origin/main` sin comprobar la rama, se dio cuenta y lo deshizo con `git reset --keep`. No se subió nada.
+
+**Qué cambiaríamos:** todos los prompts que hacen `merge` o `commit` empiezan ya con «comprueba con `git branch --show-current` en qué rama estoy y dímelo», y lo repiten antes de cada operación. Así lo hicimos desde entonces.
+
+## 9. Un commit hecho después del merge se queda fuera
+
+**Qué pasó:** las líneas de `decisiones.md` de US-31/32 y US-37 se commitearon en la rama de US-31/32 cuando su PR (#45) ya se había fusionado, así que no llegaron a `main`.
+
+**Qué hicimos:** detectarlo al preparar US-33 y añadirlas en ese change (están en `decisiones.md`).
+
+**Qué cambiaríamos:** el paso 7 de `/ciclo` (actualizar `decisiones.md`) va antes del push, nunca después de abrir el PR.
+
+## 10. La guía de prompts y el repo decían modelos distintos
+
+**Qué pasó:** las sesiones repetían «revisor Opus» porque lo decía el prompt, pero el frontmatter del revisor es `sonnet`. A partir de US-33 pedimos que las evidencias anoten el modelo **real** de cada subagente, que es el de su frontmatter.
+
+**Lo que se usó de verdad:** analista, probador, implementador y revisor en Sonnet; publicador y escribano en Haiku. Coincide con `sistema-agentes.md` y con el libro de coste.
