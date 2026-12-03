@@ -6,6 +6,7 @@ import { estacionesRouter } from './estaciones.js';
 import { incidenciasRouter } from './incidencias.js';
 import { prestamosRouter } from './prestamos.js';
 import { mantenimientoRouter } from './mantenimiento.js';
+import { vehiculosRouter } from './vehiculos.js';
 
 import type { BloqueoUsuarios } from '../domain/bloqueo.js';
 
@@ -19,5 +20,6 @@ export function buildRouter(deps: Deps): Router {
   router.use(incidenciasRouter(deps));
   router.use(prestamosRouter(deps));
   router.use(mantenimientoRouter(deps));
+  router.use(vehiculosRouter(deps));
   return router;
 }
