@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 133
+Criterios: 256 · con test: 142
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -38,11 +38,11 @@ Criterios: 256 · con test: 133
 | US-7 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-7 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-7 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
-| US-8 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-8 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-8 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-8 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-8 | CA5 | docs/trabajo/historias-E1.md | FALTA |
+| US-8 | CA1 | docs/trabajo/historias-E1.md | apps/web/test/App.test.tsx |
+| US-8 | CA2 | docs/trabajo/historias-E1.md | apps/web/test/App.test.tsx |
+| US-8 | CA3 | docs/trabajo/historias-E1.md | apps/web/test/App.test.tsx |
+| US-8 | CA4 | docs/trabajo/historias-E1.md | apps/web/test/App.test.tsx |
+| US-8 | CA5 | docs/trabajo/historias-E1.md | apps/web/test/App.test.tsx |
 | US-9 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-9 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-9 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
@@ -118,10 +118,10 @@ Criterios: 256 · con test: 133
 | US-24 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
 | US-24 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/routes/mantenimiento.test.ts |
 | US-24 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/routes/mantenimiento.test.ts |
-| US-25 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-25 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-25 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-25 | CA4 | docs/trabajo/historias-E2.md | FALTA |
+| US-25 | CA1 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
+| US-25 | CA2 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
+| US-25 | CA3 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
+| US-25 | CA4 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
 | US-26 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-26 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-26 | CA3 | docs/trabajo/historias-E2.md | FALTA |

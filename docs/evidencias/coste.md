@@ -529,3 +529,28 @@ Total: **22.06 $** de 50 $ (44%) · 2 sesiones
 - Balance de la máquina con US-23 incluido: 22.06 $ de 50 $ (44%), 2 sesiones. Frente a la salida de US-22 (20.02 $, 2 sesiones), sube 2.04 $. La sesión 393f6a0e se mantiene en 13.79 $; la sesión 8a925ae4 pasa de 6.23 $ (15:30) a 8.27 $ (15:45), un incremento de 2.04 $. La suma de las filas (22.06 $) coincide con el total. El libro no indica qué trabajo explica el incremento y no se atribuye a US-23; queda registrado tal cual.
 - Número de vueltas y persona responsable de US-23: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. Las dos sesiones de la salida aparecen como Sonnet 5.5.
+
+## Actualización para US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **12.61 $** de 50 $ (25%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-02 18:25 | Sonnet 5.5 | 30049e25 | 0.07 $ |
+| 2026-12-02 18:54 | Sonnet 5.5 | 5f85e32e | 2.17 $ |
+| 2026-12-03 15:44 | Opus 5.5 | c61cb55c | 10.37 $ |
+```
+
+### Reflexión para US-8 y US-25
+
+- Coste de US-8 ni de US-25 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas: 1 según `docs/trabajo/revision-us-8-25-pantalla-flota.md`. Persona responsable: sin medir (ningún fichero la registra).
+- Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 10.37 $); la salida no indica si corresponde a este change.
+- Diferencia respecto a la salida anterior (E1 API, 2026-12-03, 7.84 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 5.60 $ a 10.37 $ (+4.77 $). El total sube de 7.84 $ a 12.61 $. La suma de las filas coincide con el total. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.

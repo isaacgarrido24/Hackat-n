@@ -101,3 +101,11 @@
 ## US-23 exceso de 4 h al devolver (issue #28, commits a82a8b2, c212e4b y c857fd9)
 - `POST /api/prestamos/:id/devolver` marca `excedido` si el préstamo ya venía marcado o si han pasado más de 4 h desde el inicio (a las 4 h exactas no; a las 4 h y 1 s sí). La respuesta 200 da `prestamo.excedido` real y el campo nuevo `prestamo.excesoDesde` (inicio + 4 h en hora de Madrid, o `null`); el nombre del campo es una suposición.
 - Verificado: 5 criterios con test (CA1 a CA5) en `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; 10 fallos en rojo en `c212e4b` según el encargo; API 310 tests en 37 ficheros y APROBADO en G3 según la revisión, sin hallazgos altos ni medios. Pendiente: test de `excesoDesde` en horario de verano (hallazgo 1, baja).
+
+## US-8 pantalla de flota (issue #13, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Pantalla web de estaciones (cifras y semáforo NORMAL, LLENA o VACIA) y vehículos con filtros Tipo, Estación, Batería ≥ y Solo disponibles; batería baja visible y no reservable; selector de usuario de demo que envía `X-Usuario-Id`.
+- Verificado: 5 tests de US-8 en `apps/web/test/App.test.tsx` (en rojo en 23c35ac, en verde en 691c332 con vitest 5.1.2); revisión 2 APROBADO tras 1 vuelta; G3 aceptado por una persona. Hallazgo bajo abierto: `package-lock.json` sin auditar línea a línea.
+
+## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
+- Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.

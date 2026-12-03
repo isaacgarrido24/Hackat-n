@@ -213,3 +213,18 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - Campo nuevo `prestamo.excesoDesde`: suposición de nombre, igual que en el mantenimiento (US-24). No confirmado.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `133/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-22) era 128/256. El script registra US-23 CA1 a CA5 contra `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; la salida no se desglosa por historia.
+
+## Actualización US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change y revisiones. Hashes de la línea de entrega: tests `23c35ac`, implementación `691c332`, revisión 1 `a56e691`, vuelta 1 `a4682cd`, revisión 2 `42f5619`.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Ver la flota: estaciones y vehículos con filtros (issue #13, rama `us-8-25-pantalla-flota`) | sin medir | 1 vuelta (revisión 1 con hallazgo medio SPEC-DESVIADA sobre el mensaje de éxito; corregido en `a4682cd`; revisión 2 APROBADO en `42f5619`) | APROBADO en revisión 2 (`docs/trabajo/revision-us-8-25-pantalla-flota.md`); G2 aprobado (`docs/trabajo/g2-us-8-25-pantalla-flota.ok`); G3 aceptado por una persona. Hallazgos bajos abiertos: sin test del mensaje de éxito (revisión 2, hallazgo 2); diff de `package-lock.json` sin auditar línea a línea (revisión 1, hallazgo 3, informativo). | 5 tests de US-8 (CA1 a CA5) en `apps/web/test/App.test.tsx`. En rojo en `23c35ac` (no carga `src/App`); en verde en `691c332` con vitest 5.1.2 (9/9 entre US-8 y US-25). Revisión 1: `npm test` raíz 28 ficheros y 253 tests en verde. Detalle en `docs/trabajo/tests-us-8-25-pantalla-flota.md`. | sin medir por historia (el libro no separa por US; total de la máquina 12.61 $ de 50 $ en la salida del 2026-12-03 15:44, ver `coste.md`) |
+| US-25 · Ficha del vehículo: reservar y desbloquear con mensajes de error y éxito (issue #30, rama `us-8-25-pantalla-flota`) | sin medir | 1 vuelta (compartida con US-8: `a4682cd` corrige el mensaje de éxito) | APROBADO en revisión 2 (`docs/trabajo/revision-us-8-25-pantalla-flota.md`); G2 aprobado; G3 aceptado por una persona. Mismos hallazgos bajos que US-8; el mensaje de éxito de la ficha no tiene test. | 4 tests de US-25 (CA1 a CA4) en `apps/web/test/App.test.tsx`, mismo fichero y mismos commits que US-8. En rojo en `23c35ac`; en verde en `691c332` (9/9 con US-8). Detalle en `docs/trabajo/tests-us-8-25-pantalla-flota.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3), "Vueltas" por persona y el modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Discrepancia de hash: `docs/trabajo/revision-us-8-25-pantalla-flota.md` cita `e635521` como vuelta 1. Ese hash no está en la línea de entrega (`git log --ancestry-path 23c35ac..42e4d45` lista `a4682cd`, no `e635521`). Esta fila usa `a4682cd`. El informe no se ha modificado.
+- Dependencia: `apps/web/package.json` sube `vitest` a `^5.1.2`, aprobado por una persona. Con vitest 3.2.7 fallaban 5 de 9 tests por matchers de jest-dom no registrados (`docs/trabajo/impl-us-8-25-pantalla-flota.md`).
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `119/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
