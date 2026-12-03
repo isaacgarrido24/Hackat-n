@@ -33,7 +33,11 @@ export function listarVehiculos(u: string, f: Filtros) {
   return llamar<Vehiculo[]>('/api/vehiculos' + (s ? `?${s}` : ''), u);
 }
 
+export interface Reserva { id: string; expiraEn: string }
+export interface Prestamo { codigo: string }
+export interface RespuestaAccion { vehiculo: Vehiculo; reserva?: Reserva; prestamo?: Prestamo }
+
 export const reservar = (u: string, id: string) =>
-  llamar<{ vehiculo: Vehiculo }>(`/api/vehiculos/${encodeURIComponent(id)}/reservar`, u, 'POST');
+  llamar<RespuestaAccion>(`/api/vehiculos/${encodeURIComponent(id)}/reservar`, u, 'POST');
 export const desbloquear = (u: string, id: string) =>
-  llamar<{ vehiculo: Vehiculo }>(`/api/vehiculos/${encodeURIComponent(id)}/desbloquear`, u, 'POST');
+  llamar<RespuestaAccion>(`/api/vehiculos/${encodeURIComponent(id)}/desbloquear`, u, 'POST');

@@ -9,3 +9,7 @@ Ficheros nuevos en apps/web/src: api.ts, mensajes.ts, Estaciones.tsx, Vehiculos.
 
 ## Problema abierto (entorno, no código)
 `npm test` (y `npm test -w apps/web`) usa apps/web/node_modules/vitest 3.2.7, mientras `@testing-library/jest-dom/vitest` (hoisted en la raíz) importa vitest 5.1.2: los matchers jest-dom no se registran y fallan 5 de 9 tests ("Invalid Chai property: toHaveTextContent"). Con vitest 5.1.2 pasan los 9. Arreglo propuesto: en apps/web/package.json `"vitest": "^5.1.2"` (o alinear jest-dom) y `npm install` para deduplicar y actualizar el lock. No se ha aplicado: la ejecución de `npm install` fue denegada por el sistema de permisos.
+
+## Vuelta 1
+Hallazgo 1 (medio): el mensaje de éxito ya sale de la respuesta. En apps/web/src/api.ts se añaden los tipos `Reserva`, `Prestamo` y `RespuestaAccion`; en FichaVehiculo.tsx `textoExito` muestra «Reserva realizada: tienes hasta las HH:MM.» (de `reserva.expiraEn`, formateado en Europe/Madrid) o «Vehículo desbloqueado. Préstamo BC-XXXX. ¡Buen viaje!» (de `prestamo.codigo`).
+Resultado: `npm test` en verde (28 ficheros, 253 tests); `npm run build` en verde (tsc + vite build; api tsc). Sin tocar tests ni config.
