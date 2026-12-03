@@ -31,3 +31,7 @@
 ## US-17 batería mínima en patinetes (implementación d7af500, tests 2a9a732 y 571aeeb, issue #22)
 - Un patinete con batería inferior al 20 % (o nula) recibe 409 `BATERIA_INSUFICIENTE` al reservar y al desbloquear, tras R2 (`VEHICULO_NO_DISPONIBLE`); el 20 % exacto es válido y las bicis no tienen límite. Sin cambios en las respuestas 2xx.
 - Verificado: 6 tests de US-17 en verde (en rojo en 2a9a732) más 7 unitarios; API 104 tests en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: test de R1 antes que R5 (hallazgo 3, baja, para US-19).
+
+## US-16 un préstamo activo por usuario (specs f28c243, tests c393988, implementación c77e25d, issue #21)
+- `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `PRESTAMO_ACTIVO` si el usuario tiene un préstamo EN_CURSO o una reserva ACTIVA sobre otro vehículo (la reserva propia del mismo vehículo no bloquea); la regla va tras R2 y antes de R5. Sin cambios en las respuestas 2xx.
+- Verificado: 8 tests de integración (3 fallan en rojo en c393988) y 5 unitarios; API 117/117 en verde según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente: test de R4 antes que R5 al reservar (hallazgo 1, media) y CA5 con la hora 09:10 en vez de 09:15 (hallazgo 3, baja).

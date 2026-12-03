@@ -48,3 +48,15 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `34/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-13 era 30/162. La salida no desglosa por historia, así que los criterios de US-17 que cuenta el script son sin medir.
+
+## Actualización US-16 (issue #21, rama `us-16-un-prestamo-activo`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-16 · Un préstamo activo por usuario (issue #21, rama `us-16-un-prestamo-activo`) | sin medir | sin medir (una sola revisión registrada; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-16-un-prestamo-activo.md` realizada con Opus según el encargo (el informe no declara el modelo): APROBADO, sin hallazgos altos. **Hallazgo 1 (media) PENDIENTE**: falta test de R4 antes que R5 al reservar; la tarea 2.2 está marcada como hecha. **Hallazgo 2 (media)**: campo `actividad` opcional, decisión de diseño; cubrir en US-19. **Hallazgo 3 (baja) PENDIENTE**: CA5 dice 09:15 y usa 09:10; relevante con US-18. Hallazgos 4 y 5 (baja) tal cual. Detalle en `docs/evidencias/pr-us-16-un-prestamo-activo.md`. | 8 tests de integración en `apps/api/src/routes/prestamo-activo.test.ts` (CA1 a CA5 y tres de orden); en rojo en `c393988` (3 fallan por aserción, 5 pasan) y en verde en `c77e25d`. Más 5 tests unitarios del validador en `apps/api/src/domain/actividad.test.ts` (en rojo en `c393988`: módulo inexistente). API: 117 tests en verde (16 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-16-un-prestamo-activo.md`. | sin medir por historia (el libro no separa por US; total de la máquina 11.36 $ de 50 $ en la salida del 2026-12-03 12:50, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `39/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-17 era 34/162. La salida no desglosa por historia, así que los criterios de US-16 que cuenta el script son sin medir.
