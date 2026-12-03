@@ -431,3 +431,27 @@ Total: **0.00 $** de 50 $ (0%) · 3 sesiones
 - Número de vueltas de US-42 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, pero ningún fichero las relaciona con US-42.
 - Diferencia respecto a la salida anterior (US-41, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. No aparece ninguna sesión nueva. Queda registrado tal cual.
+
+## Actualización para US-21 (issue #26, rama `us-21-validar-devolucion`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **18.76 $** de 50 $ (38%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 15:22 | Sonnet 5.5 | 8a925ae4 | 4.98 $ |
+```
+
+### Reflexión para US-21
+
+- Coste de US-21 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-21 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-20, 2026-12-03, total 17.30 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 3.51 $ (15:11) a 4.98 $ (15:22), un incremento de 1.47 $. El total pasa de 17.30 $ a 18.76 $. La suma de las filas (18.77 $) difiere del total (18.76 $) por redondeo de la propia salida. Los ficheros no permiten atribuir el incremento a US-21; queda registrado tal cual.
