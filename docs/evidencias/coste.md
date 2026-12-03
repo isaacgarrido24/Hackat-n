@@ -529,3 +529,28 @@ Total: **12.61 $** de 50 $ (25%) · 3 sesiones
 - Número de vueltas: 1 según `docs/trabajo/revision-us-8-25-pantalla-flota.md`. Persona responsable: sin medir (ningún fichero la registra).
 - Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 10.37 $); la salida no indica si corresponde a este change.
 - Diferencia respecto a la salida anterior (E1 API, 2026-12-03, 7.84 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 5.60 $ a 10.37 $ (+4.77 $). El total sube de 7.84 $ a 12.61 $. La suma de las filas coincide con el total. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.
+
+## Actualización para rediseño Gestalt US-8 y US-25 (issues #13 y #30, change `us-8-25-rediseno`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina (la salida de esta ejecución se copia a continuación; las salidas anteriores de este fichero se conservan).
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **13.53 $** de 50 $ (27%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-02 18:25 | Sonnet 5.5 | 30049e25 | 0.07 $ |
+| 2026-12-02 18:54 | Sonnet 5.5 | 5f85e32e | 2.17 $ |
+| 2026-12-03 15:51 | Opus 5.5 | c61cb55c | 11.30 $ |
+```
+
+### Reflexión para US-8 y US-25 (rediseño)
+
+- Coste de US-8 ni de US-25 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas del rediseño: 1 revisión registrada, APROBADO, sin correcciones registradas en ficheros. Persona responsable: sin medir.
+- Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 11.30 $); la salida no indica si corresponde a este change.
+- Diferencia respecto a la salida anterior (US-8 y US-25 de la entrega funcional, 2026-12-03, 12.61 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 10.37 $ (15:44) a 11.30 $ (15:51), un incremento de 0.93 $. El total sube de 12.61 $ a 13.53 $. La suma de las filas (13.54 $) difiere del total (13.53 $) por redondeo de la propia salida. Los ficheros no permiten atribuir el incremento a este rediseño; queda registrado tal cual.
