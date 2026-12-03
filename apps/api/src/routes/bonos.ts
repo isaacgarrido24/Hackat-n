@@ -8,7 +8,10 @@ const cuerpo = z.object({
   desde: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'desde debe ser YYYY-MM-DD')
-    .refine((s) => new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s, 'desde no es una fecha real'),
+    .refine((s) => {
+      const d = new Date(`${s}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+    }, 'desde no es una fecha real'),
 });
 
 export function bonosRouter({ db, now }: Deps): Router {
