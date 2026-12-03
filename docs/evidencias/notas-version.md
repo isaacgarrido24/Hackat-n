@@ -39,3 +39,7 @@
 ## US-16 un préstamo activo por usuario (specs f28c243, tests c393988, implementación c77e25d, issue #21)
 - `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `PRESTAMO_ACTIVO` si el usuario tiene un préstamo EN_CURSO o una reserva ACTIVA sobre otro vehículo (la reserva propia del mismo vehículo no bloquea); la regla va tras R2 y antes de R5. Sin cambios en las respuestas 2xx.
 - Verificado: 8 tests de integración (3 fallan en rojo en c393988) y 5 unitarios; API 117/117 en verde según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente: test de R4 antes que R5 al reservar (hallazgo 1, media) y CA5 con la hora 09:10 en vez de 09:15 (hallazgo 3, baja).
+
+## US-15 usuario bloqueado (specs 95bd6e7, tests b619305, implementación 8bffa19, issue #20)
+- `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `USUARIO_BLOQUEADO` si el puerto `BloqueoUsuarios` (opcional en `createApp`; por defecto nadie bloqueado) dice que el usuario está bloqueado; la regla va tras R2 y antes de R4. Sin cambios en las respuestas 2xx.
+- Verificado: 8 tests de integración y 4 unitarios (en rojo en b619305: 5 fallos de aserción y 1 fichero sin cargar); 129/129 en 18 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente para US-19: órdenes R3 frente a R4 al desbloquear, R2 y R5 frente a R3 al reservar, y reloj inyectado al desbloquear (hallazgos 1 a 3, media).

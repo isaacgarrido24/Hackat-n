@@ -66,3 +66,15 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `39/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-17 era 34/162. La salida no desglosa por historia, así que los criterios de US-16 que cuenta el script son sin medir.
+
+## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-15 · Usuario bloqueado (issue #20, rama `us-15-usuario-bloqueado`) | PC2 aceptó G3; resto de roles sin medir | 0 (0 correcciones) | APROBADO en G3 (aceptado por PC2 el 2026-12-03); revisión `docs/trabajo/revision-us-15-usuario-bloqueado.md` realizada con Opus según el encargo (el informe no declara el modelo): APROBADO, sin hallazgos altos. Tres hallazgos de cobertura de severidad media **PENDIENTES para US-19**: H1 (falta orden R3 antes que R4 al desbloquear), H2 (faltan órdenes R2 antes que R3 y R3 antes que R5 al reservar) y H3 (el test del reloj inyectado solo cubre reservar). Hallazgos bajos informativos (excepción del puerto da 500 con rollback; puerto síncrono). Detalle en `docs/evidencias/pr-us-15-usuario-bloqueado.md`. | 12 tests de US-15: 8 de integración en `apps/api/src/routes/bloqueo.test.ts` (CA1 a CA3, usuario no bloqueado, reloj inyectado y tres de orden) y 4 unitarios en `apps/api/src/domain/bloqueo.test.ts`. En rojo en `b619305` (5 fallos de aserción en la API y 1 fichero sin cargar; 120 previos pasan) y en verde en `8bffa19`. API: 129 tests en verde (18 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-15-usuario-bloqueado.md`. | sin medir por historia (el libro no separa por US; total de la máquina 13.45 $ de 50 $ en la salida del 2026-12-03 13:04, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona" (salvo PC2 para G3), "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero del change: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `42/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-16 era 39/162. Los tres criterios de US-15 (CA1 a CA3) ya cuentan con test en el script; el resto de la cifra no se desglosa por historia.

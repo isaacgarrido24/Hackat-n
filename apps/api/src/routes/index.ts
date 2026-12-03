@@ -5,7 +5,9 @@ import { bonosRouter } from './bonos.js';
 import { estacionesRouter } from './estaciones.js';
 import { prestamosRouter } from './prestamos.js';
 
-export interface Deps { db: Db; now: Clock }
+import type { BloqueoUsuarios } from '../domain/bloqueo.js';
+
+export interface Deps { db: Db; now: Clock; bloqueos?: BloqueoUsuarios }
 
 /** Punto de montaje: cada épica añade UNA línea con su router. */
 export function buildRouter(deps: Deps): Router {
