@@ -20,6 +20,7 @@ Ver `.claude/memory/glosario.md`.
 - 2026-12-03 · US-31/US-32 · calcularImporte (apps/api/src/domain/tarifas.ts) recibe los minutos ya redondeados por E2 y no redondea; devuelve céntimos enteros. Change solo de dominio; US-20 de E2 llamará a estas funciones · contrato acordado con PC2 (E2 US-20) · PC3
 - 2026-12-03 · US-37 · Orden de validación de POST /api/usuarios/:id/bonos: forma (VALIDACION 422) → titular (NO_ES_TITULAR 409) → fecha (FECHA_NO_PERMITIDA 422) → solapamiento (BONO_YA_ACTIVO 409) · no revelar si otro usuario tiene bono; E3 no fija el orden · PC3 en G2
 - 2026-12-03 · US-33 · bonoVigente(bonos, inicio) decide el bono por el día de inicio en Europe/Madrid (desde y hasta incluidos) y mapea BONO_* a BASICO/PLUS; PLUS en patinete = floor((base+1)/2) · E3 R2 y redondeo .5 hacia arriba en enteros · PC3 en G2
+- 2026-12-03 · US-34/US-35 · calcularCargo({ tipo, minutos, bono, pagadoHoyCent, excedido }) → { importeCent, recargoCent, bonoAplicado }: importe tras bono y limitado a 600 − pagadoHoyCent; recargo 500 si excedido, aparte del tope (no mira los minutos; excedido lo decide E2 R12). pagadoEnDia(prestamos, fin) suma importeCent (sin recargo) de los préstamos con fin el mismo día natural en Europe/Madrid · ampliación del contrato con PC2 (E2 US-20 las llamará al devolver) · PC3
 
 ## Base común (CONFIRMADA 2026-12-02 por PC1)
 - API bajo `/api` (lo fija `stack-y-estandares.md`). Usuario de demo en la cabecera `X-Usuario-Id` (u1…u5).

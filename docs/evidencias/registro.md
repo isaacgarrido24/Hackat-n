@@ -67,6 +67,20 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `39/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-17 era 34/162. La salida no desglosa por historia, así que los criterios de US-16 que cuenta el script son sin medir.
 
+## Actualización US-34 y US-35 (issues #36 y #37, rama `us-34-35-tope-recargo`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. Una fila por historia.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-34 · Limitar lo cobrado por el tope diario (issue #36, rama `us-34-35-tope-recargo`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros | APROBADO por la revisión independiente, sin hallazgos altos ni medios (`docs/trabajo/revision-us-34-35-tope-recargo.md`); G2 APROBADO el 2026-12-03 (`docs/trabajo/g2-us-34-35-tope-recargo.ok`); G3: sin registro en ficheros. P3 (viaje no cobrado, E4 R7) abierta: afecta al cómputo del tope. | 6 tests de US-34 en `apps/api/src/domain/tarifas-tope.test.ts` (CA1 a CA5 y «cambio de día en Madrid»); en rojo en `1d4fd84` (los 9 tests de US-34 y US-35 fallan, 0 pasan) y en verde en `f0f35d2`. Comparten fichero con US-35. `npm test` raíz 134 tests pasan según la revisión. Detalle en `docs/trabajo/tests-us-34-35-tope-recargo.md`. | sin medir por historia (el libro no separa por US; total de la máquina 6.60 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+| US-35 · Sumar el recargo por exceso de 4 h (issue #37, rama `us-34-35-tope-recargo`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros | APROBADO por la revisión independiente (mismo change que US-34); G2 APROBADO el 2026-12-03; G3: sin registro en ficheros. Limitación conocida: sin test de que `calcularCargo` ignore los minutos para decidir el exceso (decidida por una persona). | 3 tests de US-35 en `apps/api/src/domain/tarifas-tope.test.ts` (CA1 a CA3); mismos commits que US-34. Detalle en `docs/trabajo/tests-us-34-35-tope-recargo.md`. | sin medir por historia (ver fila de US-34 y `coste.md`) |
+
+Notas:
+- "Persona" y "Vueltas" no están en ningún fichero del change: sin medir o como se indica en la tabla.
+- Modelos por rol según `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet, escribano haiku. El orquestador es sonnet según el encargo. El modelo de cada sesión no se puede comprobar en `coste.md`.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `54/162 criterios con test` en esta ejecución (2026-12-03). El script lee los criterios de US-34 y US-35 de `docs/trabajo/historias-E3.md` y los cuenta con test (8 filas). El cambio de día en Madrid no es un CA de `historias-E3.md`, así que no entra en el conteo.
+
 ## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
 
 Fila añadida al final del fichero, sin tocar las anteriores.
