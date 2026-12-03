@@ -47,8 +47,14 @@ export function reportarIncidencia(
 ): Incidencia {
   const descripcion = validarDescripcion(descripcionEntrada);
   return db.transaction(() => {
-    const vehiculo = db.prepare('SELECT id FROM vehiculos WHERE id = ?').get(vehiculoId);
+    const vehiculo = db.prepare('SELECT id, tipo FROM vehiculos WHERE id = ?').get(vehiculoId) as
+      | { id: string; tipo: string }
+      | undefined;
     if (!vehiculo) throw new DomainError('NO_ENCONTRADO', `Vehículo no encontrado: ${vehiculoId}`);
+    // R2: BATERIA solo aplica a patinetes.
+    if (tipo === 'BATERIA' && vehiculo.tipo !== 'PATINETE') {
+      throw new DomainError('TIPO_NO_APLICABLE', 'El tipo BATERIA solo se puede reportar sobre un patinete');
+    }
     const max = db
       .prepare("SELECT COALESCE(MAX(CAST(SUBSTR(id, 4) AS INTEGER)), 0) m FROM incidencias WHERE id LIKE 'IN-%'")
       .get() as { m: number };

@@ -579,3 +579,28 @@ Total: **13.53 $** de 50 $ (27%) · 3 sesiones
 - Número de vueltas del rediseño: 1 revisión registrada, APROBADO, sin correcciones registradas en ficheros. Persona responsable: sin medir.
 - Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 11.30 $); la salida no indica si corresponde a este change.
 - Diferencia respecto a la salida anterior (US-8 y US-25 de la entrega funcional, 2026-12-03, 12.61 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 10.37 $ (15:44) a 11.30 $ (15:51), un incremento de 0.93 $. El total sube de 12.61 $ a 13.53 $. La suma de las filas (13.54 $) difiere del total (13.53 $) por redondeo de la propia salida. Los ficheros no permiten atribuir el incremento a este rediseño; queda registrado tal cual.
+
+## Actualización para US-43 (issue #54, rama `us-43-bateria-solo-patinetes`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **0.00 $** de 50 $ (0%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 18:59 | Haiku 5.5 | 13b09e96 | 0.00 $ |
+| 2026-12-02 16:02 | Sonnet 5.5 | 9e7e2f1e | 0.00 $ |
+| 2026-12-02 16:02 | Haiku 5.5 | f6fd85e9 | 0.00 $ |
+```
+
+### Reflexión para US-43
+
+- Coste de US-43 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-43 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, anteriores a esta historia; ningún fichero las relaciona con US-43.
+- Diferencia respecto a la salida anterior (US-42, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. Queda registrado tal cual.
