@@ -131,6 +131,18 @@ Notas:
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `59/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-14 era 53/162. Los CA1 a CA6 de US-24 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
 - La correspondencia de CA5 y CA6 que da el script (solo `routes/mantenimiento.test.ts`) difiere en CA6 de la de la revisión (también `domain/mantenimiento.test.ts`, CA1). La PR usa la de la revisión.
 
+## Actualización US-42 (issue #53, rama `us-42-validar-descripcion`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-42 · Validar la descripción de la incidencia (issue #53, rama `us-42-validar-descripcion`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-42-validar-descripcion.md` declara «Sin desviaciones») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado el 2026-12-03 (`docs/trabajo/g2-us-42-validar-descripcion.ok`); revisión `docs/trabajo/revision-us-42-validar-descripcion.md`: APROBADO, sin hallazgos altos ni medios; 2 hallazgos de baja gravedad (el recorte y los puntos de código Unicode vienen del contrato y no de la historia, duda D-6; `z.unknown()` en zod, sin fallo). Modelo del revisor no declarado en el informe. Detalle en `docs/evidencias/pr-us-42-validar-descripcion.md`. | 38 tests de US-42: 27 en `apps/api/src/domain/incidencias-descripcion.test.ts` y 11 en `apps/api/src/routes/incidencias-descripcion.test.ts`. En rojo en `1cdf1a9`: 34 fallan (todos los nuevos) y 4 ya pasaban (CA3 con «abcde», CA4 con 200 caracteres, tipo ALARMA con descripción inválida en la ruta, y vehículo inexistente en dominio). En verde en `80e5e20`: `npm test` 198/198 en 23 ficheros según la revisión; US-41 intacto. Detalle en `docs/trabajo/tests-us-42-validar-descripcion.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `61/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-41 era 56/256. El script registra US-42 CA1 a CA5 contra `apps/api/src/routes/incidencias-descripcion.test.ts`; la cifra no se desglosa por historia en la salida del script.
+
 ## Actualización E1 API: US-2 a US-4 y US-5, US-6, US-7, US-9 (issues #7, #8, #9, #10, #11, #12, #14; rama `us-e1-api`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Changes `us-2-3-4-estaciones` y `us-5-6-7-9-vehiculos`. US-8 (issue #13) no forma parte de estos changes y no tiene fila.

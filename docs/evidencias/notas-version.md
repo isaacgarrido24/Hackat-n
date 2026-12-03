@@ -64,6 +64,10 @@
 - `POST /api/mantenimiento/ejecutar` (sin cuerpo, cabecera `X-Usuario-Id`, sin comprobación de rol) marca `excedido = 1` en los préstamos EN_CURSO con más de 4 h desde el inicio (a las 4 h exactas no); responde 200 `{ marcados: [{ codigo, excesoDesde }] }` con `excesoDesde` = inicio + 4 h en hora de Madrid. Es idempotente y no cambia el estado del préstamo.
 - Verificado: 11 tests de US-24 en verde (5 de dominio y 6 de rutas), en rojo en `2249718` (11 fallos según el encargo); API 152/152 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: cobertura de horario de verano y cambio de hora (hallazgo 1, baja).
 
+## US-42 validar la descripción de la incidencia (issue #53, commits d75c503, 1cdf1a9, 80e5e20 y c91c403)
+- `POST /api/vehiculos/:id/incidencias` rechaza con 422 `DESCRIPCION_INVALIDA` una descripción ausente, no cadena, de solo espacios o de menos de 5 o más de 200 caracteres tras recortarla (sin crear incidencia); 5 y 200 caracteres exactos dan 201 y se guarda el texto recortado. Se cuentan puntos de código Unicode.
+- Verificado: 38 tests de US-42 (34 en rojo en `1cdf1a9`, 4 ya pasaban); `npm test` 198/198 en 23 ficheros según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Pendiente: orden de R1 frente a R2 a R4 (US-43 a US-45).
+
 ## E1 API: US-2 a US-4 (issues #7, #8, #9; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
 - US-2 (#7): `GET /api/estaciones` añade `bicisDisponibles`, `patinetesDisponibles` y `docksLibres` (AVERIADO y RESERVADO ocupan dock, EN_USO no); `GET /api/estaciones/:id` nuevo. Solo lectura.
 - Verificado: 5 tests de US-2 (en rojo en 5bc09e4, en verde en efca11a); revisión APROBADO sin hallazgos altos ni medios.

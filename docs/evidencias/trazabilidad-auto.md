@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 105
+Criterios: 256 · con test: 110
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -169,11 +169,11 @@ Criterios: 256 · con test: 105
 | US-41 | CA1 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias.test.ts |
 | US-41 | CA3 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias.test.ts |
 | US-41 | CA4 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias.test.ts |
-| US-42 | CA1 | docs/trabajo/historias-E4.md | FALTA |
-| US-42 | CA2 | docs/trabajo/historias-E4.md | FALTA |
-| US-42 | CA3 | docs/trabajo/historias-E4.md | FALTA |
-| US-42 | CA4 | docs/trabajo/historias-E4.md | FALTA |
-| US-42 | CA5 | docs/trabajo/historias-E4.md | FALTA |
+| US-42 | CA1 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
+| US-42 | CA2 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
+| US-42 | CA3 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
+| US-42 | CA4 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
+| US-42 | CA5 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
 | US-43 | CA1 | docs/trabajo/historias-E4.md | FALTA |
 | US-43 | CA2 | docs/trabajo/historias-E4.md | FALTA |
 | US-43 | CA3 | docs/trabajo/historias-E4.md | FALTA |
