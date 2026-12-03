@@ -47,3 +47,7 @@
 ## US-14 vehículos no disponibles (issue #19, commits 963ae9e, 0e4205d y 1c14eaf)
 - Reservar o desbloquear un vehículo AVERIADO, EN_USO o RESERVADO por otro (y reservar uno RESERVADO por su propio titular) responde 409 `VEHICULO_NO_DISPONIBLE` sin cambiar estados; desbloquear la reserva propia ACTIVA sigue dando 201. Sin código nuevo: R2 ya existía.
 - Verificado: 4 tests de US-14 en verde (ya pasaban en `0e4205d`, sin fase roja real), API 141/141 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: orden entre R2 y R1, R3 a R6 en US-19.
+
+## US-41 reportar una incidencia sobre un vehículo (issue #52, commits af1acc4, 68a9fa6 y 78cf1d6)
+- `POST /api/vehiculos/:id/incidencias` con `{ tipo, descripcion }` crea una incidencia ABIERTA con gravedad derivada del tipo (FRENOS y PINCHAZO GRAVE; BATERIA, LUCES, CADENA y OTRO LEVE): 201 con `IN-NNN`; 404 `NO_ENCONTRADO` si el vehículo no existe; 422 `VALIDACION` sin cabecera `X-Usuario-Id` o con tipo desconocido. Reportar no cambia el estado del vehículo (R5 a R7 llegan en US-46 a US-48).
+- Verificado: 19 tests de US-41 en la revisión (9 de dominio y 10 de rutas; 9 de rutas en rojo en `68a9fa6` y CA4 ya pasaba); API 160/160 en 21 ficheros y build OK según la revisión APROBADO; G3 aceptado por una persona. Sin fallos de tests tras el commit en rojo. Pendiente: validación de descripción (US-42) y orden de reglas (US-19).
