@@ -4,6 +4,7 @@ import type { Clock } from '../clock.js';
 import { bonosRouter } from './bonos.js';
 import { estacionesRouter } from './estaciones.js';
 import { prestamosRouter } from './prestamos.js';
+import { mantenimientoRouter } from './mantenimiento.js';
 
 import type { BloqueoUsuarios } from '../domain/bloqueo.js';
 
@@ -15,5 +16,6 @@ export function buildRouter(deps: Deps): Router {
   router.use(bonosRouter(deps));
   router.use(estacionesRouter(deps));
   router.use(prestamosRouter(deps));
+  router.use(mantenimientoRouter(deps));
   return router;
 }
