@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 42
+Criterios: 162 · con test: 49
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -133,13 +133,13 @@ Criterios: 162 · con test: 42
 | US-32 | CA1 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
 | US-32 | CA2 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
 | US-32 | CA3 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
-| US-33 | CA1 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA2 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA3 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA4 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA5 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA6 | docs/trabajo/historias-E3.md | FALTA |
-| US-33 | CA7 | docs/trabajo/historias-E3.md | FALTA |
+| US-33 | CA1 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA2 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA3 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA4 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA5 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA6 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
+| US-33 | CA7 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
 | US-34 | CA1 | docs/trabajo/historias-E3.md | FALTA |
 | US-34 | CA2 | docs/trabajo/historias-E3.md | FALTA |
 | US-34 | CA3 | docs/trabajo/historias-E3.md | FALTA |
@@ -166,7 +166,3 @@ Criterios: 162 · con test: 42
 | US-39 | CA2 | docs/trabajo/historias-E3.md | FALTA |
 | US-39 | CA3 | docs/trabajo/historias-E3.md | FALTA |
 | US-39 | CA4 | docs/trabajo/historias-E3.md | FALTA |
-
-## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
-
-Ejecución de `node packages/tools/trazabilidad.mjs` el 2026-12-03: `42/162 criterios con test` (antes 39/162 con US-16). Las filas de US-15 (CA1 a CA3) las genera el script y apuntan a `apps/api/src/routes/bloqueo.test.ts` y `apps/api/src/domain/bloqueo.test.ts`. El script sobrescribe este fichero en cada ejecución; la correspondencia criterio -> test completa, con mutaciones, está en `docs/evidencias/pr-us-15-usuario-bloqueado.md`.
