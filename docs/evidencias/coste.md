@@ -407,3 +407,28 @@ Total: **0.00 $** de 50 $ (0%) · 3 sesiones
 - Número de vueltas de US-42 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, pero ningún fichero las relaciona con US-42.
 - Diferencia respecto a la salida anterior (US-41, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. No aparece ninguna sesión nueva. Queda registrado tal cual.
+
+## Actualización para US-43 (issue #54, rama `us-43-bateria-solo-patinetes`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **0.00 $** de 50 $ (0%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 18:59 | Haiku 5.5 | 13b09e96 | 0.00 $ |
+| 2026-12-02 16:02 | Sonnet 5.5 | 9e7e2f1e | 0.00 $ |
+| 2026-12-02 16:02 | Haiku 5.5 | f6fd85e9 | 0.00 $ |
+```
+
+### Reflexión para US-43
+
+- Coste de US-43 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-43 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, anteriores a esta historia; ningún fichero las relaciona con US-43.
+- Diferencia respecto a la salida anterior (US-42, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. Queda registrado tal cual.
