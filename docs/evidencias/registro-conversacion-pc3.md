@@ -486,4 +486,12 @@ Registro de la sesión de apoyo con Claude (aplicación de escritorio, fuera de 
 | Coste en la máquina de PC3 | 6,60 $ de 50 $ (13 %) en 21 sesiones, a la salida del cierre de US-34/35. No separable por historia | `docs/evidencias/coste.md` |
 | Modelos usados | Sesión, analista, probador, implementador y revisor: Sonnet. Publicador y escribano: Haiku. Opus: ninguno en el trabajo de PC3 | frontmatter de `.claude/agents/` y libro de coste |
 
+### 16:35 · Pieza propia de PC3 (prompt 5)
+
+**Hallazgo:** de la rama `isaac` solo está en `main` el PR #2 (`openspec init`). El commit «Sistemas agentes Isaac» no se fusionó, y en la tabla de piezas de `sistema-agentes.md` la columna «Dueño» está vacía. Las normas exigen al menos una pieza del sistema por persona (criterio G).
+
+**Decisión:** no fusionar la rama `isaac` antigua (es anterior a los agentes actuales y chocaría con ellos). Hacer el prompt 5 sobre **`/ciclo`**, que según las normas no puede ser de un solo dueño. La mejora convierte las lecciones 7 a 9 en reglas del orquestador: comprobar la rama antes de cada merge o commit, integrar `origin/main` con merge antes del PR (regenerando `trazabilidad-auto.md`), registrar en `decisiones.md` antes del push y commits con ficheros concretos. Se anota a PC3 como dueño de esa mejora en `sistema-agentes.md`.
+
+**Plazo:** fusionado antes de las 17:10 (congelación a las 17:30).
+
 **Lección:** los ficheros de evidencias compartidos de solo añadir provocan conflictos en cadena cuando se trabaja en paralelo. Mejor que cada historia escriba su propio fichero (`pr-<id>.md` ya lo hace) y que los ficheros agregados se generen al final.
