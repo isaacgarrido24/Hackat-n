@@ -32,3 +32,41 @@ export function bonoVigente(bonos: BonoParaTarifa[], inicio: Date): 'BASICO' | '
   if (!b) return null;
   return b.tipo === 'BONO_PLUS' ? 'PLUS' : 'BASICO';
 }
+
+export const TOPE_DIARIO_CENT = 600;
+export const RECARGO_EXCESO_CENT = 500;
+
+export interface ParamsCargo {
+  tipo: TipoVehiculoTarifa;
+  minutos: number;
+  bono: 'BASICO' | 'PLUS' | null;
+  pagadoHoyCent: number;
+  excedido: boolean;
+}
+
+export interface Cargo {
+  importeCent: number;
+  recargoCent: number;
+  bonoAplicado: 'BASICO' | 'PLUS' | null;
+}
+
+/** Bono primero, tope diario después; el recargo va aparte y no cuenta para el tope. */
+export function calcularCargo(p: ParamsCargo): Cargo {
+  const base = calcularImporte({ tipo: p.tipo, minutos: p.minutos, bono: p.bono });
+  return {
+    importeCent: Math.min(base, Math.max(0, TOPE_DIARIO_CENT - p.pagadoHoyCent)),
+    recargoCent: p.excedido ? RECARGO_EXCESO_CENT : 0,
+    bonoAplicado: p.bono,
+  };
+}
+
+/** Suma el importe (sin recargo) de los préstamos devueltos el mismo día Madrid que `fin`. */
+export function pagadoEnDia(
+  prestamos: { fin: Date | string; importeCent: number }[],
+  fin: Date,
+): number {
+  const dia = hoyMadrid(new Date(fin));
+  return prestamos
+    .filter((x) => hoyMadrid(new Date(x.fin)) === dia)
+    .reduce((s, x) => s + x.importeCent, 0);
+}
