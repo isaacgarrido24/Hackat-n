@@ -72,3 +72,32 @@ export function desbloquearVehiculo(db: Db, now: Date, vehiculoId: string, usuar
     };
   })();
 }
+
+export interface PrestamoFila { id: string; codigo: string; vehiculo_id: string; usuario_id: string; estacion_origen_id: string; inicio: string; estado: string }
+export interface CtxDevolver { prestamo: PrestamoFila; vehiculo: VehiculoFila; usuarioId: string; estacionId: string }
+
+/** Lista ordenada de reglas de devolución; vacía hasta US-21 (R7, R8, R9). */
+export const validadoresDevolver: Validator<CtxDevolver>[] = [];
+
+export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioId: string, estacionId: string) {
+  return db.transaction(() => {
+    const prestamo = db.prepare('SELECT * FROM prestamos WHERE id = ?').get(prestamoId) as PrestamoFila | undefined;
+    if (!prestamo) throw new DomainError('NO_ENCONTRADO', `Préstamo no encontrado: ${prestamoId}`);
+    if (prestamo.estado === 'FINALIZADO') throw new DomainError('PRESTAMO_YA_FINALIZADO', `El préstamo ${prestamoId} ya está finalizado`);
+    const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(prestamo.vehiculo_id) as VehiculoFila;
+    const err = runRules(validadoresDevolver, { prestamo, vehiculo, usuarioId, estacionId }, now);
+    if (err) throw err;
+    const fin = now.toISOString();
+    const minutos = Math.ceil((now.getTime() - new Date(prestamo.inicio).getTime()) / 60000);
+    db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ? WHERE id = ?").run(fin, minutos, estacionId, prestamoId);
+    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(estacionId, vehiculo.id);
+    return {
+      vehiculo: { id: vehiculo.id, tipo: vehiculo.tipo, estacionId, estado: 'DISPONIBLE', bateria: vehiculo.bateria },
+      prestamo: {
+        codigo: prestamo.codigo, vehiculoId: prestamo.vehiculo_id, usuarioId: prestamo.usuario_id,
+        estacionOrigenId: prestamo.estacion_origen_id, estacionDestinoId: estacionId,
+        inicio: prestamo.inicio, fin, minutos, estado: 'FINALIZADO' as const, excedido: false,
+      },
+    };
+  })();
+}
