@@ -155,6 +155,19 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `61/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-41 era 56/256. El script registra US-42 CA1 a CA5 contra `apps/api/src/routes/incidencias-descripcion.test.ts`; la cifra no se desglosa por historia en la salida del script.
 
+## Actualización US-21 (issue #26, rama `us-21-validar-devolucion`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de US-20 (PR #79, borrador): fusionar #79 primero.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-21 · Validar la devolución: titular, estación operativa y dock libre (issue #26, rama `us-21-validar-devolucion`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación). Excepción de proceso: se reescribió el test `validadoresDevolver` de `apps/api/src/domain/devolucion.test.ts` (de US-20) con confirmación de Bogdan | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-21-validar-devolucion.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Tres hallazgos de baja gravedad: falta test de `PRESTAMO_YA_FINALIZADO` frente a no titular (hallazgo 1, abierto); carrera no probable con `better-sqlite3` síncrono (hallazgo 2, sin acción); `docksLibres` devuelve 0 si la estación no existe (hallazgo 3, sin acción). Cierra el hallazgo 3 (media) de US-20. Detalle en `docs/evidencias/pr-us-21-validar-devolucion.md`. | 3 ficheros de tests nuevos: `apps/api/src/routes/validar-devolucion.test.ts` (CA1 a CA8), `apps/api/src/domain/validar-devolucion.test.ts` y `apps/api/src/domain/docks.test.ts`. En rojo en `f8a1f2a` (15 fallos según el encargo; ningún fichero lo registra y no existe `docs/trabajo/tests-us-21-validar-devolucion.md`). En verde tras `1fcc2a3`: 213 tests en 29 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 18.76 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `88/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-42) era 61/256. La salida no desglosa por historia, así que los CA1 a CA8 de US-21 que cuenta el script son sin medir.
+- El test reescrito de US-20 (`validadoresDevolver`) es una excepción de proceso, no un cambio de alcance de US-20.
+
 ## Actualización E1 API: US-2 a US-4 y US-5, US-6, US-7, US-9 (issues #7, #8, #9, #10, #11, #12, #14; rama `us-e1-api`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Changes `us-2-3-4-estaciones` y `us-5-6-7-9-vehiculos`. US-8 (issue #13) no forma parte de estos changes y no tiene fila.

@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 115
+Criterios: 256 · con test: 123
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -94,14 +94,14 @@ Criterios: 256 · con test: 115
 | US-20 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
 | US-20 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
 | US-20 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
-| US-21 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA5 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA6 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA7 | docs/trabajo/historias-E2.md | FALTA |
-| US-21 | CA8 | docs/trabajo/historias-E2.md | FALTA |
+| US-21 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/docks.test.ts, apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/docks.test.ts, apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA7 | docs/trabajo/historias-E2.md | apps/api/src/routes/validar-devolucion.test.ts |
+| US-21 | CA8 | docs/trabajo/historias-E2.md | apps/api/src/routes/validar-devolucion.test.ts |
 | US-22 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-22 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-22 | CA3 | docs/trabajo/historias-E2.md | FALTA |

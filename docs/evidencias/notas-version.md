@@ -72,6 +72,10 @@
 - `POST /api/vehiculos/:id/incidencias` rechaza con 422 `DESCRIPCION_INVALIDA` una descripción ausente, no cadena, de solo espacios o de menos de 5 o más de 200 caracteres tras recortarla (sin crear incidencia); 5 y 200 caracteres exactos dan 201 y se guarda el texto recortado. Se cuentan puntos de código Unicode.
 - Verificado: 38 tests de US-42 (34 en rojo en `1cdf1a9`, 4 ya pasaban); `npm test` 198/198 en 23 ficheros según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Pendiente: orden de R1 frente a R2 a R4 (US-43 a US-45).
 
+## US-21 validar la devolución (issue #26, commits 7fd4c86, f8a1f2a y 1fcc2a3)
+- `POST /api/prestamos/:id/devolver` valida, tras 404 y 409 `PRESTAMO_YA_FINALIZADO`, el titular (409 `NO_ES_TITULAR`), que la estación exista y esté activa (409 `ESTACION_NO_OPERATIVA`) y que tenga dock libre (409 `ESTACION_LLENA`, cuentan DISPONIBLE, RESERVADO y AVERIADO). Ningún error cambia préstamo ni vehículo.
+- Verificado: 3 ficheros de tests nuevos (CA1 a CA8 y dominio); 15 fallos en rojo en `f8a1f2a` según el encargo; 213 tests en verde en 29 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Excepción de proceso: test `validadoresDevolver` de US-20 reescrito con confirmación de Bogdan. Depende de US-20: fusionar PR #79 antes.
+
 ## E1 API: US-2 a US-4 (issues #7, #8, #9; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
 - US-2 (#7): `GET /api/estaciones` añade `bicisDisponibles`, `patinetesDisponibles` y `docksLibres` (AVERIADO y RESERVADO ocupan dock, EN_USO no); `GET /api/estaciones/:id` nuevo. Solo lectura.
 - Verificado: 5 tests de US-2 (en rojo en 5bc09e4, en verde en efca11a); revisión APROBADO sin hallazgos altos ni medios.

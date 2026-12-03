@@ -66,8 +66,7 @@ describe('[US-20] devolverVehiculo', () => {
       .toThrowError(expect.objectContaining({ code: 'NO_ENCONTRADO' }));
   });
 
-  it('[US-20] validadoresDevolver está exportada y vacía (punto de inserción de US-21)', () => {
+  it('[US-20] validadoresDevolver está exportada como lista (US-21 la puebla)', () => {
     expect(Array.isArray(validadoresDevolver)).toBe(true);
-    expect(validadoresDevolver).toHaveLength(0);
   });
 });
