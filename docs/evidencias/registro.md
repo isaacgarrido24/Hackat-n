@@ -155,6 +155,19 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `61/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-41 era 56/256. El script registra US-42 CA1 a CA5 contra `apps/api/src/routes/incidencias-descripcion.test.ts`; la cifra no se desglosa por historia en la salida del script.
 
+## Actualización US-21 (issue #26, rama `us-21-validar-devolucion`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de US-20 (PR #79, borrador): fusionar #79 primero.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-21 · Validar la devolución: titular, estación operativa y dock libre (issue #26, rama `us-21-validar-devolucion`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación). Excepción de proceso: se reescribió el test `validadoresDevolver` de `apps/api/src/domain/devolucion.test.ts` (de US-20) con confirmación de Bogdan | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-21-validar-devolucion.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Tres hallazgos de baja gravedad: falta test de `PRESTAMO_YA_FINALIZADO` frente a no titular (hallazgo 1, abierto); carrera no probable con `better-sqlite3` síncrono (hallazgo 2, sin acción); `docksLibres` devuelve 0 si la estación no existe (hallazgo 3, sin acción). Cierra el hallazgo 3 (media) de US-20. Detalle en `docs/evidencias/pr-us-21-validar-devolucion.md`. | 3 ficheros de tests nuevos: `apps/api/src/routes/validar-devolucion.test.ts` (CA1 a CA8), `apps/api/src/domain/validar-devolucion.test.ts` y `apps/api/src/domain/docks.test.ts`. En rojo en `f8a1f2a` (15 fallos según el encargo; ningún fichero lo registra y no existe `docs/trabajo/tests-us-21-validar-devolucion.md`). En verde tras `1fcc2a3`: 213 tests en 29 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 18.76 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `88/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-42) era 61/256. La salida no desglosa por historia, así que los CA1 a CA8 de US-21 que cuenta el script son sin medir.
+- El test reescrito de US-20 (`validadoresDevolver`) es una excepción de proceso, no un cambio de alcance de US-20.
+
 ## Actualización E1 API: US-2 a US-4 y US-5, US-6, US-7, US-9 (issues #7, #8, #9, #10, #11, #12, #14; rama `us-e1-api`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Changes `us-2-3-4-estaciones` y `us-5-6-7-9-vehiculos`. US-8 (issue #13) no forma parte de estos changes y no tiene fila.
@@ -174,6 +187,49 @@ Notas:
 - Los informes de revisión no declaran el modelo del revisor: sin medir.
 - Los commits de este lote (`e35a9ef`, `5bc09e4`, `efca11a`, `7cd9c20`) se titulan «US-2 a US-9», pero US-8 (issue #13) no está en los dos changes revisados: no hay revisión, tests ni fila para US-8 en este lote.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `105/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
+
+## Actualización US-22 (issue #27, rama `us-22-bateria-devolver`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de US-21 (PR #83, borrador), que parte de US-20 (PR #79, borrador): fusionar #79, después #83 y por último este PR.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-22 · Descontar la batería del patinete al devolver (issue #27, rama `us-22-bateria-devolver`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-22-bateria-devolver.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Dos hallazgos de baja gravedad: falta test de que un rechazo por R7 a R9 deja la batería intacta (hallazgo 1); los tests no cambiaron tras `c6794d0` (hallazgo 2). Detalle en `docs/evidencias/pr-us-22-bateria-devolver.md`. | 5 criterios (CA1 a CA5) con test en `apps/api/src/routes/bateria-devolver.test.ts` y `apps/api/src/domain/bateria-viaje.test.ts`. En rojo en `c6794d0`: 12 fallos según el encargo (ningún fichero lo registra; no existe `docs/trabajo/tests-us-22-bateria-devolver.md`). API: 265 tests en 33 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 20.02 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Supuesto de R11: la fórmula usa los minutos ya redondeados hacia arriba. 09:10:00 a 09:12:30 son 3 minutos y gastan 1 punto (test de CA4).
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `128/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-21) era 88/256. Los CA1 a CA5 de US-22 aparecen con test en el fichero generado; la salida no se desglosa por historia.
+
+## Actualización US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change y revisiones. Hashes de la línea de entrega: tests `23c35ac`, implementación `691c332`, revisión 1 `a56e691`, vuelta 1 `a4682cd`, revisión 2 `42f5619`.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Ver la flota: estaciones y vehículos con filtros (issue #13, rama `us-8-25-pantalla-flota`) | sin medir | 1 vuelta (revisión 1 con hallazgo medio SPEC-DESVIADA sobre el mensaje de éxito; corregido en `a4682cd`; revisión 2 APROBADO en `42f5619`) | APROBADO en revisión 2 (`docs/trabajo/revision-us-8-25-pantalla-flota.md`); G2 aprobado (`docs/trabajo/g2-us-8-25-pantalla-flota.ok`); G3 aceptado por una persona. Hallazgos bajos abiertos: sin test del mensaje de éxito (revisión 2, hallazgo 2); diff de `package-lock.json` sin auditar línea a línea (revisión 1, hallazgo 3, informativo). | 5 tests de US-8 (CA1 a CA5) en `apps/web/test/App.test.tsx`. En rojo en `23c35ac` (no carga `src/App`); en verde en `691c332` con vitest 5.1.2 (9/9 entre US-8 y US-25). Revisión 1: `npm test` raíz 28 ficheros y 253 tests en verde. Detalle en `docs/trabajo/tests-us-8-25-pantalla-flota.md`. | sin medir por historia (el libro no separa por US; total de la máquina 12.61 $ de 50 $ en la salida del 2026-12-03 15:44, ver `coste.md`) |
+| US-25 · Ficha del vehículo: reservar y desbloquear con mensajes de error y éxito (issue #30, rama `us-8-25-pantalla-flota`) | sin medir | 1 vuelta (compartida con US-8: `a4682cd` corrige el mensaje de éxito) | APROBADO en revisión 2 (`docs/trabajo/revision-us-8-25-pantalla-flota.md`); G2 aprobado; G3 aceptado por una persona. Mismos hallazgos bajos que US-8; el mensaje de éxito de la ficha no tiene test. | 4 tests de US-25 (CA1 a CA4) en `apps/web/test/App.test.tsx`, mismo fichero y mismos commits que US-8. En rojo en `23c35ac`; en verde en `691c332` (9/9 con US-8). Detalle en `docs/trabajo/tests-us-8-25-pantalla-flota.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3), "Vueltas" por persona y el modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Discrepancia de hash: `docs/trabajo/revision-us-8-25-pantalla-flota.md` cita `e635521` como vuelta 1. Ese hash no está en la línea de entrega (`git log --ancestry-path 23c35ac..42e4d45` lista `a4682cd`, no `e635521`). Esta fila usa `a4682cd`. El informe no se ha modificado.
+- Dependencia: `apps/web/package.json` sube `vitest` a `^5.1.2`, aprobado por una persona. Con vitest 3.2.7 fallaban 5 de 9 tests por matchers de jest-dom no registrados (`docs/trabajo/impl-us-8-25-pantalla-flota.md`).
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `119/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
+
+## Actualización rediseño Gestalt US-8 y US-25 (issues #13 y #30, change `us-8-25-rediseno`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `59ead3e`, implementación `659c985`, archivo del change `1375398`, revisión `a49120f`. Las dos issues ya están cerradas: el PR no lleva `Closes`.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Ver la flota, rediseño Gestalt (issue #13, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros (`docs/trabajo/impl-us-8-25-rediseno.md`: «Desviaciones: ninguna») | APROBADO en `docs/trabajo/revision-us-8-25-rediseno.md`, sin hallazgos altos ni medios; 2 hallazgos bajos (ficha sin `role="dialog"` ni cierre con Escape; estado escrito como texto en el chip). G3 aceptado por una persona («ha mejorado bastante»), según el encargo. G2: sin registro en ficheros. | 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (saludo, tarjeta de estación, batería baja con barra, lista vacía). En rojo en `59ead3e`: 3 fallan por aserción (saludo, barra de estación, barra de batería); «Lista vacía» ya pasa sin cambios, así que no tiene fase roja. En verde según la revisión: web 14/14 en 2 ficheros (9 previos de `App.test.tsx` sin editar, más 5 nuevos); total 28 ficheros y 253 tests. El informe no registra el hash del commit en verde. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (el libro no separa por US; total de la máquina 13.53 $ de 50 $ en la salida del 2026-12-03 15:51, 3 sesiones, ver `coste.md`) |
+| US-25 · Ficha del vehículo, rediseño Gestalt (issue #30, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | igual que US-8 (mismo change y misma revisión) | APROBADO en la misma revisión que US-8; G3 aceptado por una persona («ha mejorado bastante»), según el encargo. Los hallazgos bajos de la ficha son los mismos que en US-8. | 1 test de US-25 en `apps/web/test/Rediseno.test.tsx` (`[US-25] Abrir y cerrar la ficha`, botón «Cerrar»). En rojo en `59ead3e` (sin botón «Cerrar»); en verde según la revisión, dentro de los 14/14. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3, sin nombre en ficheros), "Vueltas" por persona y el modelo del escribano (Haiku 5.5) no aparecen en ningún fichero: sin medir.
+- La revisión no declara el modelo del revisor: sin medir.
+- Verificación visual manual en `npm run dev` no realizada por el implementador (`docs/trabajo/impl-us-8-25-rediseno.md`); el contraste AA se eligió por diseño y no se midió con herramienta.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `137/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 119/256. La salida no desglosa por historia, así que la diferencia no se puede atribuir a este change: sin medir.
 
 ## Actualización US-43 (issue #54, rama `us-43-bateria-solo-patinetes`)
 

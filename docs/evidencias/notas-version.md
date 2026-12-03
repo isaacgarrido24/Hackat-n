@@ -72,6 +72,10 @@
 - `POST /api/vehiculos/:id/incidencias` rechaza con 422 `DESCRIPCION_INVALIDA` una descripción ausente, no cadena, de solo espacios o de menos de 5 o más de 200 caracteres tras recortarla (sin crear incidencia); 5 y 200 caracteres exactos dan 201 y se guarda el texto recortado. Se cuentan puntos de código Unicode.
 - Verificado: 38 tests de US-42 (34 en rojo en `1cdf1a9`, 4 ya pasaban); `npm test` 198/198 en 23 ficheros según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Pendiente: orden de R1 frente a R2 a R4 (US-43 a US-45).
 
+## US-21 validar la devolución (issue #26, commits 7fd4c86, f8a1f2a y 1fcc2a3)
+- `POST /api/prestamos/:id/devolver` valida, tras 404 y 409 `PRESTAMO_YA_FINALIZADO`, el titular (409 `NO_ES_TITULAR`), que la estación exista y esté activa (409 `ESTACION_NO_OPERATIVA`) y que tenga dock libre (409 `ESTACION_LLENA`, cuentan DISPONIBLE, RESERVADO y AVERIADO). Ningún error cambia préstamo ni vehículo.
+- Verificado: 3 ficheros de tests nuevos (CA1 a CA8 y dominio); 15 fallos en rojo en `f8a1f2a` según el encargo; 213 tests en verde en 29 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Excepción de proceso: test `validadoresDevolver` de US-20 reescrito con confirmación de Bogdan. Depende de US-20: fusionar PR #79 antes.
+
 ## E1 API: US-2 a US-4 (issues #7, #8, #9; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
 - US-2 (#7): `GET /api/estaciones` añade `bicisDisponibles`, `patinetesDisponibles` y `docksLibres` (AVERIADO y RESERVADO ocupan dock, EN_USO no); `GET /api/estaciones/:id` nuevo. Solo lectura.
 - Verificado: 5 tests de US-2 (en rojo en 5bc09e4, en verde en efca11a); revisión APROBADO sin hallazgos altos ni medios.
@@ -89,6 +93,24 @@
 - Verificado: 4 tests de US-7 (en rojo en 5bc09e4, en verde en efca11a); mismo informe APROBADO. Hallazgo bajo: D12 (`reservable=false` fuera de DISPONIBLE) sin criterio que lo cubra.
 - US-9 (#14): los EN_USO no aparecen en la búsqueda; `estacionId` de estación inactiva da 404, y la forma (422) se valida antes que la existencia (D11).
 - Verificado: 4 tests de US-9 (CA3 pasaba ya en rojo por el 404 genérico); en verde en efca11a; mismo informe APROBADO.
+
+## US-22 descontar la batería del patinete al devolver (issue #27, commits f57be69, c6794d0, d9ac5f1 y 62263d6)
+- `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
+- Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
+
+## US-8 pantalla de flota (issue #13, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Pantalla web de estaciones (cifras y semáforo NORMAL, LLENA o VACIA) y vehículos con filtros Tipo, Estación, Batería ≥ y Solo disponibles; batería baja visible y no reservable; selector de usuario de demo que envía `X-Usuario-Id`.
+- Verificado: 5 tests de US-8 en `apps/web/test/App.test.tsx` (en rojo en 23c35ac, en verde en 691c332 con vitest 5.1.2); revisión 2 APROBADO tras 1 vuelta; G3 aceptado por una persona. Hallazgo bajo abierto: `package-lock.json` sin auditar línea a línea.
+
+## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
+- Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.
+
+## Rediseño Gestalt de la pantalla de flota (US-8 y US-25, issues #13 y #30, change `us-8-25-rediseno`, commits 59ead3e, 659c985, 1375398)
+- US-8 (#13): misma pantalla con nueva jerarquía visual: saludo «Hola, {nombre}», select «Usuario» discreto, tarjetas de estación con barra de ocupación y semáforo con icono y texto, y tarjetas de vehículo con barra de batería; filtros en una barra común, rejilla responsive y resaltado breve de la tarjeta tras una acción. Solo presentación: API y mensajes sin cambios.
+- Verificado: 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (3 en rojo en 59ead3e; «Lista vacía» ya pasaba); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona («ha mejorado bastante»).
+- US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
+- Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
 
 ## US-43 BATERIA solo sobre patinetes (issue #54, commits b5fcb03, 71cd97b, 0839ba3 y cd74dcd)
 - `POST /api/vehiculos/:id/incidencias` responde 422 `TIPO_NO_APLICABLE` si `tipo` es BATERIA y el vehículo no es un patinete (sin crear incidencia), tras R1 y el 404; sobre un patinete BATERIA da 201 y los demás tipos siguen aceptándose en cualquier vehículo.

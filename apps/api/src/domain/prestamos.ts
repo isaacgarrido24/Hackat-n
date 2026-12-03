@@ -3,10 +3,11 @@ import type { Db } from '../db/connection.js';
 import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
 import { dentroDeServicio } from './horario.js';
-import { bateriaSuficiente } from './bateria.js';
+import { bateriaSuficiente, bateriaTrasViaje } from './bateria.js';
 import { sinBloqueos, usuarioNoBloqueado, type BloqueoUsuarios } from './bloqueo.js';
 import { actividadDeUsuario, sinPrestamoActivo, type Actividad } from './actividad.js';
 import type { VehiculoFila } from './reservas.js';
+import { docksLibres } from './docks.js';
 
 export interface ReservaFila { id: string; vehiculo_id: string; usuario_id: string; estado: string }
 export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null; actividad?: Actividad; bloqueado?: boolean }
@@ -74,10 +75,23 @@ export function desbloquearVehiculo(db: Db, now: Date, vehiculoId: string, usuar
 }
 
 export interface PrestamoFila { id: string; codigo: string; vehiculo_id: string; usuario_id: string; estacion_origen_id: string; inicio: string; estado: string }
-export interface CtxDevolver { prestamo: PrestamoFila; vehiculo: VehiculoFila; usuarioId: string; estacionId: string }
+export interface EstacionFila { id: string; nombre: string; capacidad: number; activa: number }
+export interface CtxDevolver { prestamo: PrestamoFila; vehiculo: VehiculoFila; usuarioId: string; estacionId: string; estacion: EstacionFila | null; docksLibres: number }
 
-/** Lista ordenada de reglas de devolución; vacía hasta US-21 (R7, R8, R9). */
-export const validadoresDevolver: Validator<CtxDevolver>[] = [];
+/** R7: solo el titular del préstamo puede devolver. */
+export const soloTitular: Validator<CtxDevolver> = ({ prestamo, usuarioId }) =>
+  prestamo.usuario_id === usuarioId ? null : new DomainError('NO_ES_TITULAR', 'Solo el titular del préstamo puede devolver el vehículo');
+
+/** R8: la estación debe existir y estar activa. */
+export const estacionOperativa: Validator<CtxDevolver> = ({ estacion, estacionId }) =>
+  estacion && estacion.activa ? null : new DomainError('ESTACION_NO_OPERATIVA', `La estación ${estacionId} no está operativa`);
+
+/** R9: la estación debe tener algún dock libre. */
+export const estacionConDock: Validator<CtxDevolver> = ({ docksLibres, estacionId }) =>
+  docksLibres > 0 ? null : new DomainError('ESTACION_LLENA', `La estación ${estacionId} no tiene docks libres`);
+
+/** Lista ordenada de reglas de devolución (R7, R8, R9). */
+export const validadoresDevolver: Validator<CtxDevolver>[] = [soloTitular, estacionOperativa, estacionConDock];
 
 export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioId: string, estacionId: string) {
   return db.transaction(() => {
@@ -85,14 +99,16 @@ export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioI
     if (!prestamo) throw new DomainError('NO_ENCONTRADO', `Préstamo no encontrado: ${prestamoId}`);
     if (prestamo.estado === 'FINALIZADO') throw new DomainError('PRESTAMO_YA_FINALIZADO', `El préstamo ${prestamoId} ya está finalizado`);
     const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(prestamo.vehiculo_id) as VehiculoFila;
-    const err = runRules(validadoresDevolver, { prestamo, vehiculo, usuarioId, estacionId }, now);
+    const estacion = (db.prepare('SELECT * FROM estaciones WHERE id = ?').get(estacionId) as EstacionFila | undefined) ?? null;
+    const err = runRules(validadoresDevolver, { prestamo, vehiculo, usuarioId, estacionId, estacion, docksLibres: docksLibres(db, estacionId) }, now);
     if (err) throw err;
     const fin = now.toISOString();
     const minutos = Math.ceil((now.getTime() - new Date(prestamo.inicio).getTime()) / 60000);
     db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ? WHERE id = ?").run(fin, minutos, estacionId, prestamoId);
-    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(estacionId, vehiculo.id);
+    const bateria = bateriaTrasViaje(vehiculo.tipo, vehiculo.bateria, minutos);
+    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ?, bateria = ? WHERE id = ?").run(estacionId, bateria, vehiculo.id);
     return {
-      vehiculo: { id: vehiculo.id, tipo: vehiculo.tipo, estacionId, estado: 'DISPONIBLE', bateria: vehiculo.bateria },
+      vehiculo: { id: vehiculo.id, tipo: vehiculo.tipo, estacionId, estado: 'DISPONIBLE', bateria },
       prestamo: {
         codigo: prestamo.codigo, vehiculoId: prestamo.vehiculo_id, usuarioId: prestamo.usuario_id,
         estacionOrigenId: prestamo.estacion_origen_id, estacionDestinoId: estacionId,
