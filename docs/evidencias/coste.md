@@ -505,6 +505,31 @@ Total: **20.02 $** de 50 $ (40%) · 2 sesiones
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
 - Diferencia respecto a la salida anterior (US-21, 2026-12-03, total 18.76 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 4.98 $ (15:22) a 6.23 $ (15:30), un incremento de 1.25 $. El total pasa de 18.76 $ a 20.02 $. La suma de las filas (20.02 $) coincide con el total. Los ficheros no permiten atribuir el incremento a US-22; queda registrado tal cual.
 
+## Actualización para US-23 (issue #28, rama `us-23-excedido-devolver`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan. Es la última historia de PC2 en E2: se añade el balance de la máquina con la salida literal del comando.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **22.06 $** de 50 $ (44%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 15:45 | Sonnet 5.5 | 8a925ae4 | 8.27 $ |
+```
+
+### Balance para US-23 y PC2 en E2
+
+- Coste de US-23 por separado: sin medir. El libro suma las sesiones de la máquina, no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Balance de PC2 en E2: sin medir. El total de 22.06 $ es el de la máquina entera y no se puede repartir entre personas con los ficheros ni con el comando.
+- Balance de la máquina con US-23 incluido: 22.06 $ de 50 $ (44%), 2 sesiones. Frente a la salida de US-22 (20.02 $, 2 sesiones), sube 2.04 $. La sesión 393f6a0e se mantiene en 13.79 $; la sesión 8a925ae4 pasa de 6.23 $ (15:30) a 8.27 $ (15:45), un incremento de 2.04 $. La suma de las filas (22.06 $) coincide con el total. El libro no indica qué trabajo explica el incremento y no se atribuye a US-23; queda registrado tal cual.
+- Número de vueltas y persona responsable de US-23: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. Las dos sesiones de la salida aparecen como Sonnet 5.5.
+
 ## Actualización para US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
 
 Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
