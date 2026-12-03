@@ -11,3 +11,9 @@ export const bateriaSuficiente: Validator<{ vehiculo: VehiculoFila }> = ({ vehic
   const actual = vehiculo.bateria === null ? 'desconocida' : `${vehiculo.bateria} %`;
   return new DomainError('BATERIA_INSUFICIENTE', `Batería ${actual}, mínimo ${BATERIA_MINIMA} %`);
 };
+
+/** R11: un patinete gasta 1 punto de batería cada 3 minutos (ya redondeados hacia arriba), sin bajar de 0. */
+export function bateriaTrasViaje(tipo: string, bateria: number | null, minutos: number): number | null {
+  if (tipo !== 'PATINETE' || bateria === null) return bateria;
+  return Math.max(0, bateria - Math.floor(minutos / 3));
+}
