@@ -91,3 +91,15 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `53/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-15 era 42/162. Los CA1 a CA4 de US-14 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
 - `docs/evidencias/trazabilidad.md` no se modifica en esta historia: es el ejemplo de US-37 y ninguna historia posterior lo ha actualizado.
+
+## Actualización US-41 (issue #52, rama `us-41-reportar-incidencia`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-41 · Reportar una incidencia sobre un vehículo (API) (issue #52, rama `us-41-reportar-incidencia`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-41-reportar-incidencia.md` declara «Desviaciones: ninguna») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado (`docs/trabajo/g2-us-41-reportar-incidencia.ok`); revisión `docs/trabajo/revision-us-41-reportar-incidencia.md`: APROBADO, sin hallazgos altos ni medios; 3 hallazgos de baja gravedad (ver `docs/evidencias/pr-us-41-reportar-incidencia.md`). Modelo del revisor no declarado en el informe. | 19 tests de US-41: 9 en `apps/api/src/domain/incidencias.test.ts` (1 de `TIPOS_INCIDENCIA`, 6 de gravedad por tipo, 1 de IN-002, 1 de `NO_ENCONTRADO`) y 10 en `apps/api/src/routes/incidencias.test.ts` (CA1 x2, CA2 x4, CA3, CA4, sin cabecera y tipo desconocido). En rojo en `68a9fa6`: 9 de ruta fallan por aserción (404 en lugar de 201 o 422) y CA4 pasa ya (la ruta no existe y el 404 genérico coincide); los 9 de dominio no se ejecutan (módulo inexistente). En verde en `78cf1d6`: API 160/160 en 21 ficheros y build OK según la revisión. Nota: `docs/trabajo/tests-us-41-reportar-incidencia.md` dice «8 tests de dominio»; el fichero tiene 9 y la revisión también dice 9. Detalle en `docs/trabajo/tests-us-41-reportar-incidencia.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `56/256 criterios con test` en esta ejecución (2026-12-03). El script registra US-41 CA1, CA3 y CA4 contra `apps/api/src/routes/incidencias.test.ts`, pero no detecta CA2 (el test está en un `it.each` con el identificador en la plantilla del título). La cifra no se desglosa por historia en la salida del script.
