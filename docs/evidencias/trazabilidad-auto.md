@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 148
+Criterios: 256 · con test: 154
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -122,9 +122,9 @@ Criterios: 256 · con test: 148
 | US-25 | CA2 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
 | US-25 | CA3 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
 | US-25 | CA4 | docs/trabajo/historias-E2.md | apps/web/test/App.test.tsx |
-| US-26 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-26 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-26 | CA3 | docs/trabajo/historias-E2.md | FALTA |
+| US-26 | CA1 | docs/trabajo/historias-E2.md | apps/web/test/PrestamoEnCurso.test.tsx |
+| US-26 | CA2 | docs/trabajo/historias-E2.md | apps/web/test/PrestamoEnCurso.test.tsx |
+| US-26 | CA3 | docs/trabajo/historias-E2.md | apps/web/test/PrestamoEnCurso.test.tsx |
 | US-31 | CA1 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
 | US-31 | CA2 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
 | US-31 | CA3 | docs/trabajo/historias-E3.md | apps/api/src/domain/tarifas.test.ts |
@@ -174,9 +174,9 @@ Criterios: 256 · con test: 148
 | US-42 | CA3 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
 | US-42 | CA4 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
 | US-42 | CA5 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-descripcion.test.ts |
-| US-43 | CA1 | docs/trabajo/historias-E4.md | FALTA |
-| US-43 | CA2 | docs/trabajo/historias-E4.md | FALTA |
-| US-43 | CA3 | docs/trabajo/historias-E4.md | FALTA |
+| US-43 | CA1 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-tipo.test.ts |
+| US-43 | CA2 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-tipo.test.ts |
+| US-43 | CA3 | docs/trabajo/historias-E4.md | apps/api/src/routes/incidencias-tipo.test.ts |
 | US-44 | CA1 | docs/trabajo/historias-E4.md | FALTA |
 | US-44 | CA2 | docs/trabajo/historias-E4.md | FALTA |
 | US-44 | CA3 | docs/trabajo/historias-E4.md | FALTA |

@@ -100,3 +100,35 @@ main { max-width: 1100px; margin: 0 auto; padding: var(--e3); display: grid; gap
   .acciones { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .tarjeta { transition: none; } }
+
+/* Experiencia por pasos */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.portada { background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-osc) 100%); color: #fff; border-radius: calc(var(--radio) + 6px); padding: var(--e4); display: grid; gap: var(--e3); box-shadow: 0 10px 30px rgba(8, 68, 55, .25); }
+.portada__etiqueta { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #bfe3d9; }
+.portada h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.15; font-weight: 800; max-width: 22ch; }
+.portada__sub { margin: 0; color: #e3f2ee; max-width: 52ch; }
+.resumen { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--e3); }
+.resumen div { display: flex; flex-direction: column-reverse; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: var(--radio); padding: var(--e3); }
+.resumen strong { margin: 0; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.resumen span { font-size: .8rem; color: #cfe8e1; }
+
+.pasos { position: relative; display: grid; gap: var(--e3); }
+.pasos::before { content: ""; position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px; background: var(--color-borde); }
+.paso { position: relative; background: var(--color-tarjeta); border: 1px solid var(--color-borde); border-radius: var(--radio); box-shadow: 0 1px 2px rgba(23,35,38,.06); transition: box-shadow .2s; }
+.paso--abierto { box-shadow: 0 6px 20px rgba(23,35,38,.08); }
+.paso__titulo { margin: 0; font-size: 1rem; }
+.paso__boton { font: inherit; color: inherit; width: 100%; display: flex; align-items: center; gap: var(--e3); padding: var(--e3); background: none; border: 0; border-radius: var(--radio); cursor: pointer; text-align: left; min-height: 64px; }
+.paso__boton:hover { background: #f4f9f7; }
+.paso__numero { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--color-primario); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--color-tarjeta); position: relative; z-index: 1; }
+.paso__texto { flex: 1; display: grid; gap: 2px; }
+.paso__nombre { font-size: 1.15rem; font-weight: 800; }
+.paso__resumen { font-size: .9rem; color: var(--color-suave); }
+.paso__flecha { color: var(--color-primario); font-size: 1.2rem; transition: transform .2s; }
+.paso--abierto .paso__flecha { transform: rotate(180deg); }
+.paso__cuerpo { padding: 0 var(--e3); }
+.paso--abierto .paso__cuerpo { padding-bottom: var(--e3); }
+.tarjeta--estacion { transition: transform .2s, box-shadow .2s, background .4s; }
+.tarjeta--estacion:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23,35,38,.12); }
+.tarjeta__ver { margin-top: auto; min-height: 44px; }
+.boton--secundario:hover:not(:disabled) { background: #eaf4f1; }
+@media (prefers-reduced-motion: reduce) { .paso, .paso__flecha, .tarjeta--estacion { transition: none; } .tarjeta--estacion:hover { transform: none; } }

@@ -4,6 +4,7 @@ import { mensajeDeError } from './mensajes';
 import { Estaciones } from './Estaciones';
 import { Vehiculos } from './Vehiculos';
 import { FichaVehiculo } from './FichaVehiculo';
+import { Paso } from './Paso';
 import { PrestamoEnCurso } from './PrestamoEnCurso';
 import './styles.css';
 
@@ -27,6 +28,8 @@ export default function App() {
   const [cargando, setCargando] = useState(true);
   const [cargandoVeh, setCargandoVeh] = useState(true);
   const [resaltado, setResaltado] = useState<{ vehiculo: string; estacion: string | null } | null>(null);
+  const [abiertos, setAbiertos] = useState({ 1: true, 2: true, 3: false });
+  const alternar = (n: 1 | 2 | 3) => setAbiertos((a) => ({ ...a, [n]: !a[n] }));
   const temporizador = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(temporizador.current), []);
 
@@ -49,6 +52,18 @@ export default function App() {
     cargarEstaciones();
     cargarVehiculos();
   }
+
+  function verVehiculos(id: string) {
+    setFiltros((f) => ({ ...f, estacionId: id }));
+    setAbiertos((a) => ({ ...a, 2: true }));
+    setTimeout(() => document.getElementById('paso-2')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 0);
+  }
+  function elegir(v: Vehiculo) { setElegido(v); setAbiertos((a) => ({ ...a, 3: true })); }
+  function cerrar() { setElegido(null); setAbiertos((a) => ({ ...a, 3: false })); }
+
+  const bicis = estaciones.reduce((n, e) => n + e.bicisDisponibles, 0);
+  const patinetes = estaciones.reduce((n, e) => n + e.patinetesDisponibles, 0);
+  const estSel = estaciones.find((e) => e.id === filtros.estacionId);
 
   const actual = USUARIOS.find((u) => u.id === usuario) ?? USUARIOS[0];
 
@@ -76,17 +91,40 @@ export default function App() {
           <PrestamoEnCurso key={prestamos[usuario].codigo} prestamo={prestamos[usuario]} usuario={usuario} estaciones={estaciones}
             onDevuelto={(r) => { if (r.prestamo) setPrestamos((p) => ({ ...p, [usuario]: r.prestamo! })); setElegido(null); cargarEstaciones(); cargarVehiculos(); }} />
         )}
-        <Estaciones estaciones={estaciones} error={errEst} cargando={cargando}
-          resaltada={resaltado?.estacion ?? null} />
-        <Vehiculos estaciones={estaciones} filtros={filtros} onFiltros={setFiltros}
-          vehiculos={vehiculos} error={errVeh} cargando={cargandoVeh}
-          resaltado={resaltado?.vehiculo ?? null} onElegir={setElegido} />
-        {elegido && (
-          <div className="superposicion">
-            <FichaVehiculo key={elegido.id} vehiculo={elegido} usuario={usuario}
-              onCambio={cambio} onCerrar={() => setElegido(null)} />
+        <section className="portada" aria-labelledby="portada-titulo">
+          <p className="portada__etiqueta">Movilidad del campus</p>
+          <h2 id="portada-titulo">Coge una bici o un patinete del campus en tres pasos</h2>
+          <p className="portada__sub">Elige estación, escoge vehículo y resérvalo o desbloquéalo al momento.</p>
+          <div className="resumen" aria-label="Resumen de la flota" role="region">
+            <div><strong>{bicis} bicis</strong><span>disponibles ahora</span></div>
+            <div><strong>{patinetes} patinetes</strong><span>disponibles ahora</span></div>
+            <div><strong>{estaciones.length} estaciones</strong><span>activas</span></div>
           </div>
-        )}
+        </section>
+        <div className="pasos">
+          <Paso numero={1} titulo="Elige estación" abierto={abiertos[1]} onAlternar={() => alternar(1)}
+            resumen={estSel ? estSel.nombre : 'Todas las estaciones'}>
+            <Estaciones estaciones={estaciones} error={errEst} cargando={cargando}
+              resaltada={resaltado?.estacion ?? null} onVer={verVehiculos} />
+          </Paso>
+          <Paso numero={2} titulo="Elige vehículo" id="paso-2" abierto={abiertos[2]} onAlternar={() => alternar(2)}
+            resumen={`${estSel ? estSel.nombre + ' · ' : ''}${vehiculos.length} ${vehiculos.length === 1 ? 'vehículo' : 'vehículos'}`}>
+            <Vehiculos estaciones={estaciones} filtros={filtros} onFiltros={setFiltros}
+              vehiculos={vehiculos} error={errVeh} cargando={cargandoVeh}
+              resaltado={resaltado?.vehiculo ?? null} onElegir={elegir} />
+          </Paso>
+          <Paso numero={3} titulo="Reserva o desbloquea" abierto={abiertos[3]} onAlternar={() => alternar(3)}
+            resumen={elegido ? elegido.id : 'Ningún vehículo elegido'}>
+            {elegido ? (
+              <div className="superposicion">
+                <FichaVehiculo key={elegido.id} vehiculo={elegido} usuario={usuario}
+                  onCambio={cambio} onCerrar={cerrar} />
+              </div>
+            ) : (
+              <p className="vacio">Elige un vehículo en el paso 2 para reservarlo o desbloquearlo.</p>
+            )}
+          </Paso>
+        </div>
       </main>
     </>
   );

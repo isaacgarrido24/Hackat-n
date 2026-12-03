@@ -267,3 +267,17 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `78/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior era 75/256. El script registra US-43 CA1 a CA3 contra `apps/api/src/routes/incidencias-tipo.test.ts`; la cifra no se desglosa por historia en la salida del script.
+
+## Actualización experiencia por pasos US-8 y US-25 (issues #13 y #30, change `us-8-25-experiencia`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `c414135`, implementación `a3fe4b8`, corrección del fixture `49a3eb3`, revisión `58d6e42`, archivo del change `43cf3b1`. Las dos issues ya están cerradas: el PR no lleva palabra de cierre automático.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Portada de propósito y flujo en tres pasos plegables (issue #13, cerrada; rama `us-8-25-experiencia`) | sin medir | 1 bloqueo del test: el fixture sumaba 43 bicis y 16 patinetes frente a los 59 y 20 de la spec y del test; corregido en `49a3eb3` cambiando solo el fixture (confirmado por una persona). 1 revisión registrada, 0 correcciones de implementación registradas | APROBADO en revisión (`docs/trabajo/revision-us-8-25-experiencia.md`), sin hallazgos altos ni medios. Hallazgos bajos: `scrollIntoView?.()` sin test (1) y el paso 3 se pliega al cerrar la ficha, que la spec no dice (2). Spec aprobada en G2 (commit `112288c`). G3 aceptado por una persona. | 4 escenarios de US-8 en `apps/web/test/Experiencia.test.tsx` (resumen de la flota, plegar y desplegar un paso, pasos en orden, «Ver vehículos»). En rojo en `c414135`; en verde tras `a3fe4b8` y `49a3eb3` según la revisión: `npm test` 35 ficheros y 300 tests. Discrepancia: `docs/trabajo/impl-us-8-25-experiencia.md` habla de 3 tests nuevos y 18 de web; el mapa de tests lista 4. Número de tests en rojo: sin medir. Detalle en `docs/trabajo/tests-us-8-25-experiencia.md`. | sin medir por historia (el libro no separa por US; total de la máquina 15.98 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+| US-25 · Ficha del vehículo dentro del paso 3 «Reserva o desbloquea» (issue #30, cerrada; rama `us-8-25-experiencia`) | sin medir | igual que US-8 (mismo change y misma revisión) | APROBADO en la misma revisión que US-8; G3 aceptado por una persona. Hallazgos bajos: los de US-8 (el hallazgo 2 afecta a la ficha, que se pliega con el paso 3). | Sin tests nuevos propios. `apps/web/test/App.test.tsx` y `apps/web/test/Rediseno.test.tsx` sin cambios y en verde según la revisión (incluido `[US-25] Abrir y cerrar la ficha`). Sigue sin test el mensaje de éxito de la ficha (hallazgo previo). Detalle en `docs/trabajo/tests-us-8-25-experiencia.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3, sin nombre en ficheros) y el modelo del escribano (Haiku 5.5) no aparecen en ningún fichero: sin medir.
+- La revisión no declara el modelo del revisor: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `142/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 137/256. La salida no desglosa por historia: sin medir por criterio de este change.

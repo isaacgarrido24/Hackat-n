@@ -628,3 +628,28 @@ Total: **0.00 $** de 50 $ (0%) · 3 sesiones
 - Número de vueltas de US-43 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, anteriores a esta historia; ningún fichero las relaciona con US-43.
 - Diferencia respecto a la salida anterior (US-42, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. Queda registrado tal cual.
+
+## Actualización para experiencia por pasos US-8 y US-25 (issues #13 y #30, change `us-8-25-experiencia`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **15.98 $** de 50 $ (32%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-02 18:25 | Sonnet 5.5 | 30049e25 | 0.07 $ |
+| 2026-12-02 18:54 | Sonnet 5.5 | 5f85e32e | 2.17 $ |
+| 2026-12-03 16:02 | Opus 5.5 | c61cb55c | 13.74 $ |
+```
+
+### Reflexión para experiencia por pasos (US-8 y US-25)
+
+- Coste de US-8 ni de US-25 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas: 1 bloqueo del test (corregido en `49a3eb3`) y 1 revisión APROBADA; persona responsable: sin medir.
+- Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 13.74 $); la salida no indica si corresponde a este change.
+- Diferencia respecto a la salida anterior (rediseño Gestalt US-8 y US-25, 2026-12-03, 13.53 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 11.30 $ (15:51) a 13.74 $ (16:02), un incremento de 2.44 $. El total sube de 13.53 $ a 15.98 $. La suma de las filas coincide con el total. Los ficheros no permiten atribuir el incremento a este change; queda registrado tal cual.

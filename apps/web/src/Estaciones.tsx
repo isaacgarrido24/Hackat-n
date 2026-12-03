@@ -13,12 +13,11 @@ export function Barra({ valor, max = 100, nivel, etiqueta }: { valor: number; ma
 const ICONO = { NORMAL: '✔', LLENA: '■', VACIA: '○' } as const;
 const NIVEL = { NORMAL: 'ok', LLENA: 'alerta', VACIA: 'aviso' } as const;
 
-interface Props { estaciones: Estacion[]; error: string; cargando: boolean; resaltada: string | null }
+interface Props { estaciones: Estacion[]; error: string; cargando: boolean; resaltada: string | null; onVer: (id: string) => void }
 
-export function Estaciones({ estaciones, error, cargando, resaltada }: Props) {
+export function Estaciones({ estaciones, error, cargando, resaltada, onVer }: Props) {
   return (
     <section aria-label="Estaciones" className="bloque">
-      <h2 className="bloque__titulo">Estaciones</h2>
       {error && <p role="alert" className="mensaje mensaje--error">{error}</p>}
       {cargando && !error && <p className="vacio">Cargando estaciones…</p>}
       <ul className="rejilla">
@@ -33,6 +32,7 @@ export function Estaciones({ estaciones, error, cargando, resaltada }: Props) {
             <p className="tarjeta__cifras">{e.bicisDisponibles} bicis · {e.patinetesDisponibles} patinetes</p>
             <Barra valor={e.capacidad - e.docksLibres} max={e.capacidad} nivel={NIVEL[e.semaforo]} etiqueta="Ocupación de docks" />
             <p className="tarjeta__docks">Docks libres {e.docksLibres}</p>
+            <button type="button" className="boton boton--secundario tarjeta__ver" onClick={() => onVer(e.id)}>Ver vehículos <span aria-hidden="true">→</span></button>
           </li>
         ))}
       </ul>
