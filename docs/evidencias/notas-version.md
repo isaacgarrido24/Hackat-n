@@ -14,3 +14,9 @@
 ## US-11 reservar un vehículo durante 10 minutos (commit 8c1c845, issue #16)
 - `POST /api/vehiculos/:id/reservar` (cabecera `X-Usuario-Id`) reserva un vehículo DISPONIBLE: 201 con `{ vehiculo, reserva }`, reserva ACTIVA con `expiraEn` = `creadaEn` + 10 min; 409 `VEHICULO_NO_DISPONIBLE`, 404 `NO_ENCONTRADO` y 422 `VALIDACION` sin cabecera; transacción atómica y validación como lista ordenada (solo R2 por ahora).
 - Verificado: 5 tests de US-11 en verde (en rojo en 60835ef) y 39 tests de API en verde según la revisión; G3 aceptado con 4 hallazgos bajos (ver `docs/evidencias/pr-us-11-reservar.md`), sin hallazgos altos ni medios.
+
+## US-31 y US-32 importe de viaje (issues #33 y #34, commits 2e4bc8b y dccab4a)
+- US-31 (bici): `calcularImporte` en `apps/api/src/domain/tarifas.ts` devuelve en céntimos 0 hasta 30 min y 50 por cada tramo de 15 min empezado después (31 min = 50, 46 min = 100). Solo dominio: sin endpoint ni cambios en la devolución.
+- US-31 verificado: 5 tests en verde (en rojo en 2e4bc8b) y `npm test` 62/62 según la revisión; un `bono` distinto de null lanza error hasta US-33, que no tiene test.
+- US-32 (patinete): importe = 50 céntimos + 15 por minuto (10 min = 200, 1 min = 65, 6 min = 140).
+- US-32 verificado: 3 tests en verde en el mismo fichero; revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
