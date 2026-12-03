@@ -244,6 +244,18 @@ Notas:
 - Verificación visual manual en `npm run dev` no realizada por el implementador (`docs/trabajo/impl-us-8-25-rediseno.md`); el contraste AA se eligió por diseño y no se midió con herramienta.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `137/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 119/256. La salida no desglosa por historia, así que la diferencia no se puede atribuir a este change: sin medir.
 
+## Actualización US-43 (issue #54, rama `us-43-bateria-solo-patinetes`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-43 · BATERIA solo sobre patinetes (issue #54, rama `us-43-bateria-solo-patinetes`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-43-bateria-solo-patinetes.md` declara «Sin desviaciones de la spec») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado el 2026-12-03 (`docs/trabajo/g2-us-43-bateria-solo-patinetes.ok`); revisión `docs/trabajo/revision-us-43-bateria-solo-patinetes.md`: APROBADO, sin hallazgos altos ni medios; 5 hallazgos de baja gravedad, ninguno con corrección pendiente. Modelo del revisor no declarado en el informe. Detalle en `docs/evidencias/pr-us-43-bateria-solo-patinetes.md`. | 23 tests de US-43: 11 en `apps/api/src/routes/incidencias-tipo.test.ts` y 12 en `apps/api/src/domain/incidencias-tipo.test.ts`. En rojo en `71cd97b`: 4 fallan por aserción (CA1 en ruta, CA1 en dominio, texto del `message` y bici RESERVADA con BATERIA) y 19 ya pasaban. En verde en `0839ba3`: `npm test` 241/241 en 28 ficheros según la revisión. Detalle en `docs/trabajo/tests-us-43-bateria-solo-patinetes.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `78/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior era 75/256. El script registra US-43 CA1 a CA3 contra `apps/api/src/routes/incidencias-tipo.test.ts`; la cifra no se desglosa por historia en la salida del script.
+
 ## Actualización experiencia por pasos US-8 y US-25 (issues #13 y #30, change `us-8-25-experiencia`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `c414135`, implementación `a3fe4b8`, corrección del fixture `49a3eb3`, revisión `58d6e42`, archivo del change `43cf3b1`. Las dos issues ya están cerradas: el PR no lleva palabra de cierre automático.
