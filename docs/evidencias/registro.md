@@ -14,3 +14,11 @@ Notas:
 - Los criterios de `openspec/changes/base-comun/specs/` no llevan identificador `CAn`, así que `trazabilidad-auto.md` no los cuenta (salida del script: `0/0 criterios con test`). La correspondencia criterio -> test está en `docs/evidencias/pr-base-comun.md`.
 - US-37: "Persona" sin medir (ningún fichero registra quién ejecutó cada rol). `docs/trabajo/tests-us-37-contratar-bono.md` está desactualizado: describe 12 tests en rojo (404) del commit ac1b193 y no recoge los 3 casos añadidos en f8d7072.
 - US-37 en `trazabilidad-auto.md`: el script cuenta 121 criterios (de `historias-E1.md` y `historias-E2.md`) y 0 con test. Los criterios de US-37 no aparecen porque `docs/trabajo/historias-E3.md` no existe. La correspondencia criterio -> test está en `docs/evidencias/pr-us-37-contratar-bono.md`.
+
+## Actualización US-12 (issue #17, rama `us-12-desbloquear`)
+
+Fila añadida al final del fichero para no tocar la tabla anterior (evita conflictos con otras ramas).
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-12 · Desbloquear un vehículo e iniciar el préstamo (issue #17, rama `us-12-desbloquear`) | sin medir | sin medir (el informe de revisión describe una sola revisión; ningún fichero registra vueltas de corrección) | APROBADO en G3 (aceptado por una persona, según el encargo); revisión `docs/trabajo/revision-us-12-desbloquear.md`, sin hallazgos altos ni medios; 4 hallazgos bajos en `docs/evidencias/pr-us-12-desbloquear.md`. Revisor ejecutado con Opus según el encargo (US-11 se ejecutó con Sonnet); el informe de revisión no declara el modelo. | 6 tests de US-12 en `apps/api/src/routes/desbloquear.test.ts` (CA1 a CA5 y «sin cabecera»); en rojo en `be51e90` (6 failed, 404) y en verde en `e433e06`. Más 9 tests de dominio en `apps/api/src/domain/prestamos.test.ts` (fichero nuevo, añadido después de `be51e90`). API: 69 tests en verde (9 ficheros) según la revisión. Detalle en `docs/trabajo/tests-us-12-desbloquear.md`. | sin medir por historia (el libro no separa por US; total de la máquina 5.18 $ de 50 $ en la salida del 2026-12-03, sesión 393f6a0e, ver `coste.md`) |

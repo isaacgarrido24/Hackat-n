@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 6
+Criterios: 162 · con test: 16
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -50,11 +50,11 @@ Criterios: 162 · con test: 6
 | US-11 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
 | US-11 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
 | US-11 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
-| US-12 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-12 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-12 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-12 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-12 | CA5 | docs/trabajo/historias-E2.md | FALTA |
+| US-12 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/desbloquear.test.ts |
+| US-12 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/desbloquear.test.ts |
+| US-12 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/desbloquear.test.ts |
+| US-12 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/routes/desbloquear.test.ts |
+| US-12 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/routes/desbloquear.test.ts |
 | US-13 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-13 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-13 | CA3 | docs/trabajo/historias-E2.md | FALTA |
@@ -153,11 +153,11 @@ Criterios: 162 · con test: 6
 | US-36 | CA3 | docs/trabajo/historias-E3.md | FALTA |
 | US-36 | CA4 | docs/trabajo/historias-E3.md | FALTA |
 | US-36 | CA5 | docs/trabajo/historias-E3.md | FALTA |
-| US-37 | CA1 | docs/trabajo/historias-E3.md | FALTA |
-| US-37 | CA2 | docs/trabajo/historias-E3.md | FALTA |
-| US-37 | CA3 | docs/trabajo/historias-E3.md | FALTA |
-| US-37 | CA4 | docs/trabajo/historias-E3.md | FALTA |
-| US-37 | CA5 | docs/trabajo/historias-E3.md | FALTA |
+| US-37 | CA1 | docs/trabajo/historias-E3.md | apps/api/src/routes/bonos.test.ts |
+| US-37 | CA2 | docs/trabajo/historias-E3.md | apps/api/src/routes/bonos.test.ts |
+| US-37 | CA3 | docs/trabajo/historias-E3.md | apps/api/src/routes/bonos.test.ts |
+| US-37 | CA4 | docs/trabajo/historias-E3.md | apps/api/src/routes/bonos.test.ts |
+| US-37 | CA5 | docs/trabajo/historias-E3.md | apps/api/src/routes/bonos.test.ts |
 | US-38 | CA1 | docs/trabajo/historias-E3.md | FALTA |
 | US-38 | CA2 | docs/trabajo/historias-E3.md | FALTA |
 | US-38 | CA3 | docs/trabajo/historias-E3.md | FALTA |

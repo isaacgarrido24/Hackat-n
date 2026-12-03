@@ -14,3 +14,7 @@
 ## US-11 reservar un vehículo durante 10 minutos (commit 8c1c845, issue #16)
 - `POST /api/vehiculos/:id/reservar` (cabecera `X-Usuario-Id`) reserva un vehículo DISPONIBLE: 201 con `{ vehiculo, reserva }`, reserva ACTIVA con `expiraEn` = `creadaEn` + 10 min; 409 `VEHICULO_NO_DISPONIBLE`, 404 `NO_ENCONTRADO` y 422 `VALIDACION` sin cabecera; transacción atómica y validación como lista ordenada (solo R2 por ahora).
 - Verificado: 5 tests de US-11 en verde (en rojo en 60835ef) y 39 tests de API en verde según la revisión; G3 aceptado con 4 hallazgos bajos (ver `docs/evidencias/pr-us-11-reservar.md`), sin hallazgos altos ni medios.
+
+## US-12 desbloquear un vehículo e iniciar el préstamo (commit e433e06, issue #17)
+- `POST /api/vehiculos/:id/desbloquear` (cabecera `X-Usuario-Id`) inicia el préstamo: 201 con `{ vehiculo, prestamo }`, vehículo `EN_USO` y préstamo `EN_CURSO` con código `BC-XXXX` único; si desbloquea su reserva activa, pasa a `CONSUMIDA`. 409 `VEHICULO_NO_DISPONIBLE` (también reserva ajena), 404 `NO_ENCONTRADO` y 422 `VALIDACION` sin cabecera; transacción atómica.
+- Verificado: 6 tests de US-12 en verde (en rojo en be51e90) y 9 tests de dominio nuevos; API 69 tests en verde según la revisión; G3 aceptado, revisión APROBADO sin hallazgos altos ni medios. Limitación conocida: una reserva propia ACTIVA ya caducada se consume sin comprobar la hora (R6, fuera de alcance hasta US-18).
