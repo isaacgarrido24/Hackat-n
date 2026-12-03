@@ -17,6 +17,9 @@ Ver `.claude/memory/glosario.md`.
 
 - 2026-12-02 · Orden de construcción: E1 → E2 → E3 → E4 (E5 stretch). E2 R3 depende del bloqueo de E3 R5: en E2 se deja una interfaz de «usuario bloqueado» y E3 la rellena · E0 y dependencias · <persona>
 - 2026-12-02 · Presupuesto de trabajo: 40 $ y unas 5 h por persona; prioridad E1 y E2 antes que más piezas · <persona>
+- 2026-12-03 · US-31/US-32 · calcularImporte (apps/api/src/domain/tarifas.ts) recibe los minutos ya redondeados por E2 y no redondea; devuelve céntimos enteros. Change solo de dominio; US-20 de E2 llamará a estas funciones · contrato acordado con PC2 (E2 US-20) · PC3
+- 2026-12-03 · US-37 · Orden de validación de POST /api/usuarios/:id/bonos: forma (VALIDACION 422) → titular (NO_ES_TITULAR 409) → fecha (FECHA_NO_PERMITIDA 422) → solapamiento (BONO_YA_ACTIVO 409) · no revelar si otro usuario tiene bono; E3 no fija el orden · PC3 en G2
+- 2026-12-03 · US-33 · bonoVigente(bonos, inicio) decide el bono por el día de inicio en Europe/Madrid (desde y hasta incluidos) y mapea BONO_* a BASICO/PLUS; PLUS en patinete = floor((base+1)/2) · E3 R2 y redondeo .5 hacia arriba en enteros · PC3 en G2
 
 ## Base común (CONFIRMADA 2026-12-02 por PC1)
 - API bajo `/api` (lo fija `stack-y-estandares.md`). Usuario de demo en la cabecera `X-Usuario-Id` (u1…u5).
