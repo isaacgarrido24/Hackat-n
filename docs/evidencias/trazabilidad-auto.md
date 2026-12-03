@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 70
+Criterios: 256 · con test: 75
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -89,11 +89,11 @@ Criterios: 256 · con test: 70
 | US-19 | CA4 | docs/trabajo/historias-E2.md | FALTA |
 | US-19 | CA5 | docs/trabajo/historias-E2.md | FALTA |
 | US-19 | CA6 | docs/trabajo/historias-E2.md | FALTA |
-| US-20 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-20 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-20 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-20 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-20 | CA5 | docs/trabajo/historias-E2.md | FALTA |
+| US-20 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
+| US-20 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
+| US-20 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
+| US-20 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
+| US-20 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
 | US-21 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-21 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-21 | CA3 | docs/trabajo/historias-E2.md | FALTA |

@@ -130,3 +130,15 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `59/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-14 era 53/162. Los CA1 a CA6 de US-24 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
 - La correspondencia de CA5 y CA6 que da el script (solo `routes/mantenimiento.test.ts`) difiere en CA6 de la de la revisión (también `domain/mantenimiento.test.ts`, CA1). La PR usa la de la revisión.
+
+## Actualización US-20 (issue #25, rama `us-20-devolver`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-20 · Devolver un vehículo y finalizar el préstamo (issue #25, rama `us-20-devolver`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-20-devolver.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos. **Hallazgo 3 (media) ABIERTO**: hasta US-21 nada valida titular, estación activa ni dock libre; la PR lleva aviso de NO FUSIONAR hasta que US-21 esté lista. Hallazgos 1, 2 y 4 (baja). Detalle en `docs/evidencias/pr-us-20-devolver.md`. | Tests de US-20 en `apps/api/src/routes/devolver.test.ts` (CA1 a CA5 y 2 de 422) y `apps/api/src/domain/devolucion.test.ts` (CA1 a CA5 y `validadoresDevolver` vacía); número total sin medir. En rojo en `887db58` (12 fallos según el encargo; ningún fichero lo registra) y en verde en `9cedb9e`. API: 154 tests en verde (21 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/evidencias/pr-us-20-devolver.md`. | sin medir por historia (el libro no separa por US; total de la máquina 17.30 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `75/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-24) era 59/162; el denominador del script ha cambiado. Los CA1 a CA5 de US-20 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.

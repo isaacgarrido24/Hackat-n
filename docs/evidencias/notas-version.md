@@ -63,3 +63,7 @@
 ## US-24 marcar préstamos excedidos desde el mantenimiento (issue #29, commits 1bb487d, 2249718 y 10744a3)
 - `POST /api/mantenimiento/ejecutar` (sin cuerpo, cabecera `X-Usuario-Id`, sin comprobación de rol) marca `excedido = 1` en los préstamos EN_CURSO con más de 4 h desde el inicio (a las 4 h exactas no); responde 200 `{ marcados: [{ codigo, excesoDesde }] }` con `excesoDesde` = inicio + 4 h en hora de Madrid. Es idempotente y no cambia el estado del préstamo.
 - Verificado: 11 tests de US-24 en verde (5 de dominio y 6 de rutas), en rojo en `2249718` (11 fallos según el encargo); API 152/152 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: cobertura de horario de verano y cambio de hora (hallazgo 1, baja).
+
+## US-20 devolver un vehículo (issue #25, commits dc25087, 887db58 y 9cedb9e)
+- `POST /api/prestamos/:id/devolver` (cabecera `X-Usuario-Id` y cuerpo `{ estacionId }`) finaliza el préstamo: 200 con `{ vehiculo, prestamo }`, minutos = ceil, vehículo DISPONIBLE en la estación de destino; 404 `NO_ENCONTRADO`, 409 `PRESTAMO_YA_FINALIZADO` (código nuevo, pendiente de confirmar en G2) y 422 `VALIDACION`. Sin titular, estación, batería, exceso ni importe (US-21 a US-23).
+- Verificado: CA1 a CA5 en verde (en rojo en `887db58`, 12 fallos según el encargo); API 154/154 en verde en 21 ficheros según la revisión; APROBADO en G3 con 1 hallazgo medio abierto. NO FUSIONAR hasta que US-21 esté lista (hallazgo 3: nada valida titular ni estación hasta entonces).
