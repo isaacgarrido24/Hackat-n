@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 39
+Criterios: 162 · con test: 42
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -65,9 +65,9 @@ Criterios: 162 · con test: 39
 | US-14 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-14 | CA3 | docs/trabajo/historias-E2.md | FALTA |
 | US-14 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-15 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-15 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-15 | CA3 | docs/trabajo/historias-E2.md | FALTA |
+| US-15 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/bloqueo.test.ts, apps/api/src/routes/bloqueo.test.ts |
+| US-15 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/bloqueo.test.ts |
+| US-15 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/bloqueo.test.ts, apps/api/src/routes/bloqueo.test.ts |
 | US-16 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamo-activo.test.ts |
 | US-16 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamo-activo.test.ts |
 | US-16 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamo-activo.test.ts |
@@ -166,3 +166,7 @@ Criterios: 162 · con test: 39
 | US-39 | CA2 | docs/trabajo/historias-E3.md | FALTA |
 | US-39 | CA3 | docs/trabajo/historias-E3.md | FALTA |
 | US-39 | CA4 | docs/trabajo/historias-E3.md | FALTA |
+
+## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
+
+Ejecución de `node packages/tools/trazabilidad.mjs` el 2026-12-03: `42/162 criterios con test` (antes 39/162 con US-16). Las filas de US-15 (CA1 a CA3) las genera el script y apuntan a `apps/api/src/routes/bloqueo.test.ts` y `apps/api/src/domain/bloqueo.test.ts`. El script sobrescribe este fichero en cada ejecución; la correspondencia criterio -> test completa, con mutaciones, está en `docs/evidencias/pr-us-15-usuario-bloqueado.md`.
