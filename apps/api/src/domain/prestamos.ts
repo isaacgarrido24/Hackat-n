@@ -3,7 +3,7 @@ import type { Db } from '../db/connection.js';
 import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
 import { dentroDeServicio } from './horario.js';
-import { bateriaSuficiente } from './bateria.js';
+import { bateriaSuficiente, bateriaTrasViaje } from './bateria.js';
 import { sinBloqueos, usuarioNoBloqueado, type BloqueoUsuarios } from './bloqueo.js';
 import { actividadDeUsuario, sinPrestamoActivo, type Actividad } from './actividad.js';
 import type { VehiculoFila } from './reservas.js';
@@ -105,9 +105,10 @@ export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioI
     const fin = now.toISOString();
     const minutos = Math.ceil((now.getTime() - new Date(prestamo.inicio).getTime()) / 60000);
     db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ? WHERE id = ?").run(fin, minutos, estacionId, prestamoId);
-    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(estacionId, vehiculo.id);
+    const bateria = bateriaTrasViaje(vehiculo.tipo, vehiculo.bateria, minutos);
+    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ?, bateria = ? WHERE id = ?").run(estacionId, bateria, vehiculo.id);
     return {
-      vehiculo: { id: vehiculo.id, tipo: vehiculo.tipo, estacionId, estado: 'DISPONIBLE', bateria: vehiculo.bateria },
+      vehiculo: { id: vehiculo.id, tipo: vehiculo.tipo, estacionId, estado: 'DISPONIBLE', bateria },
       prestamo: {
         codigo: prestamo.codigo, vehiculoId: prestamo.vehiculo_id, usuarioId: prestamo.usuario_id,
         estacionOrigenId: prestamo.estacion_origen_id, estacionDestinoId: estacionId,
