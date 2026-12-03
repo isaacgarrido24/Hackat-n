@@ -480,3 +480,27 @@ Total: **7.84 $** de 50 $ (16%) · 3 sesiones
 - Número de vueltas y persona responsable: sin medir en cuanto a persona. Vueltas: 1 revisión independiente por change y 0 correcciones registradas en ficheros (ver `docs/evidencias/registro.md`).
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida muestra sesiones Sonnet 5.5 y una Opus 5.5, pero ningún fichero relaciona ninguna sesión con estos changes.
 - Diferencia respecto a la salida anterior (US-24, 2026-12-03, total 15.45 $ con 2 sesiones, 393f6a0e y 8a925ae4): esta salida no incluye ninguna de las sesiones 393f6a0e ni 8a925ae4, y la sesión c61cb55c aparece como Opus 5.5 con 5.60 $, cuando en la salida de US-1 (2026-12-02) figuraba como Sonnet 5.5 con 0.76 $. El total baja de 15.45 $ a 7.84 $. Los ficheros y el comando no explican la diferencia; queda registrado tal cual, sin corregir.
+
+## Actualización para US-22 (issue #27, rama `us-22-bateria-devolver`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **20.02 $** de 50 $ (40%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 15:30 | Sonnet 5.5 | 8a925ae4 | 6.23 $ |
+```
+
+### Reflexión para US-22
+
+- Coste de US-22 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-22 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-21, 2026-12-03, total 18.76 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 4.98 $ (15:22) a 6.23 $ (15:30), un incremento de 1.25 $. El total pasa de 18.76 $ a 20.02 $. La suma de las filas (20.02 $) coincide con el total. Los ficheros no permiten atribuir el incremento a US-22; queda registrado tal cual.

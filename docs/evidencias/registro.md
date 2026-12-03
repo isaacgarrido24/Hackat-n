@@ -187,3 +187,16 @@ Notas:
 - Los informes de revisión no declaran el modelo del revisor: sin medir.
 - Los commits de este lote (`e35a9ef`, `5bc09e4`, `efca11a`, `7cd9c20`) se titulan «US-2 a US-9», pero US-8 (issue #13) no está en los dos changes revisados: no hay revisión, tests ni fila para US-8 en este lote.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `105/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
+
+## Actualización US-22 (issue #27, rama `us-22-bateria-devolver`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de US-21 (PR #83, borrador), que parte de US-20 (PR #79, borrador): fusionar #79, después #83 y por último este PR.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-22 · Descontar la batería del patinete al devolver (issue #27, rama `us-22-bateria-devolver`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-22-bateria-devolver.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Dos hallazgos de baja gravedad: falta test de que un rechazo por R7 a R9 deja la batería intacta (hallazgo 1); los tests no cambiaron tras `c6794d0` (hallazgo 2). Detalle en `docs/evidencias/pr-us-22-bateria-devolver.md`. | 5 criterios (CA1 a CA5) con test en `apps/api/src/routes/bateria-devolver.test.ts` y `apps/api/src/domain/bateria-viaje.test.ts`. En rojo en `c6794d0`: 12 fallos según el encargo (ningún fichero lo registra; no existe `docs/trabajo/tests-us-22-bateria-devolver.md`). API: 265 tests en 33 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 20.02 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Supuesto de R11: la fórmula usa los minutos ya redondeados hacia arriba. 09:10:00 a 09:12:30 son 3 minutos y gastan 1 punto (test de CA4).
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `128/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-21) era 88/256. Los CA1 a CA5 de US-22 aparecen con test en el fichero generado; la salida no se desglosa por historia.
