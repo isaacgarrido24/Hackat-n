@@ -24,3 +24,15 @@ Fila añadida al final del fichero para no tocar la tabla anterior (evita confli
 | US | Persona | Vueltas | Veredicto | Tests | Coste |
 |---|---|---|---|---|---|
 | US-12 · Desbloquear un vehículo e iniciar el préstamo (issue #17, rama `us-12-desbloquear`) | sin medir | sin medir (el informe de revisión describe una sola revisión; ningún fichero registra vueltas de corrección) | APROBADO en G3 (aceptado por una persona, según el encargo); revisión `docs/trabajo/revision-us-12-desbloquear.md`, sin hallazgos altos ni medios; 4 hallazgos bajos en `docs/evidencias/pr-us-12-desbloquear.md`. Revisor ejecutado con Opus según el encargo (US-11 se ejecutó con Sonnet); el informe de revisión no declara el modelo. | 6 tests de US-12 en `apps/api/src/routes/desbloquear.test.ts` (CA1 a CA5 y «sin cabecera»); en rojo en `be51e90` (6 failed, 404) y en verde en `e433e06`. Más 9 tests de dominio en `apps/api/src/domain/prestamos.test.ts` (fichero nuevo, añadido después de `be51e90`). API: 69 tests en verde (9 ficheros) según la revisión. Detalle en `docs/trabajo/tests-us-12-desbloquear.md`. | sin medir por historia (el libro no separa por US; total de la máquina 5.18 $ de 50 $ en la salida del 2026-12-03, sesión 393f6a0e, ver `coste.md`) |
+
+## Actualización US-13 (issue #18, rama `us-13-horario`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-13 · Restringir reserva y desbloqueo al horario de servicio (issue #18, rama `us-13-horario`) | sin medir | sin medir (el informe de revisión describe una sola revisión; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado por una persona, según el encargo); revisión `docs/trabajo/revision-us-13-horario.md` (revisión independiente realizada con Opus según el encargo; el informe no declara el modelo): APROBADO, sin hallazgos altos. **Hallazgo 1 (media) PENDIENTE**: no hay test que cubra R1 antes que R2 en reservar (se aceptó en G3 sin corregir; propuesta: cubrirlo en US-19, orden de validación). **Hallazgo 2 (baja) abierto**: no hay test de regresión de cambio horario. Hallazgos 3 a 5 en `docs/evidencias/pr-us-13-horario.md`. | 9 tests de US-13 en `apps/api/src/routes/horario.test.ts` (CA1 a CA6, dos de la spec de verano y «R1 antes que R2»); en rojo en `cdb45cf` (5 fallan por aserción, 4 pasan) y en verde en `765a8af`. Más tests unitarios de límites y horario en `apps/api/src/domain/horario.test.ts` (número sin medir). API: 91 tests en verde (12 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-13-horario.md`. | sin medir por historia (el libro no separa por US; total de la máquina 6.68 $ de 50 $ en la salida del 2026-12-03 11:39, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `30/162 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia, así que los criterios de US-13 que cuenta el script son sin medir.

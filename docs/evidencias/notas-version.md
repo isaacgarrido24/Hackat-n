@@ -23,3 +23,7 @@
 - US-31 verificado: 5 tests en verde (en rojo en 2e4bc8b) y `npm test` 62/62 según la revisión; un `bono` distinto de null lanza error hasta US-33, que no tiene test.
 - US-32 (patinete): importe = 50 céntimos + 15 por minuto (10 min = 200, 1 min = 65, 6 min = 140).
 - US-32 verificado: 3 tests en verde en el mismo fichero; revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
+
+## US-13 horario de servicio (commit 765a8af, issue #18)
+- `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `FUERA_DE_SERVICIO` fuera de [07:00, 22:00) en Europe/Madrid (las 22:00:00 exactas ya están fuera); es la primera regla de ambas listas, antes que `VEHICULO_NO_DISPONIBLE`.
+- Verificado: 9 tests de US-13 en verde (en rojo en cdb45cf) y 91 tests de API en verde según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente: falta test de R1 antes que R2 en reservar (hallazgo 1, media) y test de regresión de cambio horario (hallazgo 2).

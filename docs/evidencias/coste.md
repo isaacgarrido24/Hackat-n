@@ -141,3 +141,24 @@ Total: **3.80 $** de 50 $ (8%) · 14 sesiones
 - Número de vueltas y persona responsable: sin medir (ningún fichero del change registra quién ejecutó cada rol).
 - Modelo del escribano (Haiku 5.5): sin medir. Este libro no identifica qué sesión corresponde al escribano de este change; la única sesión Haiku es la 81c9ca75 (2026-12-01, 0.01 $), anterior al trabajo de US-31 y US-32.
 - Diferencia respecto a la salida anterior (US-11, 2026-12-03, que listaba una sola sesión 393f6a0e de 3.12 $): la salida de hoy no incluye 393f6a0e, aparecen 4 sesiones nuevas (261d1d0c, d6651655, 84ef2d96 y 671d52c7) y la 7b869d1f pasa de 1.79 $ (salida de US-37) a 1.98 $. El total sube de 3.12 $ a 3.80 $. Esto no se puede explicar con los ficheros ni con el comando; queda registrado tal cual.
+
+## Actualización para US-13 (issue #18, rama `us-13-horario`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+## Coste de Claude Code en esta máquina
+
+Total: **6.68 $** de 50 $ (13%) · 1 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 11:39 | Sonnet 5.5 | 393f6a0e | 6.68 $ |
+
+### Reflexión para US-13
+
+- Coste de US-13 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-13 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor (Opus, según el encargo): sin medir. La salida solo muestra la sesión 393f6a0e, con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-31 y US-32, 2026-12-03, total 3.80 $ con 14 sesiones): la salida de hoy solo lista la sesión 393f6a0e (6.68 $) y no incluye ninguna de las 14 sesiones de esa salida. La sesión 393f6a0e pasa de 5.18 $ a 6.68 $. Esto no se puede explicar con los ficheros ni con el comando; queda registrado tal cual.
