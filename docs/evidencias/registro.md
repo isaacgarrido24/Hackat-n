@@ -201,6 +201,19 @@ Notas:
 - Supuesto de R11: la fórmula usa los minutos ya redondeados hacia arriba. 09:10:00 a 09:12:30 son 3 minutos y gastan 1 punto (test de CA4).
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `128/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-21) era 88/256. Los CA1 a CA5 de US-22 aparecen con test en el fichero generado; la salida no se desglosa por historia.
 
+## Actualización US-23 (issue #28, rama `us-23-excedido-devolver`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. La rama parte de `main`, que ya incluye US-22 (PR #86): no hay orden de fusión pendiente.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-23 · Marcar el exceso de 4 h al devolver (issue #28, rama `us-23-excedido-devolver`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-23-excedido-devolver.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Dos hallazgos de baja gravedad: falta test de `excesoDesde` en horario de verano (hallazgo 1, abierto); tests de dominio con cast en lugar de tipo (hallazgo 2, estilo). Detalle en `docs/evidencias/pr-us-23-excedido-devolver.md`. | 5 criterios (CA1 a CA5) con test en `devolucion-excedido.test.ts` y `excedido-devolver.test.ts` (ruta completa no consta en la revisión). En rojo en `c212e4b`: 10 fallos según el encargo (ningún fichero lo registra; no existe `docs/trabajo/tests-us-23-excedido-devolver.md`). En verde en `c857fd9`: API 310 tests en 37 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 22.06 $ de 50 $ en la salida del 2026-12-03 15:45, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- Campo nuevo `prestamo.excesoDesde`: suposición de nombre, igual que en el mantenimiento (US-24). No confirmado.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `133/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-22) era 128/256. El script registra US-23 CA1 a CA5 contra `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; la salida no se desglosa por historia.
+
 ## Actualización US-8 y US-25 (issues #13 y #30, rama `us-8-25-pantalla-flota`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change y revisiones. Hashes de la línea de entrega: tests `23c35ac`, implementación `691c332`, revisión 1 `a56e691`, vuelta 1 `a4682cd`, revisión 2 `42f5619`.
