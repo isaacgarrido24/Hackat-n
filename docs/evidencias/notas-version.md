@@ -10,3 +10,7 @@
 ## US-1 listar estaciones (commit 8cdc938, issue #6)
 - `GET /api/estaciones` devuelve las estaciones activas `{id, nombre, capacidad}` ordenadas por nombre con collation es-ES (Ágora y Área entre las A); `activa` no se expone.
 - Verificado: 3 tests de US-1 en verde (en rojo en 4d09644) y 30 tests de API en verde; revisión APROBADO con 2 hallazgos bajos pendientes (redacción de la spec `catalogo-estaciones` y falta de test de forma de respuesta).
+
+## US-11 reservar un vehículo durante 10 minutos (commit 8c1c845, issue #16)
+- `POST /api/vehiculos/:id/reservar` (cabecera `X-Usuario-Id`) reserva un vehículo DISPONIBLE: 201 con `{ vehiculo, reserva }`, reserva ACTIVA con `expiraEn` = `creadaEn` + 10 min; 409 `VEHICULO_NO_DISPONIBLE`, 404 `NO_ENCONTRADO` y 422 `VALIDACION` sin cabecera; transacción atómica y validación como lista ordenada (solo R2 por ahora).
+- Verificado: 5 tests de US-11 en verde (en rojo en 60835ef) y 39 tests de API en verde según la revisión; G3 aceptado con 4 hallazgos bajos (ver `docs/evidencias/pr-us-11-reservar.md`), sin hallazgos altos ni medios.

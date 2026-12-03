@@ -3,6 +3,7 @@ import type { Db } from '../db/connection.js';
 import type { Clock } from '../clock.js';
 import { bonosRouter } from './bonos.js';
 import { estacionesRouter } from './estaciones.js';
+import { prestamosRouter } from './prestamos.js';
 
 export interface Deps { db: Db; now: Clock }
 
@@ -11,5 +12,6 @@ export function buildRouter(deps: Deps): Router {
   const router = Router();
   router.use(bonosRouter(deps));
   router.use(estacionesRouter(deps));
+  router.use(prestamosRouter(deps));
   return router;
 }
