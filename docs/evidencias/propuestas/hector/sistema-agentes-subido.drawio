@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.0.0">
+  <diagram name="Sistema de agentes BiciCampus" id="bicicampus-agentes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ===== BANDAS (fondo, se dibujan primero) ===== -->
+        <mxCell id="band1" value="1 · REQUISITOS Y ESPECIFICACIÓN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=none;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#1F4E79;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1460" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="band2" value="2 · IMPLEMENTACIÓN (tras la puerta G2)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF8EE;strokeColor=none;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#1E5631;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="235" width="1460" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="band3" value="3 · CALIDAD Y ENTREGA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF6E5;strokeColor=none;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#7E5109;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="450" width="1460" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="band4" value="SOPORTE: SKILLS, MEMORIA, HOOKS, PERMISOS Y CI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F1F8;strokeColor=none;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;fontColor=#4A235A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="625" width="1460" height="245" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== FASE 1 · REQUISITOS ===== -->
+        <mxCell id="wiki" value="Wiki del evento&lt;br&gt;E0–E5 · CR1 17:45 · CR2 18:15&lt;br&gt;&lt;i&gt;WebFetch (dominio permitido)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;dashed=1;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ciclo" value="&lt;b&gt;/ciclo {id}&lt;/b&gt;&lt;br&gt;orquesta los pasos 0 a 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#3F1F5C;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="50" width="230" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="spec" value="&lt;b&gt;spec-architect · sonnet&lt;/b&gt;&lt;br&gt;Read, Write, Edit, Glob, Grep, WebFetch, Bash&lt;br&gt;In: épicas, CR, hints&lt;br&gt;Out: historias, contratos, openspec/changes&lt;br&gt;Skill: openspec-propose" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#2F6DB5;fontColor=#1B3F6B;strokeWidth=2;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="100" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="g1" value="&lt;b&gt;G1 · historias&lt;/b&gt;&lt;br&gt;persona aprueba&lt;br&gt;→ .ok" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;fontColor=#880E4F;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="115" width="200" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="g2" value="&lt;b&gt;G2 · spec&lt;/b&gt;&lt;br&gt;persona aprueba&lt;br&gt;→ .ok" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;fontColor=#880E4F;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="115" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== FASE 2 · IMPLEMENTACIÓN ===== -->
+        <mxCell id="back" value="&lt;b&gt;backend-builder · sonnet&lt;/b&gt;&lt;br&gt;Read, Edit, Write, Glob, Grep, Bash&lt;br&gt;In: change G2, contrato API&lt;br&gt;Out: apps/api, tasks.md&lt;br&gt;Skill: openspec-apply-change" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#2E7D32;fontColor=#1B5E20;strokeWidth=2;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="front" value="&lt;b&gt;frontend-builder · sonnet&lt;/b&gt;&lt;br&gt;Read, Edit, Write, Glob, Grep, Bash&lt;br&gt;In: change G2, contrato API&lt;br&gt;Out: apps/web, tasks.md&lt;br&gt;No toca apps/api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#7A4E00;strokeWidth=2;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="270" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== FASE 3 · CALIDAD Y ENTREGA ===== -->
+        <mxCell id="qa" value="&lt;b&gt;qa-verifier · sonnet&lt;/b&gt;&lt;br&gt;Read, Write, Edit, Glob, Grep, Bash&lt;br&gt;In: historias, contrato, specs&lt;br&gt;Out: apps/*/tests, qa-id.md&lt;br&gt;No modifica código de producción" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3949AB;fontColor=#1A237E;strokeWidth=2;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="480" width="300" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="g3" value="&lt;b&gt;G3 · entrega&lt;/b&gt;&lt;br&gt;persona acepta&lt;br&gt;main día 3 17:30" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;fontColor=#880E4F;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="475" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SOPORTE ===== -->
+        <mxCell id="setup" value="&lt;b&gt;/setup&lt;/b&gt;&lt;br&gt;solo lectura, antes del hackathon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#3F1F5C;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="805" width="260" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="skill_os" value="&lt;b&gt;Skills OpenSpec&lt;/b&gt;&lt;br&gt;.claude/skills/openspec-*&lt;br&gt;propose · apply · archive · explore · sync · update" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5E3;strokeColor=#1E8449;fontColor=#145A32;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="680" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="skill_gh" value="&lt;b&gt;Skill redactar-gherkin&lt;/b&gt;&lt;br&gt;citada en plantillas&lt;br&gt;&lt;font color=&quot;#C0392B&quot;&gt;NO existe en el repo&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5E3;strokeColor=#1E8449;dashed=1;fontColor=#145A32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="680" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory" value="&lt;b&gt;Memoria&lt;/b&gt;&lt;br&gt;.claude/memory/&lt;br&gt;glosario y decisiones" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FDEBD0;strokeColor=#CA6F1E;fontColor=#7E3F0B;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="675" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="hook_s" value="&lt;b&gt;Hook SessionStart&lt;/b&gt;&lt;br&gt;budget.js session" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FADBD8;strokeColor=#C0392B;fontColor=#78281F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="670" width="250" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="hook_p" value="&lt;b&gt;Hook PreToolUse · Agent&lt;/b&gt;&lt;br&gt;budget.js pre-agent · &amp;gt;90 % pide confirmación" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FADBD8;strokeColor=#C0392B;fontColor=#78281F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="750" width="250" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="status" value="&lt;b&gt;statusLine&lt;/b&gt;&lt;br&gt;budget.js statusline" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FADBD8;strokeColor=#C0392B;fontColor=#78281F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="670" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="settings" value="&lt;b&gt;settings.json&lt;/b&gt;&lt;br&gt;allow · ask · deny&lt;br&gt;hooks y workflows bloqueados" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1F2EB;strokeColor=#117A65;fontColor=#0B5345;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="750" width="260" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="ci" value="&lt;b&gt;GitHub Actions ci.yml&lt;/b&gt;&lt;br&gt;npm ci · build · test&lt;br&gt;en push y PR a main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="805" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;Morado: comandos · Azul: spec · Verde: backend · Naranja: frontend&lt;br&gt;Índigo: QA · Rosa: puertas humanas · Rojo: hooks · Turquesa: permisos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="805" width="250" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== FLUJO PRINCIPAL (líneas rectas) ===== -->
+        <mxCell id="e1" value="WebFetch épica" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontSize=11;" edge="1" parent="1" source="wiki" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="orquesta" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673A6;fontSize=11;" edge="1" parent="1" source="ciclo" target="spec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="historias PROPUESTA" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2F6DB5;fontSize=11;" edge="1" parent="1" source="spec" target="g1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="change + contratos" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2F6DB5;fontSize=11;" edge="1" parent="1" source="g1" target="g2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="G2 ok" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;fontSize=11;" edge="1" parent="1" source="g2" target="back">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="G2 ok" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D79B00;fontSize=11;" edge="1" parent="1" source="g2" target="front">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="npm test" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;fontSize=11;" edge="1" parent="1" source="back" target="qa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="npm test" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D79B00;fontSize=11;" edge="1" parent="1" source="front" target="qa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="qa-id.md" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#3949AB;fontSize=11;" edge="1" parent="1" source="qa" target="g3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
