@@ -142,3 +142,15 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `75/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-24) era 59/162; el denominador del script ha cambiado. Los CA1 a CA5 de US-20 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
+
+## Actualización US-42 (issue #53, rama `us-42-validar-descripcion`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-42 · Validar la descripción de la incidencia (issue #53, rama `us-42-validar-descripcion`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-42-validar-descripcion.md` declara «Sin desviaciones») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado el 2026-12-03 (`docs/trabajo/g2-us-42-validar-descripcion.ok`); revisión `docs/trabajo/revision-us-42-validar-descripcion.md`: APROBADO, sin hallazgos altos ni medios; 2 hallazgos de baja gravedad (el recorte y los puntos de código Unicode vienen del contrato y no de la historia, duda D-6; `z.unknown()` en zod, sin fallo). Modelo del revisor no declarado en el informe. Detalle en `docs/evidencias/pr-us-42-validar-descripcion.md`. | 38 tests de US-42: 27 en `apps/api/src/domain/incidencias-descripcion.test.ts` y 11 en `apps/api/src/routes/incidencias-descripcion.test.ts`. En rojo en `1cdf1a9`: 34 fallan (todos los nuevos) y 4 ya pasaban (CA3 con «abcde», CA4 con 200 caracteres, tipo ALARMA con descripción inválida en la ruta, y vehículo inexistente en dominio). En verde en `80e5e20`: `npm test` 198/198 en 23 ficheros según la revisión; US-41 intacto. Detalle en `docs/trabajo/tests-us-42-validar-descripcion.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `61/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-41 era 56/256. El script registra US-42 CA1 a CA5 contra `apps/api/src/routes/incidencias-descripcion.test.ts`; la cifra no se desglosa por historia en la salida del script.

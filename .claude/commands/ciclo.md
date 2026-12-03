@@ -33,6 +33,8 @@ su resumen y comprueba que existe el fichero de salida que prometía.
 5. Ordena las historias por prioridad y dependencias (usa las labels y la tabla del borrador) y,
    para cada historia (o grupo pequeño), en este orden:
    a. Crea la rama `us-<n>-<slug>` (`git checkout -b`). Nunca trabajes en `main`.
+      Antes de cualquier merge o commit, comprueba con `git branch --show-current` que estás en la
+      rama de la historia; si no, PARA.
    b. Usa la skill `openspec-propose` para crear el change a partir de la historia (propose).
       🚦 PUERTA HUMANA 2 (spec): muestra la ruta de `openspec/changes/<id>/` y PARA hasta que
       una persona escriba "aprobado". Entonces crea `docs/trabajo/g2-<id>.ok` con
@@ -49,11 +51,15 @@ su resumen y comprueba que existe el fichero de salida que prometía.
       después, PARA y pide ayuda a una persona.
 
 6. 🚦 PUERTA HUMANA 3 (QA): con el veredicto APROBADO, muestra la ruta del informe y PARA hasta que una
-   persona escriba "aceptado". Entonces usa el subagente `escribano` con las rutas de revisión y tests, archiva el change (skill `openspec-archive-change`), haz
-   commit y propón `git push -u origin <rama>` y `gh pr create` con `Closes #<issue>` (ambos piden
+   persona escriba "aceptado". Entonces usa el subagente `escribano` con las rutas de revisión y tests, archiva el change (skill `openspec-archive-change`),
+   registra en `.claude/memory/decisiones.md` lo aprendido (paso 7, ANTES del commit para que entre en el PR),
+   comprueba la rama (`git branch --show-current`) y haz commit con ficheros concretos (nunca `git add .`) y sin `Co-Authored-By`.
+   Antes de proponer el push, integra `origin/main` con `git merge` (nunca rebase), conserva ambas partes
+   en los ficheros de evidencias compartidos, regenera `docs/evidencias/trazabilidad-auto.md` con
+   `node packages/tools/trazabilidad.mjs` y vuelve a pasar los tests. Después propón `git push -u origin <rama>` y `gh pr create` con `Closes #<issue>` (ambos piden
    confirmación por diseño: no intentes saltártela).
 
-7. Con la confirmación de una persona, registra en `.claude/memory/decisiones.md` lo aprendido.
+7. Con la confirmación de una persona, el registro en `.claude/memory/decisiones.md` se hace en el paso 6, antes del commit y el push.
    Añade una fila a `docs/evidencias/trazabilidad.md` si es la primera historia cerrada.
 
 Al terminar, resume en 5 líneas: historias cerradas, vueltas de corrección y qué quedó pendiente.

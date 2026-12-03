@@ -67,3 +67,7 @@
 ## US-20 devolver un vehículo (issue #25, commits dc25087, 887db58 y 9cedb9e)
 - `POST /api/prestamos/:id/devolver` (cabecera `X-Usuario-Id` y cuerpo `{ estacionId }`) finaliza el préstamo: 200 con `{ vehiculo, prestamo }`, minutos = ceil, vehículo DISPONIBLE en la estación de destino; 404 `NO_ENCONTRADO`, 409 `PRESTAMO_YA_FINALIZADO` (código nuevo, pendiente de confirmar en G2) y 422 `VALIDACION`. Sin titular, estación, batería, exceso ni importe (US-21 a US-23).
 - Verificado: CA1 a CA5 en verde (en rojo en `887db58`, 12 fallos según el encargo); API 154/154 en verde en 21 ficheros según la revisión; APROBADO en G3 con 1 hallazgo medio abierto. NO FUSIONAR hasta que US-21 esté lista (hallazgo 3: nada valida titular ni estación hasta entonces).
+
+## US-42 validar la descripción de la incidencia (issue #53, commits d75c503, 1cdf1a9, 80e5e20 y c91c403)
+- `POST /api/vehiculos/:id/incidencias` rechaza con 422 `DESCRIPCION_INVALIDA` una descripción ausente, no cadena, de solo espacios o de menos de 5 o más de 200 caracteres tras recortarla (sin crear incidencia); 5 y 200 caracteres exactos dan 201 y se guarda el texto recortado. Se cuentan puntos de código Unicode.
+- Verificado: 38 tests de US-42 (34 en rojo en `1cdf1a9`, 4 ya pasaban); `npm test` 198/198 en 23 ficheros según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Pendiente: orden de R1 frente a R2 a R4 (US-43 a US-45).
