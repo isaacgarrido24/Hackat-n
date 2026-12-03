@@ -4,10 +4,11 @@ import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
 import { dentroDeServicio } from './horario.js';
 import { bateriaSuficiente } from './bateria.js';
+import { actividadDeUsuario, sinPrestamoActivo, type Actividad } from './actividad.js';
 import type { VehiculoFila } from './reservas.js';
 
 export interface ReservaFila { id: string; vehiculo_id: string; usuario_id: string; estado: string }
-export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null }
+export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null; actividad?: Actividad }
 
 const ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const MAX_INTENTOS_CODIGO = 10;
@@ -20,7 +21,7 @@ export const vehiculoDesbloqueable: Validator<CtxDesbloquear> = ({ vehiculo, usu
 };
 
 /** Lista ordenada (R1..R6); las siguientes historias insertan aquí sus validadores. */
-export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [dentroDeServicio, vehiculoDesbloqueable, bateriaSuficiente];
+export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [dentroDeServicio, vehiculoDesbloqueable, sinPrestamoActivo, bateriaSuficiente];
 
 export function codigoAleatorio(): string {
   let s = 'BC-';
@@ -42,7 +43,7 @@ export function desbloquearVehiculo(db: Db, now: Date, vehiculoId: string, usuar
     const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(vehiculoId) as VehiculoFila | undefined;
     if (!vehiculo) throw new DomainError('NO_ENCONTRADO', `Vehículo no encontrado: ${vehiculoId}`);
     const reservaActiva = (db.prepare("SELECT * FROM reservas WHERE vehiculo_id = ? AND estado = 'ACTIVA'").get(vehiculoId) as ReservaFila | undefined) ?? null;
-    const err = runRules(validadoresDesbloquear, { vehiculo, usuarioId, reservaActiva }, now);
+    const err = runRules(validadoresDesbloquear, { vehiculo, usuarioId, reservaActiva, actividad: actividadDeUsuario(db, usuarioId) }, now);
     if (err) throw err;
     const prestamo = {
       id: `PR-${randomUUID()}`,
