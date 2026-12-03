@@ -80,3 +80,40 @@ Notas:
 - "Persona" y "Vueltas" no están en ningún fichero del change: sin medir o como se indica en la tabla.
 - Modelos por rol según `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet, escribano haiku. El orquestador es sonnet según el encargo. El modelo de cada sesión no se puede comprobar en `coste.md`.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `54/162 criterios con test` en esta ejecución (2026-12-03). El script lee los criterios de US-34 y US-35 de `docs/trabajo/historias-E3.md` y los cuenta con test (8 filas). El cambio de día en Madrid no es un CA de `historias-E3.md`, así que no entra en el conteo.
+
+## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-15 · Usuario bloqueado (issue #20, rama `us-15-usuario-bloqueado`) | PC2 aceptó G3; resto de roles sin medir | 0 (0 correcciones) | APROBADO en G3 (aceptado por PC2 el 2026-12-03); revisión `docs/trabajo/revision-us-15-usuario-bloqueado.md` realizada con Opus según el encargo (el informe no declara el modelo): APROBADO, sin hallazgos altos. Tres hallazgos de cobertura de severidad media **PENDIENTES para US-19**: H1 (falta orden R3 antes que R4 al desbloquear), H2 (faltan órdenes R2 antes que R3 y R3 antes que R5 al reservar) y H3 (el test del reloj inyectado solo cubre reservar). Hallazgos bajos informativos (excepción del puerto da 500 con rollback; puerto síncrono). Detalle en `docs/evidencias/pr-us-15-usuario-bloqueado.md`. | 12 tests de US-15: 8 de integración en `apps/api/src/routes/bloqueo.test.ts` (CA1 a CA3, usuario no bloqueado, reloj inyectado y tres de orden) y 4 unitarios en `apps/api/src/domain/bloqueo.test.ts`. En rojo en `b619305` (5 fallos de aserción en la API y 1 fichero sin cargar; 120 previos pasan) y en verde en `8bffa19`. API: 129 tests en verde (18 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-15-usuario-bloqueado.md`. | sin medir por historia (el libro no separa por US; total de la máquina 13.45 $ de 50 $ en la salida del 2026-12-03 13:04, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona" (salvo PC2 para G3), "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero del change: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `42/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-16 era 39/162. Los tres criterios de US-15 (CA1 a CA3) ya cuentan con test en el script; el resto de la cifra no se desglosa por historia.
+
+## Actualización US-14 (issue #19, rama `us-14-no-disponibles`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-14 · Rechazar vehículos no disponibles (issue #19, rama `us-14-no-disponibles`) | sin medir | sin medir (una sola revisión registrada; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-14-no-disponibles.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Hallazgo 1 (baja): el commit `0e4205d` ("tests en rojo") no estuvo en rojo, los 4 tests pasaban sin código nuevo; lo declara el implementador. Hallazgo 2 (baja, sin problema): SQL parametrizado solo en tests. Detalle en `docs/evidencias/pr-us-14-no-disponibles.md`. | 4 tests de US-14 en `apps/api/src/routes/no-disponible.test.ts` (CA1 a CA4). Verdes desde `0e4205d`; no hay fase roja real. API: 141 tests en verde (19 ficheros) según la revisión; `npm run build` OK según el implementador (no ejecutado por el revisor). La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 14.43 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `53/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-15 era 42/162. Los CA1 a CA4 de US-14 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
+- `docs/evidencias/trazabilidad.md` no se modifica en esta historia: es el ejemplo de US-37 y ninguna historia posterior lo ha actualizado.
+
+## Actualización US-41 (issue #52, rama `us-41-reportar-incidencia`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-41 · Reportar una incidencia sobre un vehículo (API) (issue #52, rama `us-41-reportar-incidencia`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-41-reportar-incidencia.md` declara «Desviaciones: ninguna») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado (`docs/trabajo/g2-us-41-reportar-incidencia.ok`); revisión `docs/trabajo/revision-us-41-reportar-incidencia.md`: APROBADO, sin hallazgos altos ni medios; 3 hallazgos de baja gravedad (ver `docs/evidencias/pr-us-41-reportar-incidencia.md`). Modelo del revisor no declarado en el informe. | 19 tests de US-41: 9 en `apps/api/src/domain/incidencias.test.ts` (1 de `TIPOS_INCIDENCIA`, 6 de gravedad por tipo, 1 de IN-002, 1 de `NO_ENCONTRADO`) y 10 en `apps/api/src/routes/incidencias.test.ts` (CA1 x2, CA2 x4, CA3, CA4, sin cabecera y tipo desconocido). En rojo en `68a9fa6`: 9 de ruta fallan por aserción (404 en lugar de 201 o 422) y CA4 pasa ya (la ruta no existe y el 404 genérico coincide); los 9 de dominio no se ejecutan (módulo inexistente). En verde en `78cf1d6`: API 160/160 en 21 ficheros y build OK según la revisión. Nota: `docs/trabajo/tests-us-41-reportar-incidencia.md` dice «8 tests de dominio»; el fichero tiene 9 y la revisión también dice 9. Detalle en `docs/trabajo/tests-us-41-reportar-incidencia.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `56/256 criterios con test` en esta ejecución (2026-12-03). El script registra US-41 CA1, CA3 y CA4 contra `apps/api/src/routes/incidencias.test.ts`, pero no detecta CA2 (el test está en un `it.each` con el identificador en la plantilla del título). La cifra no se desglosa por historia en la salida del script.

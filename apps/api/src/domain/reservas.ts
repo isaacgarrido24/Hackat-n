@@ -3,12 +3,13 @@ import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
 import { dentroDeServicio } from './horario.js';
 import { bateriaSuficiente } from './bateria.js';
+import { sinBloqueos, usuarioNoBloqueado, type BloqueoUsuarios } from './bloqueo.js';
 import { actividadDeUsuario, sinPrestamoActivo, type Actividad } from './actividad.js';
 
 export const DURACION_RESERVA_MIN = 10;
 
 export interface VehiculoFila { id: string; tipo: string; estacion_id: string | null; estado: string; bateria: number | null }
-export interface CtxReservar { vehiculo: VehiculoFila; usuarioId: string; actividad?: Actividad }
+export interface CtxReservar { vehiculo: VehiculoFila; usuarioId: string; actividad?: Actividad; bloqueado?: boolean }
 
 /** R2: el vehículo debe estar DISPONIBLE. */
 export const vehiculoDisponible: Validator<CtxReservar> = ({ vehiculo }) =>
@@ -17,15 +18,15 @@ export const vehiculoDisponible: Validator<CtxReservar> = ({ vehiculo }) =>
     : new DomainError('VEHICULO_NO_DISPONIBLE', `El vehículo ${vehiculo.id} no está disponible (${vehiculo.estado})`);
 
 /** Lista ordenada (R1..R6); las siguientes historias insertan aquí sus validadores. */
-export const validadoresReservar: Validator<CtxReservar>[] = [dentroDeServicio, vehiculoDisponible, sinPrestamoActivo, bateriaSuficiente];
+export const validadoresReservar: Validator<CtxReservar>[] = [dentroDeServicio, vehiculoDisponible, usuarioNoBloqueado, sinPrestamoActivo, bateriaSuficiente];
 
 export interface ReservaCreada { id: string; vehiculoId: string; usuarioId: string; creadaEn: string; expiraEn: string; estado: 'ACTIVA' }
 
-export function reservarVehiculo(db: Db, now: Date, vehiculoId: string, usuarioId: string) {
+export function reservarVehiculo(db: Db, now: Date, vehiculoId: string, usuarioId: string, bloqueos: BloqueoUsuarios = sinBloqueos) {
   return db.transaction(() => {
     const vehiculo = db.prepare('SELECT * FROM vehiculos WHERE id = ?').get(vehiculoId) as VehiculoFila | undefined;
     if (!vehiculo) throw new DomainError('NO_ENCONTRADO', `Vehículo no encontrado: ${vehiculoId}`);
-    const err = runRules(validadoresReservar, { vehiculo, usuarioId, actividad: actividadDeUsuario(db, usuarioId) }, now);
+    const err = runRules(validadoresReservar, { vehiculo, usuarioId, actividad: actividadDeUsuario(db, usuarioId), bloqueado: bloqueos.estaBloqueado(usuarioId, now) }, now);
     if (err) throw err;
     const n = (db.prepare('SELECT COUNT(*) AS n FROM reservas').get() as { n: number }).n;
     const reserva: ReservaCreada = {

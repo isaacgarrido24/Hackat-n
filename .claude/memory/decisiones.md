@@ -41,4 +41,5 @@ Ver `.claude/memory/glosario.md`.
 
 ## Lecciones
 - 2026-12-02 · US-1 · El implementador cerró sin escribir el contrato (`contrato-<id>.md`) ni su resumen (`impl-<id>.md`) y hubo que pedírselos; su ejemplo de contrato además no coincidía con la semilla (ST-01/10 en vez de ST-08/16) · el orquestador comprueba que existen las salidas prometidas y contrasta los ejemplos con la semilla · absorbido por el orquestador
+- 2026-12-03 · US-14 · Cuando una regla ya la implementó una historia anterior (R2 en US-11/US-12), el change solo añade tests y los "tests en rojo" nacen en verde; se declara así en spec, revisión y PR en vez de forzar un rojo · el analista/orquestador debe avisar de estas historias de solo verificación en la spec · absorbido por el orquestador
 - <qué falló, qué cambiamos, qué agente lo absorbió>
