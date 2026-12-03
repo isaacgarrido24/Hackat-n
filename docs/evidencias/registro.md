@@ -42,3 +42,15 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `30/162 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia, así que los criterios de US-13 que cuenta el script son sin medir.
+
+## Actualización US-17 (issue #22, rama `us-17-bateria-minima`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-17 · Exigir batería mínima del 20 % en patinetes (issue #22, rama `us-17-bateria-minima`) | sin medir | sin medir (el informe de revisión describe una sola revisión; ningún fichero registra correcciones de implementación). Excepción de proceso: el test unitario lo escribió el probador tras la implementación (ver PR) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-17-bateria-minima.md` realizada con Opus según el encargo (el informe no declara el modelo): APROBADO, sin hallazgos altos ni medios. Hallazgo 1 (baja): excepción de proceso aceptada en G3. Hallazgo 2 (baja): incoherencia documental, corrección pendiente (ver PR). Hallazgo 3 (baja): sin test de R1 antes que R5, PENDIENTE para US-19. Hallazgo 4 (informativo). Detalle en `docs/evidencias/pr-us-17-bateria-minima.md`. | 6 tests de US-17 en `apps/api/src/routes/bateria.test.ts` (CA1 a CA4 y dos de orden R2 antes que R5); en rojo en `2a9a732` (2 fallan por aserción, 4 pasan) y en verde en `d7af500` (97 tests en 13 ficheros, antes del unitario). Más 7 tests unitarios en `apps/api/src/domain/bateria.test.ts` (añadidos en `571aeeb`). API: 104 tests en verde (14 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-17-bateria-minima.md`. | sin medir por historia (el libro no separa por US; total de la máquina 9.60 $ de 50 $ en la salida del 2026-12-03 12:30, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `34/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-13 era 30/162. La salida no desglosa por historia, así que los criterios de US-17 que cuenta el script son sin medir.

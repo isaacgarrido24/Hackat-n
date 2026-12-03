@@ -31,3 +31,7 @@
 ## US-13 horario de servicio (commit 765a8af, issue #18)
 - `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `FUERA_DE_SERVICIO` fuera de [07:00, 22:00) en Europe/Madrid (las 22:00:00 exactas ya están fuera); es la primera regla de ambas listas, antes que `VEHICULO_NO_DISPONIBLE`.
 - Verificado: 9 tests de US-13 en verde (en rojo en cdb45cf) y 91 tests de API en verde según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente: falta test de R1 antes que R2 en reservar (hallazgo 1, media) y test de regresión de cambio horario (hallazgo 2).
+
+## US-17 batería mínima en patinetes (implementación d7af500, tests 2a9a732 y 571aeeb, issue #22)
+- Un patinete con batería inferior al 20 % (o nula) recibe 409 `BATERIA_INSUFICIENTE` al reservar y al desbloquear, tras R2 (`VEHICULO_NO_DISPONIBLE`); el 20 % exacto es válido y las bicis no tienen límite. Sin cambios en las respuestas 2xx.
+- Verificado: 6 tests de US-17 en verde (en rojo en 2a9a732) más 7 unitarios; API 104 tests en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: test de R1 antes que R5 (hallazgo 3, baja, para US-19).
