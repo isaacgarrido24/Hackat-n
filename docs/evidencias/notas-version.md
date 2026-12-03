@@ -18,3 +18,8 @@
 ## US-12 desbloquear un vehículo e iniciar el préstamo (commit e433e06, issue #17)
 - `POST /api/vehiculos/:id/desbloquear` (cabecera `X-Usuario-Id`) inicia el préstamo: 201 con `{ vehiculo, prestamo }`, vehículo `EN_USO` y préstamo `EN_CURSO` con código `BC-XXXX` único; si desbloquea su reserva activa, pasa a `CONSUMIDA`. 409 `VEHICULO_NO_DISPONIBLE` (también reserva ajena), 404 `NO_ENCONTRADO` y 422 `VALIDACION` sin cabecera; transacción atómica.
 - Verificado: 6 tests de US-12 en verde (en rojo en be51e90) y 9 tests de dominio nuevos; API 69 tests en verde según la revisión; G3 aceptado, revisión APROBADO sin hallazgos altos ni medios. Limitación conocida: una reserva propia ACTIVA ya caducada se consume sin comprobar la hora (R6, fuera de alcance hasta US-18).
+## US-31 y US-32 importe de viaje (issues #33 y #34, commits 2e4bc8b y dccab4a)
+- US-31 (bici): `calcularImporte` en `apps/api/src/domain/tarifas.ts` devuelve en céntimos 0 hasta 30 min y 50 por cada tramo de 15 min empezado después (31 min = 50, 46 min = 100). Solo dominio: sin endpoint ni cambios en la devolución.
+- US-31 verificado: 5 tests en verde (en rojo en 2e4bc8b) y `npm test` 62/62 según la revisión; un `bono` distinto de null lanza error hasta US-33, que no tiene test.
+- US-32 (patinete): importe = 50 céntimos + 15 por minuto (10 min = 200, 1 min = 65, 6 min = 140).
+- US-32 verificado: 3 tests en verde en el mismo fichero; revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
