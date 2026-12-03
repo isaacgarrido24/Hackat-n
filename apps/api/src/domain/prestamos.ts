@@ -75,7 +75,7 @@ export function desbloquearVehiculo(db: Db, now: Date, vehiculoId: string, usuar
   })();
 }
 
-export interface PrestamoFila { id: string; codigo: string; vehiculo_id: string; usuario_id: string; estacion_origen_id: string; inicio: string; estado: string }
+export interface PrestamoFila { id: string; codigo: string; vehiculo_id: string; usuario_id: string; estacion_origen_id: string; inicio: string; estado: string; excedido?: number }
 export interface EstacionFila { id: string; nombre: string; capacidad: number; activa: number }
 export interface CtxDevolver { prestamo: PrestamoFila; vehiculo: VehiculoFila; usuarioId: string; estacionId: string; estacion: EstacionFila | null; docksLibres: number }
 
