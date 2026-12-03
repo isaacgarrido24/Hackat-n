@@ -23,3 +23,7 @@
 - US-31 verificado: 5 tests en verde (en rojo en 2e4bc8b) y `npm test` 62/62 según la revisión; un `bono` distinto de null lanza error hasta US-33, que no tiene test.
 - US-32 (patinete): importe = 50 céntimos + 15 por minuto (10 min = 200, 1 min = 65, 6 min = 140).
 - US-32 verificado: 3 tests en verde en el mismo fichero; revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
+
+## US-33 aplicar el bono vigente (issue #35, commits 4138aab y a8dbabd)
+- `calcularImporte` aplica el bono: BICI con BASICO o PLUS, 60 min gratis y luego 50 por bloque de 15; PATINETE PLUS al 50 % con `.5` hacia arriba. `bonoVigente` compara la fecha de inicio (Europe/Madrid, extremos incluidos). Solo dominio, sin endpoint; ya no lanza error con bono.
+- Verificado: 8 tests de US-33 en verde (en rojo en 4138aab), `npm test` 85/85 en apps/api y revisión APROBADO según el informe; G2 aprobado el 2026-12-03, G3 sin registro en ficheros. CA8 (BASICO en bici) es derivado de la spec del change y no figura en historias-E3.

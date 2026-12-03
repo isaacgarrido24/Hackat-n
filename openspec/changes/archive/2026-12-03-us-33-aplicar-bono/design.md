@@ -6,7 +6,7 @@ Completa el contrato acordado con E2 (`calcularImporte`, `bonoVigente`). Solo do
 
 ## Goals / Non-Goals
 
-**Goals:** bono en `calcularImporte`; `bonoVigente`; tests por CA1–CA7 a nivel de dominio.
+**Goals:** bono en `calcularImporte`; `bonoVigente`; tests por CA1–CA8 a nivel de dominio.
 **Non-Goals:** endpoint, devolución, redondeo de segundos, tope diario, recargo, `calcularCargo`.
 
 ## Decisions
