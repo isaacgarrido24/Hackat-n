@@ -162,3 +162,24 @@ Total: **6.68 $** de 50 $ (13%) · 1 sesiones
 - Número de vueltas de US-13 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
 - Modelo del escribano (Haiku 5.5) y del revisor (Opus, según el encargo): sin medir. La salida solo muestra la sesión 393f6a0e, con modelo Sonnet 5.5.
 - Diferencia respecto a la salida anterior (US-31 y US-32, 2026-12-03, total 3.80 $ con 14 sesiones): la salida de hoy solo lista la sesión 393f6a0e (6.68 $) y no incluye ninguna de las 14 sesiones de esa salida. La sesión 393f6a0e pasa de 5.18 $ a 6.68 $. Esto no se puede explicar con los ficheros ni con el comando; queda registrado tal cual.
+
+## Actualización para US-17 (issue #22, rama `us-17-bateria-minima`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+## Coste de Claude Code en esta máquina
+
+Total: **9.60 $** de 50 $ (19%) · 1 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 12:30 | Sonnet 5.5 | 393f6a0e | 9.60 $ |
+
+### Reflexión para US-17
+
+- Coste de US-17 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-17 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor (Opus, según el encargo): sin medir. La salida solo muestra la sesión 393f6a0e, con modelo Sonnet 5.5.
+- La sesión 393f6a0e aparece en las salidas de US-11 (3.12 $), US-12 (5.18 $) y US-13 (6.68 $), y hoy figura con 9.60 $. Su importe sube en cada salida y el libro no indica qué trabajo explica el incremento de 2.92 $ respecto a la salida de US-13; queda registrado tal cual.
