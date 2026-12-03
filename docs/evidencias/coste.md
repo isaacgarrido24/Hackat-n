@@ -19,6 +19,34 @@ Total: **1.14 $** de 50 $ (2%) · 2 sesiones
 - El coste de otras personas no aparece en esta máquina: sin medir.
 - El libro solo tiene dos sesiones, ambas con modelo Sonnet 5.5. El reparto por modelo que pide la política (Haiku en el escribano) no se puede comprobar con este libro.
 
+## Actualización 2026-12-03 (US-37, issue #39)
+
+Salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina:
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **2.87 $** de 50 $ (6%) · 10 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 17:55 | Sonnet 5.5 | 3a31dde7 | 0.10 $ |
+| 2026-12-01 18:36 | Haiku 5.5 | 81c9ca75 | 0.01 $ |
+| 2026-12-02 15:23 | Sonnet 5.5 | 9ce020d1 | 0.00 $ |
+| 2026-12-02 18:41 | Sonnet 5.5 | a1df271b | 0.00 $ |
+| 2026-12-02 18:53 | Sonnet 5.5 | 48f8f68a | 0.00 $ |
+| 2026-12-02 18:58 | Sonnet 5.5 | 8b74c6ee | 0.37 $ |
+| 2026-12-03 08:48 | Sonnet 5.5 | 5030c8d7 | 0.00 $ |
+| 2026-12-03 09:19 | Sonnet 5.5 | 390e973a | 0.60 $ |
+| 2026-12-03 09:20 | Sonnet 5.5 | bfd8f6dc | 0.00 $ |
+| 2026-12-03 10:21 | Sonnet 5.5 | 7b869d1f | 1.79 $ |
+```
+
+## Reflexión US-37
+
+- El coste de US-37 queda sin medir: el libro no separa por change ni por persona, así que ninguna sesión se puede atribuir a esta historia.
+- La salida de hoy no lista las sesiones 30049e25 y 5f85e32e, que sí aparecían en el informe del 2026-12-02. Desde el fichero no se puede explicar la diferencia.
+- Todas las filas figuran como Sonnet 5.5, incluida la del agente que redacta estas evidencias (Haiku 5.5 según el encargo). El libro no permite comprobar qué modelo consumió cada parte.
 ## Actualización para US-1 (issue #6, rama `us-1-listar-estaciones`)
 
 Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-02 en esta máquina (la salida anterior de este fichero se conserva).
