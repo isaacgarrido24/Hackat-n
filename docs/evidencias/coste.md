@@ -289,3 +289,96 @@ Total: **14.43 $** de 50 $ (29%) · 2 sesiones
 - Número de vueltas de US-14 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
 - Diferencia respecto a la salida anterior (US-15, 2026-12-03, sesión 393f6a0e de 13.45 $): la sesión 393f6a0e pasa a 13.79 $ y aparece la sesión 8a925ae4 (0.64 $). El total pasa de 13.45 $ a 14.43 $. El libro no indica qué trabajo lo explica; queda registrado tal cual.
+
+## Actualización para US-41 (issue #52, rama `us-41-reportar-incidencia`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **0.00 $** de 50 $ (0%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 18:59 | Haiku 5.5 | 13b09e96 | 0.00 $ |
+| 2026-12-02 16:02 | Sonnet 5.5 | 9e7e2f1e | 0.00 $ |
+| 2026-12-02 16:02 | Haiku 5.5 | f6fd85e9 | 0.00 $ |
+```
+
+### Reflexión para US-41
+
+- Coste de US-41 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-41 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9, ambas con coste 0.00 $ y fechadas el 2026-12-01 y el 2026-12-02), pero ningún fichero las relaciona con US-41.
+- Diferencia respecto a la salida anterior (US-14, 2026-12-03, total 14.43 $ con 2 sesiones): la salida de hoy da un total de 0.00 $ con 3 sesiones y no incluye 393f6a0e (13.79 $ en la salida de US-14) ni 8a925ae4 (0.64 $). Tampoco aparecen las sesiones de salidas anteriores. Los ficheros y el comando no explican la diferencia; queda registrado tal cual, sin corregir.
+
+## Actualización para US-34 y US-35 (issues #36 y #37, rama `us-34-35-tope-recargo`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **6.60 $** de 50 $ (13%) · 21 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 17:55 | Sonnet 5.5 | 3a31dde7 | 0.10 $ |
+| 2026-12-01 18:36 | Haiku 5.5 | 81c9ca75 | 0.01 $ |
+| 2026-12-02 15:23 | Sonnet 5.5 | 9ce020d1 | 0.00 $ |
+| 2026-12-02 18:41 | Sonnet 5.5 | a1df271b | 0.00 $ |
+| 2026-12-02 18:53 | Sonnet 5.5 | 48f8f68a | 0.00 $ |
+| 2026-12-02 18:58 | Sonnet 5.5 | 8b74c6ee | 0.37 $ |
+| 2026-12-03 08:48 | Sonnet 5.5 | 5030c8d7 | 0.00 $ |
+| 2026-12-03 09:19 | Sonnet 5.5 | 390e973a | 0.60 $ |
+| 2026-12-03 09:20 | Sonnet 5.5 | bfd8f6dc | 0.00 $ |
+| 2026-12-03 10:26 | Sonnet 5.5 | 7b869d1f | 1.98 $ |
+| 2026-12-03 10:54 | Sonnet 5.5 | 261d1d0c | 0.00 $ |
+| 2026-12-03 10:56 | Sonnet 5.5 | d6651655 | 0.10 $ |
+| 2026-12-03 11:03 | Sonnet 5.5 | 84ef2d96 | 0.00 $ |
+| 2026-12-03 11:46 | Sonnet 5.5 | 671d52c7 | 0.97 $ |
+| 2026-12-03 11:50 | Sonnet 5.5 | 6ef4d97b | 0.00 $ |
+| 2026-12-03 12:39 | Sonnet 5.5 | 6a5e7279 | 1.06 $ |
+| 2026-12-03 12:44 | Sonnet 5.5 | 5e1cbc19 | 0.00 $ |
+| 2026-12-03 12:56 | Sonnet 5.5 | 227ca04c | 0.23 $ |
+| 2026-12-03 13:04 | Sonnet 5.5 | 5717c2d2 | 0.23 $ |
+| 2026-12-03 13:06 | Sonnet 5.5 | 895d68c0 | 0.00 $ |
+| 2026-12-03 14:56 | Sonnet 5.5 | fa828339 | 0.95 $ |
+```
+
+### Reflexión para US-34 y US-35
+
+- Coste de US-34 ni de US-35 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas y persona responsable: sin medir (ningún fichero del change registra quién ejecutó cada rol; la revisión describe una sola revisión).
+- Modelos por rol según el frontmatter de `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet y escribano haiku. El orquestador es sonnet según el encargo. Qué modelo consumió cada sesión: sin medir. Todas las sesiones de hoy aparecen como Sonnet 5.5 y ninguna identifica al escribano (Haiku 5.5).
+- Diferencia respecto a la salida anterior (US-33, 4.85 $, 16 sesiones): el total sube a 6.60 $ y hay 21 sesiones. Las 16 sesiones de la salida de US-33 siguen listadas. Aparecen cinco sesiones nuevas (5e1cbc19, 227ca04c, 5717c2d2, 895d68c0 y fa828339) y la 6a5e7279 pasa de 0.73 $ a 1.06 $. El libro no indica qué trabajo corresponde a cada una; queda registrado tal cual.
+- La suma de las filas (6.60 $) coincide con el total de la salida.
+
+## Actualización para US-24 (issue #29, rama `us-24-mantenimiento-excedidos`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **15.45 $** de 50 $ (31%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 13:33 | Sonnet 5.5 | 8a925ae4 | 1.67 $ |
+```
+
+### Reflexión para US-24
+
+- Coste de US-24 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-24 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-14, 2026-12-03, total 14.43 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 0.64 $ a 1.67 $. El total pasa de 14.43 $ a 15.45 $. La suma de las filas (15.46 $) difiere del total (15.45 $) por redondeo de la propia salida. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.

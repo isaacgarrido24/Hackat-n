@@ -40,7 +40,26 @@ Total: **15 tests** de US-37, todos en verde (API 42/42).
 | G3 QA | `revision-us-37-contratar-bono.md` | Aceptado tras 1 vuelta de corrección; `tasks.md` corregido para que no afirme tests unitarios inexistentes |
 | G4 merge | PR #41 | Merge con el CI en verde |
 
+## Resumen de E3 en `main` (PC3)
+
+Todas siguen la misma cadena: historia aprobada en G1 → change de OpenSpec aprobado en G2 → tests en rojo → implementación → revisor independiente → G3 → change archivado → PR con `Closes` → merge con el CI en verde.
+
+| Historia | Issue | Change archivado | Tests | Revisión | PR |
+|---|---|---|---|---|---|
+| US-37 · Contratar un bono | #39 | `2026-12-03-us-37-contratar-bono` | `apps/api/src/routes/bonos.test.ts`: 15 | APROBADO en la revisión 2 (1 vuelta) | #41 |
+| US-31 · Importe de una bici | #33 | `2026-12-03-us-31-32-importe-viaje` | `apps/api/src/domain/tarifas.test.ts`: 5 | APROBADO a la primera | #45 |
+| US-32 · Importe de un patinete | #34 | (mismo change) | `tarifas.test.ts`: 3 | APROBADO a la primera | #45 |
+| US-33 · Aplicar el bono vigente | #35 | `2026-12-03-us-33-aplicar-bono` | `tarifas.test.ts`: 8 (CA1–CA8) | APROBADO a la primera | #49 |
+| US-34 · Tope diario | #36 | `2026-12-03-us-34-35-tope-recargo` | `apps/api/src/domain/tarifas-tope.test.ts`: 6 | APROBADO a la primera | #75 |
+| US-35 · Recargo por exceso | #37 | (mismo change) | `tarifas-tope.test.ts`: 3 | APROBADO a la primera | #75 |
+
+**Total E3:** 6 de 9 historias y 40 tests, todos con el id de la historia en el nombre (`[US-3x] CAk`). Pendientes: US-36 (bloqueo, sin empezar por tiempo), US-38 y US-39 (bloqueadas por P1: la épica no define la ruta ni el cuerpo de «Mi cuenta»).
+
+**Contrato con E2:** US-31 a US-35 son funciones puras de dominio en `apps/api/src/domain/tarifas.ts` (`calcularImporte`, `bonoVigente`, `calcularCargo`, `pagadoEnDia`). Las acordamos con PC2 para que la devolución de E2 (US-20) las llame. El contrato está en `.claude/memory/decisiones.md` y en `openspec/specs/calculo-tarifas/spec.md`.
+
 ## Limitaciones conocidas
+
+- `calcularCargo` decide el recargo solo con `excedido` (lo marca E2 R12). El código lo cumple, pero no hay test de que ignore los minutos (hallazgo de severidad baja en la revisión de US-34/35).
 
 - Año extremo: con `desde` = `9999-12-31` el `hasta` sale con año extendido (`+010000-01`). La spec no limita el año; no da error 500. Se deja documentado.
 - El marcador de G2 entró en el mismo commit que la implementación (`7eef775`), así que git no prueba por sí solo que la aprobación fuera anterior. La secuencia de puertas consta en el registro de la sesión.

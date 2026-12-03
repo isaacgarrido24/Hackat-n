@@ -336,3 +336,154 @@ Registro de la sesión de apoyo con Claude (aplicación de escritorio, fuera de 
 **`git pull` en `main` (`6574bad..d151666`):** ya están fusionados el **PR #42** (llegan `historias-E3.md` y `publicadas-E3.md`) y la US-1 de PC1 (PR #40). El PR #41 de US-37 sigue abierto.
 
 **Incidencia:** el comando `git add` se partió en dos líneas al pegarlo, así que el registro no se añadió y `cmd` intentó ejecutar la ruta como si fuera un comando. Se repite el `git add` solo con el registro. Los avisos «LF will be replaced by CRLF» son normales en Windows y no afectan al contenido.
+
+**Resultado:** `git status` con exactamente 3 ficheros preparados. Commit `9d07731`, push de `evidencias-pc3` y **PR #43**. Orden de merge pedido: #41 (con *merge commit*, no *squash*) y después #43.
+
+**Comprobación de `sistema-agentes.md` en `main`:** dice revisor = sonnet y «Opus: ningún agente lo usa», lo mismo que el frontmatter y que el registro de coste (todo Sonnet). Es coherente con lo que se ejecutó. La única contradicción es con `prompts-equipo.md`, que no está en el repo. Solo habría que tocarlo si el equipo cambia el revisor a Opus.
+
+*(Las entradas a partir de aquí no están en el commit `9d07731`; se subirán en un commit posterior del registro.)*
+
+### 11:43 · PC2 tarda: balance y plan para desbloquear E3
+
+**Balance de PC3:**
+
+| Bloque | Estado |
+|---|---|
+| Historias E3 (G1, issues #33–#39) | Hecho, en `main` (PR #42) |
+| US-37 contratar bono | Hecho, PR #41 pendiente de merge |
+| Evidencias: `trazabilidad.md`, `lecciones.md`, registro | Hecho, PR #43 pendiente de merge |
+| US-31 a US-36 | Bloqueadas: dependen de la devolución de E2 (R10), que no tiene rama remota (solo `origin/historias-E2`) |
+| US-38, US-39 | Bloqueadas por P1 |
+| `cambios-requisitos.md`, `coste.md` | Dependen de PC2, PC4 y de los informes de coste de todos |
+
+**Lo imprescindible (bloques 1, 4 y 7) está prácticamente cerrado**: falta que se fusionen #41 y #43.
+
+**Propuesta para no depender de PC2:** el cálculo de tarifas (R1–R4) y el bloqueo (R5) son reglas de negocio que, según `stack-y-estandares.md`, deben ser **funciones puras en `apps/api/src/domain/`** con el reloj inyectado. Se pueden construir y probar sin el endpoint de devolución. E2 R10 solo tendrá que llamarlas. Orden: US-31 y US-32 juntas (`calcularImporte`), luego US-33 a US-35 (bono, tope y recargo), y US-36 (bloqueo) si da tiempo.
+
+**Condición:** avisar a PC2 antes, para no duplicar trabajo y acordar el nombre de la función.
+
+### PR #41 en conflicto con `main`
+
+**Aviso de PC2:** el #41 sale CONFLICTING en 4 ficheros: `apps/api/src/routes/index.ts` (cada historia añade su línea de montaje), `docs/evidencias/registro.md`, `notas-version.md` y `coste.md` (cada historia añade su entrada al final). Causa: la rama de US-37 salió antes del merge de US-1, que tocó esos mismos ficheros. PC2 tiene su propio PR, el **#44**, que se une limpio.
+
+**Análisis:** son conflictos de tipo «los dos añaden al final». La resolución correcta es **conservar las dos partes**.
+
+**Decisión:** integrar `origin/main` en la rama con **merge, no rebase**. Motivos: los hashes de la rama (`ac1b193`…`cd54c4e`) se citan en `trazabilidad.md`, y el *force push* está prohibido en `settings.json`. Lo resuelve una sesión de Claude Code (Sonnet), enseñando el diff de resolución antes del commit y con `npm test` y `npm run build` reales.
+
+**Lección para el equipo (candidata a `lecciones.md`):** los ficheros compartidos de solo añadir provocan conflictos entre historias en paralelo. Antes de abrir un PR conviene integrar `origin/main` en la rama.
+
+### Contrato E2 ↔ E3 para el cálculo del cargo (acordado con PC2)
+
+**PC2 confirma:** no hay nada hecho de tarifas. Su US-20 (devolución) calculará `minutos` (ya redondeados) y `excedido`, y llamará a la función de E3. US-20 no empieza hasta que US-11 y US-12 estén en `main`, así que hay margen.
+
+**Contrato que propone PC3** (`apps/api/src/domain/tarifas.ts`, funciones puras, importes en céntimos enteros):
+
+| Función | Historias | Entrada | Salida |
+|---|---|---|---|
+| `calcularImporte({ tipo, minutos, bono })` | US-31, US-32 (bono `null`); US-33 (bono) | `tipo`: `'BICI'` \| `'PATINETE'`; `minutos`: entero ya redondeado por E2 (la función **no** redondea); `bono`: `'BASICO'` \| `'PLUS'` \| `null` | céntimos de tarifa tras el bono, sin tope |
+| `bonoVigente(bonos, inicio)` | US-33 (R2) | bonos del usuario tal como están en la BD (`tipo` `BONO_*`, `desde`, `hasta`) y la fecha de inicio del préstamo | `'BASICO'` \| `'PLUS'` \| `null` (extremos incluidos, día en Europe/Madrid) |
+| `calcularCargo({ tipo, minutos, bono, pagadoHoyCent, excedido })` | US-34 (tope), US-35 (recargo) | lo anterior más lo ya pagado ese día y `excedido` de E2 | `{ importeCent, recargoCent, bonoAplicado }` |
+
+**Reparto:** E3 decide qué bono está vigente (`bonoVigente`) y aplica el bono, el tope y el recargo. E2 consulta la BD (los bonos del usuario y la suma de `importeCent` de lo devuelto ese día natural en Europe/Madrid), llama a `calcularCargo` y guarda los tres campos. El recargo va aparte (`recargoCent`), como en la tabla `prestamos`.
+
+**Alcance del change US-31/US-32 (previsto):** solo `calcularImporte` con la tarifa estándar. La firma completa (con `bono`) se fija ya en `design.md` como contrato con E2. Las demás funciones se declaran como previstas para US-33 a US-35.
+
+### 11:56 · El conflicto del #41 ya estaba resuelto (y un `merge` en la rama equivocada)
+
+**Qué pasó:** el prompt de resolver conflictos se lanzó estando en `evidencias-pc3`, no en `us-37-contratar-bono`. Claude Code ejecutó `git merge origin/main` sin comprobar la rama (avance *fast-forward* a `00679e3`), se dio cuenta y lo deshizo con `git reset --keep 9d07731`. No se subió nada y el registro sin confirmar se conservó.
+
+**Comprobado por PC3 (solo lectura, `reflog` y `origin/main`):**
+
+- El **PR #41 está fusionado** (`79de97c`). Un compañero resolvió los conflictos con un merge commit (`daf0462`, «Merge branch 'main' into us-37-contratar-bono»). **Sin rebase ni squash**, así que los hashes que cita `trazabilidad.md` (`ac1b193` … `cd54c4e`) siguen en `main`.
+- El **PR #43** (evidencias) está fusionado (`34924ca`).
+- El **PR #44** de PC2 (US-11 reservar) está fusionado (`00679e3`).
+- `evidencias-pc3` está en `9d07731`, igual que `origin/evidencias-pc3`. No hay nada que hacer en esa rama.
+
+**Lección (proceso):** cada prompt que haga `merge` debe empezar comprobando la rama (`git branch --show-current`). El prompt de PC3 decía «rama us-37-contratar-bono», pero no obligaba a comprobarla, y el `git checkout` previo en `cmd` no se llegó a hacer.
+
+**Siguiente paso:** cerrar esa sesión y lanzar US-31 y US-32 desde `main` actualizado.
+
+**Incidencia:** al hacer `git checkout main` vuelve a aparecer `.git/index.lock` (`File exists`). Posibles causas: la sesión de Claude Code seguía abierta, o una consulta de git desde el entorno de Claude se interrumpió a mitad. Solución: cerrar todas las sesiones de `claude`, `del .git\index.lock` y repetir. A partir de aquí Claude (escritorio) solo lee ficheros y no ejecuta git sobre el repo.
+
+**Cambio de rama:** `git checkout main` falló porque el registro tenía cambios sin confirmar y el `main` local (antiguo) no lo contenía. Se resolvió con `git stash` → `git checkout main` → `git pull` → `git stash pop`.
+
+### US-31 + US-32 · G2 y G3
+
+**G2 (aprobado):** change `us-31-32-importe-viaje`, capacidad nueva `calculo-tarifas`, 8 escenarios. PC3 recalculó las cifras: bici `50 × ceil((min − 30)/15)` → 0/50/100/50/50; patinete `50 + 15 × min` → 200/65/140. La firma `calcularImporte({ tipo, minutos, bono })` coincide con la acordada con PC2. `bonoVigente` y `calcularCargo` quedan declaradas como previstas.
+
+**G3, verificado sobre el informe** `docs/trabajo/revision-us-31-32-importe-viaje.md`:
+
+- APROBADO en la primera revisión (0 vueltas). Los 8 escenarios tienen su test `[US-3x] CAk` en `apps/api/src/domain/tarifas.test.ts`. Suite: 62/62.
+- Tests intactos desde el commit en rojo `2e4bc8b` (`git diff --name-only 2e4bc8b..HEAD -- '*.test.ts'` vacío). Código en el commit `dccab4a`, solo dominio.
+- Hallazgos de severidad baja: `throw` si el bono no es `null` (previsto hasta US-33) y sin validación de minutos ≤ 0 (los entrega E2).
+- Limitación: el revisor no ejecutó `npm run build`.
+
+**Discrepancia de modelo:** Claude Code dice «el revisor (Opus)», pero `.claude/agents/revisor-independiente.md` tiene `model: sonnet`. La sesión repite el texto del prompt. Las evidencias deben registrar **sonnet**.
+
+**Respuesta en G3:** `aceptado`, pidiendo `npm run build` antes del PR y que las evidencias anoten el modelo real.
+
+**Cierre:** PR **#45** abierto y fusionado. El commit posterior con las líneas de `decisiones.md` **no llegó a `main`**: se añaden de nuevo en el change de US-33.
+
+### US-33 · aplicar el bono (G2)
+
+**Spec revisada** (`openspec/changes/us-33-aplicar-bono/`, solo ADDED): PLUS en patinete `floor((base + 1)/2)` → 200→100 y 155→78; bici con bono `50 × ceil((min − 60)/15)` → 90→100 y 60→0; `bonoVigente` por el día de inicio en Europe/Madrid (CA4: 23:30 Madrid = día 14), extremos incluidos; reutiliza `hoyMadrid` de US-37.
+
+**Vuelta 1 de 2 pedida por PC3:** (1) escenario CA8, BASICO en bici con 60 min gratis (el requisito lo exigía sin escenario); (2) actualizar el Purpose de `calculo-tarifas` al archivar; (3) añadir en el paso 7 las tres líneas de `decisiones.md` (US-31/32, US-37 P5 y US-33).
+
+**Comprobado tras la vuelta:** CA8 en la spec (línea 18) y test `[US-33] CA8` en `tarifas.test.ts:74`. Los 8 tests de US-33 (CA1–CA8) están en el commit en rojo `4138aab`. Implementación en `a8dbabd` (85 tests en verde según la sesión). Revisor lanzado.
+
+**G3, verificado sobre `docs/trabajo/revision-us-33-aplicar-bono.md`:** APROBADO a la primera. CA1–CA8 cubiertos. `tarifas.test.ts` sin cambios desde `4138aab`. API 85/85 (tarifas 16/16, que incluyen los 8 de US-31/32). Hallazgos de severidad baja: CA5 prueba a las 12:00Z (la zona horaria ya la cubre CA4) y design y tasks dicen «CA1–CA7». La sesión reconoce que el revisor funciona con **sonnet** (frontmatter) y lo anotará así.
+
+**Respuesta en G3:** `aceptado`, corrigiendo «CA1–CA7» → «CA1–CA8» y recordando las 3 líneas de `decisiones.md` del paso 7.
+
+**G4 y PR #49:** sin marcas de conflicto, las 3 líneas en `decisiones.md` y el trabajo de US-1, US-11, US-12 y US-13 conservado en `coste.md` y `registro.md`. Build OK y 99 tests en verde. Push y **PR #49** (`Closes #35`).
+
+**Problema: el CI no se ejecutó en el #49.** Diagnóstico: `mergeable: CONFLICTING` (`mergeStateStatus: DIRTY`). Unos 7 minutos antes se fusionó en `main` el PR de US-17, que vuelve a tocar los ficheros de evidencias compartidos. Con conflictos, GitHub no crea la referencia de merge y el `pull_request` no lanza el CI. Las Actions funcionan: `gh pr checks 45` en verde y runs recientes de US-13 y US-17.
+
+**Solución:** otra integración de `origin/main` por merge en `us-33-aplicar-bono`, push sin `--force`, esperar el CI y fusionar.
+
+**Pendiente para las evidencias:** `coste.md` y `registro.md` han quedado desordenados tras varios merges (secciones de US-12 y US-31/32 mezcladas, cabeceras de tabla repetidas). Se ordenan a las 16:30, cuando no entren más historias.
+
+**Resolución 1:** merge de `origin/main` (entra US-17): conflictos en `coste.md` (se conservan ambas partes) y `trazabilidad-auto.md` (regenerado, 41/162). PC3 verificó que no quedaban marcas y que la sección de US-17 seguía. Push, `MERGEABLE`. **Mientras pasaba el CI entró otro merge y volvió a chocar.** Se pidió al equipo una pausa de 5 minutos, se resolvió otra vez con el mismo procedimiento y el CI pasó en verde (30 s). **PR #49 fusionado con `gh pr merge 49 --merge`.** E3 en `main`: US-37, US-31, US-32 y US-33.
+
+### US-34 + US-35 · tope diario y recargo (`calcularCargo`, `pagadoEnDia`)
+
+**G3, verificado sobre el código, la spec y el informe** `docs/trabajo/revision-us-34-35-tope-recargo.md`: APROBADO a la primera. `calcularCargo` aplica primero el bono (`calcularImporte`), después el tope `min(base, max(0, 600 − pagadoHoyCent))` y el recargo aparte (`excedido ? 500 : 0`). US-35 CA1 = 600 + 500 = **1100**. `pagadoEnDia` usa `hoyMadrid`, con un test específico del cambio de día. 9 tests nuevos (`tarifas-tope.test.ts`), 134/134 en verde, sin cambios en los tests desde `1d4fd84`. Implementación en `f0f35d2`.
+
+**Decisiones en G3:** no se añade el test «260 min sin `excedido` → 0» (el código solo usa `excedido`; se anota como limitación conocida y se evita otra vuelta con riesgo de conflictos). Se corrige el «sin commit» falso del informe del implementador.
+
+**Cierre:** línea de `calcularCargo` y `pagadoEnDia` en `decisiones.md` (línea 23), como ampliación del contrato con PC2. **PR #75** con `Closes #36` y `Closes #37`.
+
+**Merge:** `MERGEABLE` y CI en verde (30 s) → `gh pr merge 75 --merge` sin esperar, avisando antes al grupo.
+
+### 16:02 · Fin de la programación de PC3 · pasada final de evidencias
+
+**Decisión:** US-36 (bloqueo) no se empieza. Quedan 88 minutos para la congelación (17:30) y una historia completa con sus puertas más la integración llevaría unos 45–60 minutos, con riesgo de conflictos de última hora. Prioridad: dejar las evidencias de PC3 cerradas en `main` antes de las 16:45.
+
+**Estado final de E3 en `main`:** US-31, US-32, US-33, US-34, US-35 y US-37 (6 de 9). US-36 sin empezar; US-38 y US-39 bloqueadas por P1.
+
+### 16:15 · Cierre de evidencias de PC3 (rama `evidencias-final`)
+
+**Ficheros actualizados:**
+
+- `trazabilidad.md`: nueva sección «Resumen de E3 en `main`» con las 6 historias, sus issues, changes archivados, tests (40 en total), revisión y PR (#41, #45, #49, #75), y el contrato con E2. Una limitación conocida más.
+- `lecciones.md`: lecciones 7 a 10 (conflictos en cadena en ficheros compartidos, `merge` en la rama equivocada, commit fuera del PR tras el merge, modelos de la guía frente al frontmatter).
+- Este registro.
+
+**No se tocan** `coste.md` ni `registro.md`, que son compartidos. Reordenarlos con la congelación cerca arriesga conflictos y datos de otros; la lección 7 explica por qué han quedado desordenados.
+
+## Balance final de PC3 · 3-dic-2026
+
+| Indicador | Valor | Fuente |
+|---|---|---|
+| Historias de E3 escritas y aprobadas en G1 | 9 (US-31 a US-39) | `docs/trabajo/historias-E3.md` |
+| Issues publicados | 7 (#33 a #39); US-38 y US-39 no, por estar bloqueadas | `docs/trabajo/publicadas-E3.md` |
+| Historias implementadas en `main` | 6: US-31, US-32, US-33, US-34, US-35 y US-37 | PR #41, #45, #49, #75 |
+| Tests de E3 | 40, todos con `[US-3x] CAk` | `bonos.test.ts`, `tarifas.test.ts`, `tarifas-tope.test.ts` |
+| Vueltas de corrección | 1 (US-37: 500 con fecha fuera de rango); el resto aprobadas a la primera | informes `docs/trabajo/revision-*.md` |
+| Vueltas en G1/G2 pedidas por PC3 | G1 de E3: 1; G2 de US-37: 0 (se aprobó sin el cambio pedido); G2 de US-33: 1 | este registro |
+| Decisiones registradas | 4 líneas en `decisiones.md` (US-31/32, US-37 P5, US-33, US-34/35) | `.claude/memory/decisiones.md` |
+| Coste en la máquina de PC3 | 6,60 $ de 50 $ (13 %) en 21 sesiones, a la salida del cierre de US-34/35. No separable por historia | `docs/evidencias/coste.md` |
+| Modelos usados | Sesión, analista, probador, implementador y revisor: Sonnet. Publicador y escribano: Haiku. Opus: ninguno en el trabajo de PC3 | frontmatter de `.claude/agents/` y libro de coste |
+
+**Lección:** los ficheros de evidencias compartidos de solo añadir provocan conflictos en cadena cuando se trabaja en paralelo. Mejor que cada historia escriba su propio fichero (`pr-<id>.md` ya lo hace) y que los ficheros agregados se generen al final.
