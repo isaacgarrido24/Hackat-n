@@ -358,3 +358,27 @@ Total: **6.60 $** de 50 $ (13%) · 21 sesiones
 - Modelos por rol según el frontmatter de `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet y escribano haiku. El orquestador es sonnet según el encargo. Qué modelo consumió cada sesión: sin medir. Todas las sesiones de hoy aparecen como Sonnet 5.5 y ninguna identifica al escribano (Haiku 5.5).
 - Diferencia respecto a la salida anterior (US-33, 4.85 $, 16 sesiones): el total sube a 6.60 $ y hay 21 sesiones. Las 16 sesiones de la salida de US-33 siguen listadas. Aparecen cinco sesiones nuevas (5e1cbc19, 227ca04c, 5717c2d2, 895d68c0 y fa828339) y la 6a5e7279 pasa de 0.73 $ a 1.06 $. El libro no indica qué trabajo corresponde a cada una; queda registrado tal cual.
 - La suma de las filas (6.60 $) coincide con el total de la salida.
+
+## Actualización para US-24 (issue #29, rama `us-24-mantenimiento-excedidos`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **15.45 $** de 50 $ (31%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 13:33 | Sonnet 5.5 | 8a925ae4 | 1.67 $ |
+```
+
+### Reflexión para US-24
+
+- Coste de US-24 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-24 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-14, 2026-12-03, total 14.43 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 0.64 $ a 1.67 $. El total pasa de 14.43 $ a 15.45 $. La suma de las filas (15.46 $) difiere del total (15.45 $) por redondeo de la propia salida. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.

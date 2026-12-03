@@ -117,3 +117,16 @@ Fila añadida al final del fichero, sin tocar las anteriores.
 Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `56/256 criterios con test` en esta ejecución (2026-12-03). El script registra US-41 CA1, CA3 y CA4 contra `apps/api/src/routes/incidencias.test.ts`, pero no detecta CA2 (el test está en un `it.each` con el identificador en la plantilla del título). La cifra no se desglosa por historia en la salida del script.
+
+## Actualización US-24 (issue #29, rama `us-24-mantenimiento-excedidos`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-24 · Marcar préstamos excedidos desde el mantenimiento (issue #29, rama `us-24-mantenimiento-excedidos`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado según el encargo); revisión `docs/trabajo/revision-us-24-mantenimiento-excedidos.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Tres hallazgos bajos, detallados en `docs/evidencias/pr-us-24-mantenimiento-excedidos.md`: cobertura de horario de verano, alcance del diff contra `main` (incluye US-14) y supuesto de `inicio` en UTC. | 11 tests de US-24: 5 en `apps/api/src/domain/mantenimiento.test.ts` y 6 en `apps/api/src/routes/mantenimiento.test.ts` (CA1 a CA6). En rojo en `2249718` (11 fallos según el encargo; ningún fichero lo registra) y en verde en `10744a3`. API: 152 tests en verde (21 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. No existe `docs/trabajo/tests-us-24-mantenimiento-excedidos.md`. | sin medir por historia (el libro no separa por US; total de la máquina 15.45 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `59/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-14 era 53/162. Los CA1 a CA6 de US-24 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
+- La correspondencia de CA5 y CA6 que da el script (solo `routes/mantenimiento.test.ts`) difiere en CA6 de la de la revisión (también `domain/mantenimiento.test.ts`, CA1). La PR usa la de la revisión.
