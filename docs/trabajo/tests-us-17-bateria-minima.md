@@ -12,3 +12,5 @@ Fichero: apps/api/src/routes/bateria.test.ts (el test unitario del validador `ba
 | R2 antes que R5 (reservar) | `[US-17] R2 antes que R5 al reservar` | pasa hoy |
 
 Resultado: 6 tests, 2 en rojo por aserción, 4 en verde (regresión). Los 409 comprueban code, estado sin cambios y que no se crea reserva ni préstamo (recuentos por diferencia).
+
+Nota: el test unitario `apps/api/src/domain/bateria.test.ts` (tareas 1.1 y 1.2) se añadió tras la implementación porque el hook guardia impide al implementador escribir tests; se escribió solo a partir de spec y design. Resultado: 7 tests en verde.

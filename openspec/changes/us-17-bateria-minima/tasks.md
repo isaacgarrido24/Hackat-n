@@ -2,8 +2,8 @@
 
 ## 1. Validador de batería
 
-- [ ] 1.1 Crear el validador `bateriaSuficiente` y verificar con un test unitario los casos patinete a 19, 20 y 100 %, patinete con batería nula y bici con batería nula
-- [ ] 1.2 Verificar con un test unitario que el message incluye el porcentaje actual y el mínimo
+- [x] 1.1 Crear el validador `bateriaSuficiente` y verificar con un test unitario los casos patinete a 19, 20 y 100 %, patinete con batería nula y bici con batería nula
+- [x] 1.2 Verificar con un test unitario que el message incluye el porcentaje actual y el mínimo
 
 ## 2. Integración
 
