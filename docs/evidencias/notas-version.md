@@ -63,3 +63,21 @@
 ## US-24 marcar préstamos excedidos desde el mantenimiento (issue #29, commits 1bb487d, 2249718 y 10744a3)
 - `POST /api/mantenimiento/ejecutar` (sin cuerpo, cabecera `X-Usuario-Id`, sin comprobación de rol) marca `excedido = 1` en los préstamos EN_CURSO con más de 4 h desde el inicio (a las 4 h exactas no); responde 200 `{ marcados: [{ codigo, excesoDesde }] }` con `excesoDesde` = inicio + 4 h en hora de Madrid. Es idempotente y no cambia el estado del préstamo.
 - Verificado: 11 tests de US-24 en verde (5 de dominio y 6 de rutas), en rojo en `2249718` (11 fallos según el encargo); API 152/152 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: cobertura de horario de verano y cambio de hora (hallazgo 1, baja).
+
+## E1 API: US-2 a US-4 (issues #7, #8, #9; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
+- US-2 (#7): `GET /api/estaciones` añade `bicisDisponibles`, `patinetesDisponibles` y `docksLibres` (AVERIADO y RESERVADO ocupan dock, EN_USO no); `GET /api/estaciones/:id` nuevo. Solo lectura.
+- Verificado: 5 tests de US-2 (en rojo en 5bc09e4, en verde en efca11a); revisión APROBADO sin hallazgos altos ni medios.
+- US-3 (#8): `semaforo` NORMAL, VACIA (sin vehículo DISPONIBLE) o LLENA (docksLibres = 0); LLENA prevalece sobre VACIA.
+- Verificado: 5 tests de US-3 (en rojo en 5bc09e4, en verde en efca11a); mismo informe de revisión APROBADO.
+- US-4 (#9): `GET /api/estaciones/:id` devuelve la ficha con los vehículos presentes (DISPONIBLE, RESERVADO, AVERIADO) ordenados por id; 404 `NO_ENCONTRADO` si la estación no existe o está inactiva.
+- Verificado: 5 tests de US-4 (CA4 y CA5 pasaban ya en rojo por el 404 genérico); mismo informe de revisión APROBADO.
+
+## E1 API: US-5, US-6, US-7 y US-9 (issues #10, #11, #12, #14; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
+- US-5 (#10): `GET /api/vehiculos` con filtros combinables `tipo`, `estacionId` y `soloDisponibles`; solo vehículos presentes (sin EN_USO) en estaciones activas, ordenados por id.
+- Verificado: 6 tests de US-5 (en rojo en 5bc09e4, en verde en efca11a); revisión APROBADO sin hallazgos altos ni medios.
+- US-6 (#11): filtro `bateriaMin` (0-100, 422 `VALIDACION` fuera de rango); las bicis no tienen batería y devuelven lista vacía con ese filtro.
+- Verificado: 6 tests de US-6 (en rojo en 5bc09e4, en verde en efca11a); mismo informe APROBADO. Hallazgo bajo: `bateriaMin=` vacío se convierte en 0.
+- US-7 (#12): `reservable` y `bateriaBaja` en la forma pública del vehículo; patinete con batería < 20 % no reservable.
+- Verificado: 4 tests de US-7 (en rojo en 5bc09e4, en verde en efca11a); mismo informe APROBADO. Hallazgo bajo: D12 (`reservable=false` fuera de DISPONIBLE) sin criterio que lo cubra.
+- US-9 (#14): los EN_USO no aparecen en la búsqueda; `estacionId` de estación inactiva da 404, y la forma (422) se valida antes que la existencia (D11).
+- Verificado: 4 tests de US-9 (CA3 pasaba ya en rojo por el 404 genérico); en verde en efca11a; mismo informe APROBADO.
