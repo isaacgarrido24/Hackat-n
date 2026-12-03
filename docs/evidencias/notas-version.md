@@ -64,9 +64,17 @@
 - `POST /api/mantenimiento/ejecutar` (sin cuerpo, cabecera `X-Usuario-Id`, sin comprobación de rol) marca `excedido = 1` en los préstamos EN_CURSO con más de 4 h desde el inicio (a las 4 h exactas no); responde 200 `{ marcados: [{ codigo, excesoDesde }] }` con `excesoDesde` = inicio + 4 h en hora de Madrid. Es idempotente y no cambia el estado del préstamo.
 - Verificado: 11 tests de US-24 en verde (5 de dominio y 6 de rutas), en rojo en `2249718` (11 fallos según el encargo); API 152/152 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: cobertura de horario de verano y cambio de hora (hallazgo 1, baja).
 
+## US-20 devolver un vehículo (issue #25, commits dc25087, 887db58 y 9cedb9e)
+- `POST /api/prestamos/:id/devolver` (cabecera `X-Usuario-Id` y cuerpo `{ estacionId }`) finaliza el préstamo: 200 con `{ vehiculo, prestamo }`, minutos = ceil, vehículo DISPONIBLE en la estación de destino; 404 `NO_ENCONTRADO`, 409 `PRESTAMO_YA_FINALIZADO` (código nuevo, pendiente de confirmar en G2) y 422 `VALIDACION`. Sin titular, estación, batería, exceso ni importe (US-21 a US-23).
+- Verificado: CA1 a CA5 en verde (en rojo en `887db58`, 12 fallos según el encargo); API 154/154 en verde en 21 ficheros según la revisión; APROBADO en G3 con 1 hallazgo medio abierto. NO FUSIONAR hasta que US-21 esté lista (hallazgo 3: nada valida titular ni estación hasta entonces).
+
 ## US-42 validar la descripción de la incidencia (issue #53, commits d75c503, 1cdf1a9, 80e5e20 y c91c403)
 - `POST /api/vehiculos/:id/incidencias` rechaza con 422 `DESCRIPCION_INVALIDA` una descripción ausente, no cadena, de solo espacios o de menos de 5 o más de 200 caracteres tras recortarla (sin crear incidencia); 5 y 200 caracteres exactos dan 201 y se guarda el texto recortado. Se cuentan puntos de código Unicode.
 - Verificado: 38 tests de US-42 (34 en rojo en `1cdf1a9`, 4 ya pasaban); `npm test` 198/198 en 23 ficheros según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Pendiente: orden de R1 frente a R2 a R4 (US-43 a US-45).
+
+## US-21 validar la devolución (issue #26, commits 7fd4c86, f8a1f2a y 1fcc2a3)
+- `POST /api/prestamos/:id/devolver` valida, tras 404 y 409 `PRESTAMO_YA_FINALIZADO`, el titular (409 `NO_ES_TITULAR`), que la estación exista y esté activa (409 `ESTACION_NO_OPERATIVA`) y que tenga dock libre (409 `ESTACION_LLENA`, cuentan DISPONIBLE, RESERVADO y AVERIADO). Ningún error cambia préstamo ni vehículo.
+- Verificado: 3 ficheros de tests nuevos (CA1 a CA8 y dominio); 15 fallos en rojo en `f8a1f2a` según el encargo; 213 tests en verde en 29 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Excepción de proceso: test `validadoresDevolver` de US-20 reescrito con confirmación de Bogdan. Depende de US-20: fusionar PR #79 antes.
 
 ## E1 API: US-2 a US-4 (issues #7, #8, #9; commits e35a9ef, 5bc09e4, efca11a, 7cd9c20)
 - US-2 (#7): `GET /api/estaciones` añade `bicisDisponibles`, `patinetesDisponibles` y `docksLibres` (AVERIADO y RESERVADO ocupan dock, EN_USO no); `GET /api/estaciones/:id` nuevo. Solo lectura.
@@ -85,6 +93,10 @@
 - Verificado: 4 tests de US-7 (en rojo en 5bc09e4, en verde en efca11a); mismo informe APROBADO. Hallazgo bajo: D12 (`reservable=false` fuera de DISPONIBLE) sin criterio que lo cubra.
 - US-9 (#14): los EN_USO no aparecen en la búsqueda; `estacionId` de estación inactiva da 404, y la forma (422) se valida antes que la existencia (D11).
 - Verificado: 4 tests de US-9 (CA3 pasaba ya en rojo por el 404 genérico); en verde en efca11a; mismo informe APROBADO.
+
+## US-22 descontar la batería del patinete al devolver (issue #27, commits f57be69, c6794d0, d9ac5f1 y 62263d6)
+- `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
+- Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
 
 ## US-8 pantalla de flota (issue #13, commits 23c35ac, 691c332, a4682cd, 42f5619)
 - Pantalla web de estaciones (cifras y semáforo NORMAL, LLENA o VACIA) y vehículos con filtros Tipo, Estación, Batería ≥ y Solo disponibles; batería baja visible y no reservable; selector de usuario de demo que envía `X-Usuario-Id`.

@@ -336,3 +336,135 @@ El instante desde el que un préstamo cuenta como excedido SHALL ser `inicio + 4
 - **GIVEN** u1 tiene un préstamo `EN_CURSO` iniciado a las 09:10
 - **WHEN** a las 13:30 se hace `POST /api/mantenimiento/ejecutar`
 - **THEN** la respuesta indica para ese préstamo el instante de exceso 13:10 (hora de Madrid, ISO) y no 13:30
+
+### Requirement: Devolver un vehículo y finalizar el préstamo
+La API SHALL exponer `POST /api/prestamos/:id/devolver` con `{ estacionId }`. Para un préstamo `EN_CURSO`, SHALL responder 200 con el vehículo en estado `DISPONIBLE` en esa estación y con el préstamo `FINALIZADO` que incluye código, inicio, fin, `minutos`, `excedido` y `estacionDestinoId`.
+
+#### Scenario: Devolución correcta
+- **GIVEN** u1 desbloqueó B-001 a las 09:10 y su préstamo está `EN_CURSO`
+- **AND** ST-05 está activa y tiene al menos un dock libre
+- **WHEN** a las 09:50 u1 hace `POST /api/prestamos/:id/devolver` con `{ "estacionId": "ST-05" }`
+- **THEN** la respuesta es 200 con el vehículo B-001 `DISPONIBLE` en ST-05
+- **AND** el préstamo tiene código `BC-xxxx`, inicio 09:10, fin 09:50, `minutos` 40 y `excedido` false
+- **AND** el préstamo queda `FINALIZADO` con `estacionDestinoId` ST-05
+
+### Requirement: Los minutos se redondean hacia arriba
+La API SHALL calcular `minutos` como los segundos transcurridos entre inicio y fin divididos entre 60 y redondeados hacia arriba.
+
+#### Scenario: Medio minuto más
+- **GIVEN** u1 desbloqueó B-001 a las 09:10:00
+- **WHEN** a las 09:50:30 u1 devuelve en ST-05
+- **THEN** `minutos` es 41
+
+### Requirement: Se puede devolver fuera del horario de servicio
+La API SHALL permitir devolver a cualquier hora; el horario de servicio no se aplica a la devolución.
+
+#### Scenario: Devolución a las 22:30
+- **GIVEN** u1 tiene un préstamo `EN_CURSO` de B-001 y son las 22:30
+- **WHEN** u1 devuelve en ST-05, activa y con dock libre
+- **THEN** la respuesta es 200 y el préstamo queda `FINALIZADO`
+
+### Requirement: Un préstamo finalizado no se devuelve de nuevo
+La API SHALL responder 409 con `{ code: "PRESTAMO_YA_FINALIZADO", message }` al devolver un préstamo `FINALIZADO`, sin cambiar el vehículo ni el préstamo.
+
+#### Scenario: Segunda devolución
+- **GIVEN** el préstamo de u1 sobre B-001 está `FINALIZADO`
+- **WHEN** u1 vuelve a hacer `POST /api/prestamos/:id/devolver`
+- **THEN** la respuesta es 409 con code `PRESTAMO_YA_FINALIZADO`
+- **AND** el vehículo y el préstamo no cambian
+
+### Requirement: Devolver un préstamo inexistente
+La API SHALL responder 404 con `{ code, message }` cuando el préstamo no exista.
+
+#### Scenario: Préstamo inexistente
+- **GIVEN** no existe el préstamo `no-existe`
+- **WHEN** u1 hace `POST /api/prestamos/no-existe/devolver` con `{ "estacionId": "ST-05" }`
+- **THEN** la respuesta es 404 con `{ code, message }`
+
+### Requirement: Solo el titular puede devolver
+La API SHALL responder 409 con `{ code: "NO_ES_TITULAR", message }` cuando quien devuelve no sea el titular del préstamo, sin cambiar el préstamo ni el vehículo.
+
+#### Scenario: Devuelve otro usuario
+- **GIVEN** u1 tiene un préstamo `EN_CURSO` de B-001
+- **WHEN** u2 hace `POST /api/prestamos/:id/devolver` con `{ "estacionId": "ST-05" }`
+- **THEN** la respuesta es 409 con code `NO_ES_TITULAR`
+- **AND** el préstamo sigue `EN_CURSO` y B-001 sigue `EN_USO`
+
+### Requirement: La estación de devolución debe existir y estar activa
+La API SHALL responder 409 con `{ code: "ESTACION_NO_OPERATIVA", message }` cuando la estación esté inactiva o no exista, sin cambiar el préstamo ni el vehículo.
+
+#### Scenario: Estación inactiva
+- **GIVEN** ST-09 está inactiva
+- **WHEN** u1 devuelve su préstamo con `{ "estacionId": "ST-09" }`
+- **THEN** la respuesta es 409 con code `ESTACION_NO_OPERATIVA`
+
+#### Scenario: Estación inexistente
+- **GIVEN** no existe la estación ST-99
+- **WHEN** u1 devuelve su préstamo con `{ "estacionId": "ST-99" }`
+- **THEN** la respuesta es 409 con code `ESTACION_NO_OPERATIVA`
+
+### Requirement: La estación de devolución debe tener un dock libre
+La API SHALL responder 409 con `{ code: "ESTACION_LLENA", message }` cuando la estación no tenga docks libres. Los docks libres son la capacidad menos los vehículos `DISPONIBLE`, `RESERVADO` y `AVERIADO` presentes en la estación; los `EN_USO` no cuentan.
+
+#### Scenario: Estación llena
+- **GIVEN** ST-07 tiene 12 vehículos presentes y capacidad 12
+- **WHEN** u1 devuelve su préstamo con `{ "estacionId": "ST-07" }`
+- **THEN** la respuesta es 409 con code `ESTACION_LLENA`
+
+#### Scenario: Un único dock libre
+- **GIVEN** ST-07 tiene 11 vehículos presentes y capacidad 12
+- **WHEN** u1 devuelve su préstamo con `{ "estacionId": "ST-07" }`
+- **THEN** la respuesta es 200
+
+### Requirement: Orden de las validaciones de devolución
+La API SHALL aplicar las validaciones de devolución en el orden titular, estación operativa y dock libre, y responder solo con el error de la primera incumplida.
+
+#### Scenario: Otro titular y estación llena
+- **GIVEN** u1 es titular y ST-07 no tiene docks libres
+- **WHEN** u2 devuelve el préstamo de u1 con `{ "estacionId": "ST-07" }`
+- **THEN** la respuesta es 409 con code `NO_ES_TITULAR` y no `ESTACION_LLENA`
+
+#### Scenario: Estación inactiva y llena
+- **GIVEN** una estación está inactiva y no tiene docks libres
+- **WHEN** u1 devuelve su préstamo en esa estación
+- **THEN** la respuesta es 409 con code `ESTACION_NO_OPERATIVA` y no `ESTACION_LLENA`
+
+#### Scenario: Otro titular y estación inactiva
+- **GIVEN** u1 es titular y ST-09 está inactiva
+- **WHEN** u2 devuelve el préstamo de u1 con `{ "estacionId": "ST-09" }`
+- **THEN** la respuesta es 409 con code `NO_ES_TITULAR` y no `ESTACION_NO_OPERATIVA`
+
+### Requirement: La devolución descuenta la batería del patinete
+Al devolver un patinete, la API SHALL bajar su batería `⌊minutos / 3⌋` puntos, con mínimo 0, donde `minutos` es la duración del préstamo redondeada hacia arriba. La respuesta SHALL mostrar la batería actualizada.
+
+#### Scenario: Diez minutos de uso
+- **GIVEN** u1 desbloqueó P-017 (batería 20 %) a las 09:10
+- **WHEN** a las 09:20 u1 devuelve en una estación activa con dock libre
+- **THEN** la batería de P-017 es 17 %
+- **AND** la respuesta muestra `bateria` 17 en el vehículo
+
+#### Scenario: Se agota exactamente
+- **GIVEN** u1 desbloqueó P-017 (batería 20 %) a las 09:10
+- **WHEN** a las 10:10 u1 devuelve (60 min)
+- **THEN** la batería de P-017 es 0 %
+
+#### Scenario: Nunca por debajo de 0
+- **GIVEN** u1 desbloqueó P-017 (batería 20 %) a las 09:10
+- **WHEN** a las 11:10 u1 devuelve (120 min)
+- **THEN** la batería de P-017 es 0 % y no negativa
+
+### Requirement: Menos de 3 minutos no gasta batería
+La API SHALL dejar la batería sin cambios cuando el préstamo dure menos de 3 minutos.
+
+#### Scenario: Dos minutos
+- **GIVEN** u1 desbloqueó P-002 (batería 96 %) a las 09:10
+- **WHEN** a las 09:12 u1 devuelve
+- **THEN** la batería de P-002 sigue en 96 %
+
+### Requirement: La batería de una bici no cambia
+La API SHALL dejar la batería nula de una bici sin cambios al devolverla.
+
+#### Scenario: Devolver una bici
+- **GIVEN** u1 desbloqueó B-001 (batería nula) a las 09:10
+- **WHEN** a las 09:50 u1 devuelve
+- **THEN** la batería de B-001 sigue siendo nula

@@ -494,4 +494,8 @@ Registro de la sesión de apoyo con Claude (aplicación de escritorio, fuera de 
 
 **Plazo:** fusionado antes de las 17:10 (congelación a las 17:30).
 
+**Resultado:** commit `855bd9d` (`ciclo.md`, `sistema-agentes.md` y este registro, sin `Co-Authored-By`). PR **#80**, con el CI en verde (27 s) y **fusionado**. La rama `sistema-ciclo` se borró en local y en remoto, y `main` local quedó al día en `1f60b4d`. En el mismo pull entró `docs/evidencias/propuestas/isaac/sistema-agentes-bicicampus-v4-dark.drawio`, el diagrama del sistema que diseñó PC3, que un compañero subió a la carpeta de propuestas.
+
+**Cierre de PC3:** todo su trabajo está en `main` antes de la congelación: historias de E3, 6 historias implementadas, el contrato con E2, las evidencias y una pieza del sistema con su nombre (las mejoras de `/ciclo`).
+
 **Lección:** los ficheros de evidencias compartidos de solo añadir provocan conflictos en cadena cuando se trabaja en paralelo. Mejor que cada historia escriba su propio fichero (`pr-<id>.md` ya lo hace) y que los ficheros agregados se generen al final.
