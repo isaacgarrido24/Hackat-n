@@ -6,7 +6,7 @@ import { TIPOS_INCIDENCIA, reportarIncidencia } from '../domain/incidencias.js';
 
 const cuerpo = z.object({
   tipo: z.enum(TIPOS_INCIDENCIA),
-  descripcion: z.string(),
+  descripcion: z.unknown().optional(),
 });
 
 export function incidenciasRouter({ db, now }: Deps): Router {

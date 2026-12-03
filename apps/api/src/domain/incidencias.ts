@@ -22,13 +22,30 @@ export function gravedadDeTipo(tipo: TipoIncidencia): Gravedad {
   return tipo === 'FRENOS' || tipo === 'PINCHAZO' ? 'GRAVE' : 'LEVE';
 }
 
+export const DESCRIPCION_MIN = 5;
+export const DESCRIPCION_MAX = 200;
+
+/** R1: la descripción es obligatoria; se recorta y debe tener entre 5 y 200 caracteres Unicode. */
+export function validarDescripcion(descripcion: unknown): string {
+  const texto = typeof descripcion === 'string' ? descripcion.trim() : null;
+  const largo = texto === null ? 0 : Array.from(texto).length;
+  if (texto === null || largo < DESCRIPCION_MIN || largo > DESCRIPCION_MAX) {
+    throw new DomainError(
+      'DESCRIPCION_INVALIDA',
+      `La descripción es obligatoria y debe tener entre ${DESCRIPCION_MIN} y ${DESCRIPCION_MAX} caracteres`,
+    );
+  }
+  return texto;
+}
+
 export function reportarIncidencia(
   db: Db,
   now: Date,
   vehiculoId: string,
   usuarioId: string,
-  { tipo, descripcion }: { tipo: TipoIncidencia; descripcion: string },
+  { tipo, descripcion: descripcionEntrada }: { tipo: TipoIncidencia; descripcion?: unknown },
 ): Incidencia {
+  const descripcion = validarDescripcion(descripcionEntrada);
   return db.transaction(() => {
     const vehiculo = db.prepare('SELECT id FROM vehiculos WHERE id = ?').get(vehiculoId);
     if (!vehiculo) throw new DomainError('NO_ENCONTRADO', `Vehículo no encontrado: ${vehiculoId}`);
