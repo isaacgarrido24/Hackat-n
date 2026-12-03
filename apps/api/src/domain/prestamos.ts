@@ -8,6 +8,7 @@ import { sinBloqueos, usuarioNoBloqueado, type BloqueoUsuarios } from './bloqueo
 import { actividadDeUsuario, sinPrestamoActivo, type Actividad } from './actividad.js';
 import type { VehiculoFila } from './reservas.js';
 import { docksLibres } from './docks.js';
+import { LIMITE_PRESTAMO_MS, isoMadrid } from './mantenimiento.js';
 
 export interface ReservaFila { id: string; vehiculo_id: string; usuario_id: string; estado: string }
 export interface CtxDesbloquear { vehiculo: VehiculoFila; usuarioId: string; reservaActiva: ReservaFila | null; actividad?: Actividad; bloqueado?: boolean }
@@ -104,7 +105,9 @@ export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioI
     if (err) throw err;
     const fin = now.toISOString();
     const minutos = Math.ceil((now.getTime() - new Date(prestamo.inicio).getTime()) / 60000);
-    db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ? WHERE id = ?").run(fin, minutos, estacionId, prestamoId);
+    const inicioMs = new Date(prestamo.inicio).getTime();
+    const excedido = prestamo.excedido === 1 || now.getTime() - inicioMs > LIMITE_PRESTAMO_MS;
+    db.prepare("UPDATE prestamos SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ? WHERE id = ?").run(fin, minutos, estacionId, excedido ? 1 : 0, prestamoId);
     const bateria = bateriaTrasViaje(vehiculo.tipo, vehiculo.bateria, minutos);
     db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ?, bateria = ? WHERE id = ?").run(estacionId, bateria, vehiculo.id);
     return {
@@ -112,7 +115,8 @@ export function devolverVehiculo(db: Db, now: Date, prestamoId: string, usuarioI
       prestamo: {
         codigo: prestamo.codigo, vehiculoId: prestamo.vehiculo_id, usuarioId: prestamo.usuario_id,
         estacionOrigenId: prestamo.estacion_origen_id, estacionDestinoId: estacionId,
-        inicio: prestamo.inicio, fin, minutos, estado: 'FINALIZADO' as const, excedido: false,
+        inicio: prestamo.inicio, fin, minutos, estado: 'FINALIZADO' as const, excedido,
+        excesoDesde: excedido ? isoMadrid(new Date(inicioMs + LIMITE_PRESTAMO_MS)) : null,
       },
     };
   })();
