@@ -1,0 +1,27 @@
+:root { font-family: system-ui, sans-serif; color: #1a1a1a; background: #f5f6f8; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; background: #0b4f8a; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+main { display: grid; gap: 1rem; padding: 1rem; max-width: 1100px; margin: 0 auto; }
+section { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+h2 { margin-top: 0; font-size: 1.15rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .75rem; }
+.tarjetas li { border: 1px solid #ccd; border-radius: 6px; padding: .6rem; }
+.tarjetas h3, .tarjetas p { margin: .2rem 0; }
+.semaforo { display: inline-block; padding: .1rem .5rem; border-radius: 4px; font-weight: 700; font-size: .85rem; }
+.semaforo.normal { background: #c8f0cf; color: #0b4a17; }
+.semaforo.llena { background: #fbd0d0; color: #7a1111; }
+.semaforo.vacia { background: #fde9b8; color: #5c4100; }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem; }
+.filtros label { display: flex; flex-direction: column; gap: .2rem; font-weight: 600; }
+.filtros label.check { flex-direction: row; align-items: center; }
+.vehiculos li { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid #e3e3e8; }
+.vehiculos button { font: inherit; padding: .3rem .7rem; }
+.estado { font-weight: 600; }
+.aviso { background: #fde9b8; color: #5c4100; padding: .1rem .4rem; border-radius: 4px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.acciones button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+.error { color: #8a1010; background: #fde4e4; padding: .5rem; border-radius: 4px; }
+.ok { color: #0b4a17; background: #dff5e3; padding: .5rem; border-radius: 4px; }
+@media (max-width: 600px) { main { padding: .5rem; } .filtros { flex-direction: column; } }

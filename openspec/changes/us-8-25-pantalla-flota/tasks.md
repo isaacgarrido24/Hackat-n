@@ -4,16 +4,16 @@ Los tests (US-8 CA1–CA5, US-25 CA1–CA4) los escribe el probador antes, inclu
 
 ## 1. Base
 
-- [ ] 1.1 Cliente de API con `X-Usuario-Id` y errores `{ code, message }`; mapa de mensajes en castellano.
-- [ ] 1.2 `App` con selector de usuario de demo (u1–u5, u1 por defecto).
+- [x] 1.1 Cliente de API con `X-Usuario-Id` y errores `{ code, message }`; mapa de mensajes en castellano.
+- [x] 1.2 `App` con selector de usuario de demo (u1–u5, u1 por defecto).
 
 ## 2. Pantalla
 
-- [ ] 2.1 Listado de estaciones con cifras, «Docks libres N» y semáforo.
-- [ ] 2.2 Filtros Tipo, Estación, Batería ≥ y Solo disponibles con labels; lista de vehículos con «batería baja», sin acciones.
-- [ ] 2.3 Ficha del vehículo con «Reservar 10 min» y «Desbloquear», resultado y avisos de error en castellano; refresco tras éxito.
-- [ ] 2.4 CSS mínimo legible y responsive.
+- [x] 2.1 Listado de estaciones con cifras, «Docks libres N» y semáforo.
+- [x] 2.2 Filtros Tipo, Estación, Batería ≥ y Solo disponibles con labels; lista de vehículos con «batería baja», sin acciones.
+- [x] 2.3 Ficha del vehículo con «Reservar 10 min» y «Desbloquear», resultado y avisos de error en castellano; refresco tras éxito.
+- [x] 2.4 CSS mínimo legible y responsive.
 
 ## 3. Verificación
 
-- [ ] 3.1 `npm test` y `npm run build` en verde; comprobación manual con `npm run dev`.
+- [x] 3.1 `npm test` y `npm run build` en verde; comprobación manual con `npm run dev`.
