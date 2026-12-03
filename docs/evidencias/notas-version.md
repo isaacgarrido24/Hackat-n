@@ -105,3 +105,7 @@
 ## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
 - Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
 - Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.
+
+## US-18 caducar reservas y rechazar su desbloqueo (issue #23, commits 4f6343b, 6d83a96 y 6c60f4a)
+- `POST /api/mantenimiento/ejecutar` pasa a `CADUCADA` las reservas `ACTIVA` con `expiraEn` ≤ ahora y deja `DISPONIBLE` su vehículo solo si seguía `RESERVADO`; la respuesta añade `caducadas` y conserva `marcados`. Desbloquear con reserva caducada (o `ACTIVA` vencida) responde 409 `RESERVA_CADUCADA` tras la batería: a las 09:19:59 se puede, a las 09:20:00 no.
+- Verificado: tests de dominio (13) y de rutas de CA1 a CA6; en rojo en `6d83a96` (19 fallos según el encargo, sin registro en ficheros); API 322 tests en verde según la revisión; APROBADO sin hallazgos altos ni medios; G3 aceptado según el encargo. Límite conocido: R4 sigue contando como activa una reserva vencida hasta que corra el mantenimiento. US-19 (issue #24) depende de esta historia.

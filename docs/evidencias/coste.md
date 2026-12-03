@@ -529,3 +529,27 @@ Total: **12.61 $** de 50 $ (25%) · 3 sesiones
 - Número de vueltas: 1 según `docs/trabajo/revision-us-8-25-pantalla-flota.md`. Persona responsable: sin medir (ningún fichero la registra).
 - Modelo del escribano (Haiku 5.5) y de los demás roles: sin medir. La única sesión de hoy con coste relevante es c61cb55c (Opus 5.5, 10.37 $); la salida no indica si corresponde a este change.
 - Diferencia respecto a la salida anterior (E1 API, 2026-12-03, 7.84 $ con 3 sesiones): 30049e25 y 5f85e32e se mantienen; c61cb55c pasa de 5.60 $ a 10.37 $ (+4.77 $). El total sube de 7.84 $ a 12.61 $. La suma de las filas coincide con el total. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.
+
+## Actualización para US-18 (issue #23, rama `us-18-caducar-reservas`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **23.89 $** de 50 $ (48%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 15:54 | Sonnet 5.5 | 8a925ae4 | 10.10 $ |
+```
+
+### Reflexión para US-18
+
+- Coste de US-18 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-18 y persona responsable: sin medir. Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la última salida que listaba la sesión 8a925ae4 (US-22, 2026-12-03, total 20.02 $): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 6.23 $ (15:30) a 10.10 $ (15:54), un incremento de 3.87 $. El total pasa de 20.02 $ a 23.89 $. La suma de las filas (23.89 $) coincide con el total. La salida de US-8 y US-25 (12.61 $) listaba otras sesiones (30049e25, 5f85e32e y c61cb55c) y no incluía ni 393f6a0e ni 8a925ae4. Los ficheros no permiten atribuir el incremento a US-18; queda registrado tal cual.
