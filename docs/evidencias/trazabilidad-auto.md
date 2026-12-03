@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 46
+Criterios: 162 · con test: 54
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -140,14 +140,14 @@ Criterios: 162 · con test: 46
 | US-33 | CA5 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas.test.ts |
 | US-33 | CA6 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas.test.ts |
 | US-33 | CA7 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas.test.ts |
-| US-34 | CA1 | docs\trabajo\historias-E3.md | FALTA |
-| US-34 | CA2 | docs\trabajo\historias-E3.md | FALTA |
-| US-34 | CA3 | docs\trabajo\historias-E3.md | FALTA |
-| US-34 | CA4 | docs\trabajo\historias-E3.md | FALTA |
-| US-34 | CA5 | docs\trabajo\historias-E3.md | FALTA |
-| US-35 | CA1 | docs\trabajo\historias-E3.md | FALTA |
-| US-35 | CA2 | docs\trabajo\historias-E3.md | FALTA |
-| US-35 | CA3 | docs\trabajo\historias-E3.md | FALTA |
+| US-34 | CA1 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-34 | CA2 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-34 | CA3 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-34 | CA4 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-34 | CA5 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-35 | CA1 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-35 | CA2 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
+| US-35 | CA3 | docs\trabajo\historias-E3.md | apps\api\src\domain\tarifas-tope.test.ts |
 | US-36 | CA1 | docs\trabajo\historias-E3.md | FALTA |
 | US-36 | CA2 | docs\trabajo\historias-E3.md | FALTA |
 | US-36 | CA3 | docs\trabajo\historias-E3.md | FALTA |

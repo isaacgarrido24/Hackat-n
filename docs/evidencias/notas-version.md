@@ -39,3 +39,11 @@
 ## US-16 un préstamo activo por usuario (specs f28c243, tests c393988, implementación c77e25d, issue #21)
 - `POST /api/vehiculos/:id/reservar` y `/desbloquear` responden 409 `PRESTAMO_ACTIVO` si el usuario tiene un préstamo EN_CURSO o una reserva ACTIVA sobre otro vehículo (la reserva propia del mismo vehículo no bloquea); la regla va tras R2 y antes de R5. Sin cambios en las respuestas 2xx.
 - Verificado: 8 tests de integración (3 fallan en rojo en c393988) y 5 unitarios; API 117/117 en verde según la revisión; APROBADO en G3 sin hallazgos altos. Pendiente: test de R4 antes que R5 al reservar (hallazgo 1, media) y CA5 con la hora 09:10 en vez de 09:15 (hallazgo 3, baja).
+
+## US-34 tope diario de tarifa (issue #36, commits 1d4fd84 y f0f35d2)
+- `calcularCargo` limita el importe a lo que falta hasta 6,00 € en el día (tras aplicar el bono), y `pagadoEnDia` suma lo pagado el día de la devolución en Europe/Madrid. Solo dominio, sin endpoint.
+- Verificado: 6 tests de US-34 en `tarifas-tope.test.ts` (en rojo en 1d4fd84, en verde en f0f35d2); revisión APROBADO sin hallazgos altos ni medios; G2 aprobado el 2026-12-03. Pendiente: P3 (viaje no cobrado, E4 R7) abierta, afecta al cómputo del tope.
+
+## US-35 recargo por exceso de 4 h (issue #37, commits 1d4fd84 y f0f35d2)
+- `calcularCargo` devuelve `recargoCent` = 5,00 € si el préstamo llega marcado `excedido`, y 0 en otro caso; el recargo no cuenta para el tope ni para `pagadoEnDia`. Solo dominio, sin endpoint.
+- Verificado: 3 tests de US-35 en `tarifas-tope.test.ts` (en rojo en 1d4fd84, en verde en f0f35d2); revisión APROBADO sin hallazgos altos ni medios; G2 aprobado el 2026-12-03. Limitación conocida: sin test de que `calcularCargo` ignore los minutos (decisión de una persona).

@@ -242,3 +242,47 @@ Total: **4.85 $** de 50 $ (10%) · 16 sesiones
 - Número de vueltas de US-33 y persona responsable: sin medir (ningún fichero del change registra quién ejecutó cada rol).
 - Modelos por rol según el frontmatter de `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet (el encargo pedía Opus, pero el frontmatter no se modificó) y escribano haiku. Qué modelo consumió cada sesión: sin medir. Todas las sesiones de hoy aparecen como Sonnet 5.5 y ninguna identifica la sesión del escribano (Haiku 5.5).
 - Diferencia respecto a la salida anterior (US-31 y US-32, 3.80 $, 14 sesiones): el total sube a 4.85 $ y hay 16 sesiones. Aparecen dos sesiones nuevas (6ef4d97b, 0.00 $, y 6a5e7279, 0.73 $) y la 671d52c7 pasa de 0.64 $ a 0.97 $. La suma de las filas (4.86 $) difiere del total (4.85 $) por redondeo de la propia salida. Las sesiones 393f6a0e, 5f85e32e, 30049e25 y c61cb55c, que aparecían en salidas anteriores, no están en esta; los ficheros no explican la diferencia y queda registrado tal cual.
+
+## Actualización para US-34 y US-35 (issues #36 y #37, rama `us-34-35-tope-recargo`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **6.60 $** de 50 $ (13%) · 21 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 17:55 | Sonnet 5.5 | 3a31dde7 | 0.10 $ |
+| 2026-12-01 18:36 | Haiku 5.5 | 81c9ca75 | 0.01 $ |
+| 2026-12-02 15:23 | Sonnet 5.5 | 9ce020d1 | 0.00 $ |
+| 2026-12-02 18:41 | Sonnet 5.5 | a1df271b | 0.00 $ |
+| 2026-12-02 18:53 | Sonnet 5.5 | 48f8f68a | 0.00 $ |
+| 2026-12-02 18:58 | Sonnet 5.5 | 8b74c6ee | 0.37 $ |
+| 2026-12-03 08:48 | Sonnet 5.5 | 5030c8d7 | 0.00 $ |
+| 2026-12-03 09:19 | Sonnet 5.5 | 390e973a | 0.60 $ |
+| 2026-12-03 09:20 | Sonnet 5.5 | bfd8f6dc | 0.00 $ |
+| 2026-12-03 10:26 | Sonnet 5.5 | 7b869d1f | 1.98 $ |
+| 2026-12-03 10:54 | Sonnet 5.5 | 261d1d0c | 0.00 $ |
+| 2026-12-03 10:56 | Sonnet 5.5 | d6651655 | 0.10 $ |
+| 2026-12-03 11:03 | Sonnet 5.5 | 84ef2d96 | 0.00 $ |
+| 2026-12-03 11:46 | Sonnet 5.5 | 671d52c7 | 0.97 $ |
+| 2026-12-03 11:50 | Sonnet 5.5 | 6ef4d97b | 0.00 $ |
+| 2026-12-03 12:39 | Sonnet 5.5 | 6a5e7279 | 1.06 $ |
+| 2026-12-03 12:44 | Sonnet 5.5 | 5e1cbc19 | 0.00 $ |
+| 2026-12-03 12:56 | Sonnet 5.5 | 227ca04c | 0.23 $ |
+| 2026-12-03 13:04 | Sonnet 5.5 | 5717c2d2 | 0.23 $ |
+| 2026-12-03 13:06 | Sonnet 5.5 | 895d68c0 | 0.00 $ |
+| 2026-12-03 14:56 | Sonnet 5.5 | fa828339 | 0.95 $ |
+```
+
+### Reflexión para US-34 y US-35
+
+- Coste de US-34 ni de US-35 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas y persona responsable: sin medir (ningún fichero del change registra quién ejecutó cada rol; la revisión describe una sola revisión).
+- Modelos por rol según el frontmatter de `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet y escribano haiku. El orquestador es sonnet según el encargo. Qué modelo consumió cada sesión: sin medir. Todas las sesiones de hoy aparecen como Sonnet 5.5 y ninguna identifica al escribano (Haiku 5.5).
+- Diferencia respecto a la salida anterior (US-33, 4.85 $, 16 sesiones): el total sube a 6.60 $ y hay 21 sesiones. Las 16 sesiones de la salida de US-33 siguen listadas. Aparecen cinco sesiones nuevas (5e1cbc19, 227ca04c, 5717c2d2, 895d68c0 y fa828339) y la 6a5e7279 pasa de 0.73 $ a 1.06 $. El libro no indica qué trabajo corresponde a cada una; queda registrado tal cual.
+- La suma de las filas (6.60 $) coincide con el total de la salida.
