@@ -1,15 +1,15 @@
 # Guion del pitch · BiciCampus
 
-Cifras tomadas del repo el 2026-12-03 a las 17:09. **Antes de salir, volved a ejecutar los comandos de la última sección**: si cambia algún número, cambiadlo aquí y en las diapositivas.
+Cifras tomadas del repo el 2026-12-03 a las 17:21 (API, historias y changes comprobados en `main` tras #97; los tests de la web no se pudieron ejecutar en esa máquina por falta de `jsdom`). **Antes de salir, volved a ejecutar los comandos de la última sección**: si cambia algún número, cambiadlo aquí y en las diapositivas.
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| Historias cerradas en `main` | **33** de 51 publicadas | `gh issue list --label historia --state closed` |
-| Tests | **377 en verde**: 357 de la API (42 ficheros) y 20 de la web (4 ficheros) | `npm test` |
+| Historias cerradas en `main` | **34** de 51 publicadas | `gh issue list --label historia --state closed` |
+| Tests | **383 en verde**: 363 de la API (43 ficheros, medidos 17:21) y 20 de la web (4 ficheros, medidos en PC3) | `npm test` |
 | Agentes | **6 subagentes + orquestador** `/ciclo` y `/cambio` | `.claude/agents/`, `.claude/commands/` |
 | Puertas humanas | **4** (G1 historias, G2 spec, G3 veredicto, G4 entrega) | `docs/evidencias/sistema-agentes.md` |
 | Coste en la máquina de PC3 | **12,21 $ de 50 $** (24 %), 25 sesiones | `node .claude/hooks/budget.js report` |
-| Changes de OpenSpec archivados | 24 | `openspec/changes/archive/` |
+| Changes de OpenSpec archivados | 28 | `openspec/changes/archive/` |
 
 ## 1. Problema y enfoque (30 s)
 
@@ -48,7 +48,7 @@ Contadlo con honestidad (`cambios-requisitos.md`): CR1 entró por el flujo `/cam
 
 ## 6. Demo (60 s) · criterio F
 
-1. `npm test`: 377 en verde (357 de la API y 20 de la web).
+1. `npm test`: 383 en verde (363 de la API y 20 de la web).
 2. `GET /api/estaciones` con disponibilidad y semáforo (US-2, US-3).
 3. `GET /api/vehiculos?tipo=PATINETE&bateriaMin=20` (US-5, US-6).
 4. Reserva y desbloqueo con un error de regla (`BATERIA_INSUFICIENTE`, US-17).
