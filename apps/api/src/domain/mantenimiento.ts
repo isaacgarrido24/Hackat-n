@@ -40,3 +40,25 @@ export function marcarExcedidos(db: Db, now: Date): Marcado[] {
   }
   return out;
 }
+
+export interface Caducada { id: string; vehiculoId: string; expiraEn: string }
+
+/** Caduca las reservas ACTIVA con expira_en <= now y libera su vehículo si sigue RESERVADO. */
+export function caducarReservas(db: Db, now: Date): Caducada[] {
+  return db.transaction(() => {
+    const filas = db
+      .prepare("SELECT id, vehiculo_id, expira_en FROM reservas WHERE estado = 'ACTIVA'")
+      .all() as { id: string; vehiculo_id: string; expira_en: string }[];
+    const updR = db.prepare("UPDATE reservas SET estado = 'CADUCADA' WHERE id = ? AND estado = 'ACTIVA'");
+    const updV = db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE' WHERE id = ? AND estado = 'RESERVADO'");
+    const out: Caducada[] = [];
+    for (const f of filas) {
+      if (new Date(f.expira_en).getTime() <= now.getTime()) {
+        updR.run(f.id);
+        updV.run(f.vehiculo_id);
+        out.push({ id: f.id, vehiculoId: f.vehiculo_id, expiraEn: f.expira_en });
+      }
+    }
+    return out;
+  })();
+}

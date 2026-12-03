@@ -229,6 +229,18 @@ Notas:
 - Dependencia: `apps/web/package.json` sube `vitest` a `^5.1.2`, aprobado por una persona. Con vitest 3.2.7 fallaban 5 de 9 tests por matchers de jest-dom no registrados (`docs/trabajo/impl-us-8-25-pantalla-flota.md`).
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `119/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
 
+## Actualización US-18 (issue #23, rama `us-18-caducar-reservas`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. Dependencia: US-19 (issue #24) depende de esta historia.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-18 · Caducar reservas y rechazar su desbloqueo (issue #23, rama `us-18-caducar-reservas`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-18-caducar-reservas.md` declara «Desviaciones: ninguna») | APROBADO en G3 (aceptado según el encargo); spec aprobada en G2 (commit `4f6343b`); revisión `docs/trabajo/revision-us-18-caducar-reservas.md` (modelo no declarado en el informe): APROBADO, sin hallazgos altos ni medios. Hallazgo 1 (baja, abierto): desempate de `creada_en` ausente en la última reserva. Hallazgo 2 (informativo): el usuario no queda bloqueado de forma permanente. Límite conocido de R4 con reservas vencidas sin mantenimiento. Detalle en `docs/evidencias/pr-us-18-caducar-reservas.md`. | Tests de dominio en `apps/api/src/domain/caducar-reservas.test.ts` (13 según la revisión) y de rutas en `apps/api/src/routes/caducar-reservas.test.ts` (número sin medir); CA1 a CA6. En rojo en `6d83a96`: 19 fallos según el encargo; ningún fichero registra ese número (no existe `docs/trabajo/tests-us-18-caducar-reservas.md`). En verde en `6c60f4a`: API 322 tests en 37 ficheros según la revisión; `npm run build` OK según la revisión. La web no tiene tests. | sin medir por historia (el libro no separa por US; total de la máquina 23.89 $ de 50 $ en la salida del 2026-12-03, 2 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `143/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero (US-25) era 119/256. Los CA1 a CA6 de US-18 aparecen con test en el fichero generado; la salida no se desglosa por historia.
+
 ## Actualización rediseño Gestalt US-8 y US-25 (issues #13 y #30, change `us-8-25-rediseno`)
 
 Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `59ead3e`, implementación `659c985`, archivo del change `1375398`, revisión `a49120f`. Las dos issues ya están cerradas: el PR no lleva `Closes`.
