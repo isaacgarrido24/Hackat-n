@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { listarEstaciones, listarVehiculos, type Estacion, type Filtros, type Vehiculo } from './api';
+import { listarEstaciones, listarVehiculos, type Estacion, type Filtros, type Prestamo, type RespuestaAccion, type Vehiculo } from './api';
 import { mensajeDeError } from './mensajes';
 import { Estaciones } from './Estaciones';
 import { Vehiculos } from './Vehiculos';
 import { FichaVehiculo } from './FichaVehiculo';
+import { PrestamoEnCurso } from './PrestamoEnCurso';
 import './styles.css';
 
 const USUARIOS = [
@@ -22,6 +23,7 @@ export default function App() {
   const [vehiculos, setVehiculos] = useState<Vehiculo[]>([]);
   const [errVeh, setErrVeh] = useState('');
   const [elegido, setElegido] = useState<Vehiculo | null>(null);
+  const [prestamos, setPrestamos] = useState<Record<string, Prestamo>>({});
   const [cargando, setCargando] = useState(true);
   const [cargandoVeh, setCargandoVeh] = useState(true);
   const [resaltado, setResaltado] = useState<{ vehiculo: string; estacion: string | null } | null>(null);
@@ -38,8 +40,9 @@ export default function App() {
   useEffect(cargarEstaciones, [cargarEstaciones]);
   useEffect(cargarVehiculos, [cargarVehiculos]);
 
-  function cambio(v: Vehiculo) {
+  function cambio(v: Vehiculo, r?: RespuestaAccion) {
     setElegido(v);
+    if (r?.prestamo) setPrestamos((p) => ({ ...p, [usuario]: r.prestamo! }));
     setResaltado({ vehiculo: v.id, estacion: v.estacionId });
     clearTimeout(temporizador.current);
     temporizador.current = setTimeout(() => setResaltado(null), 1800);
@@ -69,6 +72,10 @@ export default function App() {
         </div>
       </header>
       <main>
+        {prestamos[usuario] && (
+          <PrestamoEnCurso key={prestamos[usuario].codigo} prestamo={prestamos[usuario]} usuario={usuario} estaciones={estaciones}
+            onDevuelto={(r) => { if (r.prestamo) setPrestamos((p) => ({ ...p, [usuario]: r.prestamo! })); setElegido(null); cargarEstaciones(); cargarVehiculos(); }} />
+        )}
         <Estaciones estaciones={estaciones} error={errEst} cargando={cargando}
           resaltada={resaltado?.estacion ?? null} />
         <Vehiculos estaciones={estaciones} filtros={filtros} onFiltros={setFiltros}

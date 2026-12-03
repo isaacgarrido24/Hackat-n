@@ -34,10 +34,26 @@ export function listarVehiculos(u: string, f: Filtros) {
 }
 
 export interface Reserva { id: string; expiraEn: string }
-export interface Prestamo { codigo: string }
+export interface Prestamo {
+  codigo: string; vehiculoId?: string; estacionOrigenId?: string; estacionDestinoId?: string | null;
+  inicio?: string; minutos?: number | null; estado?: string;
+}
 export interface RespuestaAccion { vehiculo: Vehiculo; reserva?: Reserva; prestamo?: Prestamo }
 
 export const reservar = (u: string, id: string) =>
   llamar<RespuestaAccion>(`/api/vehiculos/${encodeURIComponent(id)}/reservar`, u, 'POST');
 export const desbloquear = (u: string, id: string) =>
   llamar<RespuestaAccion>(`/api/vehiculos/${encodeURIComponent(id)}/desbloquear`, u, 'POST');
+
+/** US-26: devolver el préstamo por su código público BC-XXXX en la estación elegida. */
+export async function devolver(u: string, codigo: string, estacionId: string): Promise<RespuestaAccion> {
+  const res = await fetch(`/api/prestamos/${encodeURIComponent(codigo)}/devolver`, {
+    method: 'POST',
+    headers: { 'X-Usuario-Id': u, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ estacionId }),
+  });
+  let cuerpo: any = null;
+  try { cuerpo = await res.json(); } catch { /* sin cuerpo */ }
+  if (!res.ok) throw new ApiError(cuerpo?.code ?? 'ERROR', cuerpo?.message ?? 'Error', res.status);
+  return cuerpo as RespuestaAccion;
+}
