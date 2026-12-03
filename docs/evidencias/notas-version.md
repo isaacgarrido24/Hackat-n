@@ -97,3 +97,11 @@
 ## US-22 descontar la batería del patinete al devolver (issue #27, commits f57be69, c6794d0, d9ac5f1 y 62263d6)
 - `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
 - Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
+
+## US-8 pantalla de flota (issue #13, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Pantalla web de estaciones (cifras y semáforo NORMAL, LLENA o VACIA) y vehículos con filtros Tipo, Estación, Batería ≥ y Solo disponibles; batería baja visible y no reservable; selector de usuario de demo que envía `X-Usuario-Id`.
+- Verificado: 5 tests de US-8 en `apps/web/test/App.test.tsx` (en rojo en 23c35ac, en verde en 691c332 con vitest 5.1.2); revisión 2 APROBADO tras 1 vuelta; G3 aceptado por una persona. Hallazgo bajo abierto: `package-lock.json` sin auditar línea a línea.
+
+## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
+- Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
+- Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.
