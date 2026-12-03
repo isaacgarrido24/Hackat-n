@@ -72,6 +72,17 @@ describe('US-37 contratar bono', () => {
     expect(res.body.code).toBe('VALIDACION');
   });
 
+  it.each(['2026-13-01', '2026-12-32', '2026-00-10'])(
+    '[US-37] CA1 desde con mes/día fuera de rango %s -> 422 VALIDACION',
+    async (desde) => {
+      const { app, db } = makeTestApp();
+      const res = await post(app, 'u1', { tipo: 'PLUS', desde }, 'u1');
+      expect(res.status).toBe(422);
+      expect(res.body.code).toBe('VALIDACION');
+      expect(filas(db, 'u1')).toHaveLength(0);
+    },
+  );
+
   it('[US-37] CA5 forma inválida antes que titular', async () => {
     const { app } = makeTestApp();
     const res = await post(app, 'u2', { tipo: 'ORO', desde: '2026-12-01' }, 'u1');
