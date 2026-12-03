@@ -406,3 +406,53 @@ Total: **17.30 $** de 50 $ (35%) · 2 sesiones
 - Número de vueltas de US-20 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
 - Diferencia respecto a la salida anterior (US-24, 2026-12-03, total 15.45 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 1.67 $ (13:33) a 3.51 $ (15:11), un incremento de 1.84 $. El total pasa de 15.45 $ a 17.30 $. La suma de las filas (17.30 $) coincide con el total. Los ficheros no explican el incremento; queda registrado tal cual.
+
+## Actualización para US-42 (issue #53, rama `us-42-validar-descripcion`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **0.00 $** de 50 $ (0%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-01 18:59 | Haiku 5.5 | 13b09e96 | 0.00 $ |
+| 2026-12-02 16:02 | Sonnet 5.5 | 9e7e2f1e | 0.00 $ |
+| 2026-12-02 16:02 | Haiku 5.5 | f6fd85e9 | 0.00 $ |
+```
+
+### Reflexión para US-42
+
+- Coste de US-42 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-42 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra). Hay una revisión APROBADA y ningún fichero registra correcciones de implementación.
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida tiene dos sesiones con modelo Haiku 5.5 (13b09e96 y f6fd85e9), con coste 0.00 $, pero ningún fichero las relaciona con US-42.
+- Diferencia respecto a la salida anterior (US-41, mismo día): la salida es idéntica, con el mismo total (0.00 $), las mismas 3 sesiones y los mismos importes. No aparece ninguna sesión nueva. Queda registrado tal cual.
+
+## Actualización para E1 API: US-2 a US-4 y US-5, US-6, US-7, US-9 (issues #7, #8, #9, #10, #11, #12, #14; rama `us-e1-api`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **7.84 $** de 50 $ (16%) · 3 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-02 18:25 | Sonnet 5.5 | 30049e25 | 0.07 $ |
+| 2026-12-02 18:54 | Sonnet 5.5 | 5f85e32e | 2.17 $ |
+| 2026-12-03 15:23 | Opus 5.5 | c61cb55c | 5.60 $ |
+```
+
+### Reflexión para E1 API (US-2 a US-4 y US-5, US-6, US-7, US-9)
+
+- Coste de cada historia por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo. Los dos changes (`us-2-3-4-estaciones` y `us-5-6-7-9-vehiculos`) no tienen cifra propia.
+- Número de vueltas y persona responsable: sin medir en cuanto a persona. Vueltas: 1 revisión independiente por change y 0 correcciones registradas en ficheros (ver `docs/evidencias/registro.md`).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida muestra sesiones Sonnet 5.5 y una Opus 5.5, pero ningún fichero relaciona ninguna sesión con estos changes.
+- Diferencia respecto a la salida anterior (US-24, 2026-12-03, total 15.45 $ con 2 sesiones, 393f6a0e y 8a925ae4): esta salida no incluye ninguna de las sesiones 393f6a0e ni 8a925ae4, y la sesión c61cb55c aparece como Opus 5.5 con 5.60 $, cuando en la salida de US-1 (2026-12-02) figuraba como Sonnet 5.5 con 0.76 $. El total baja de 15.45 $ a 7.84 $. Los ficheros y el comando no explican la diferencia; queda registrado tal cual, sin corregir.

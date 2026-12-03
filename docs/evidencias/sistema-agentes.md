@@ -65,3 +65,4 @@ Aprobar historias, specs y veredicto; fusionar en `main`; decidir lo que la épi
 | analista, publicador, revisor, implementador, `/ciclo`, `/cambio` | rama `nico` | | |
 | probador, escribano, guardia, trazabilidad | plan de la rama `jorge` | | |
 | piezas para las otras dos personas | por acordar | | |
+| Mejoras de /ciclo: comprobar rama, integrar main antes del PR, decisiones antes del push | lecciones 7 a 9 | PC3 (Isaac) | sistema-ciclo |
