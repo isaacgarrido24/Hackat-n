@@ -383,6 +383,30 @@ Total: **15.45 $** de 50 $ (31%) · 2 sesiones
 - Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
 - Diferencia respecto a la salida anterior (US-14, 2026-12-03, total 14.43 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 0.64 $ a 1.67 $. El total pasa de 14.43 $ a 15.45 $. La suma de las filas (15.46 $) difiere del total (15.45 $) por redondeo de la propia salida. El libro no indica qué trabajo explica el incremento; queda registrado tal cual.
 
+## Actualización para US-20 (issue #25, rama `us-20-devolver`)
+
+Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
+
+### Salida del comando
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **17.30 $** de 50 $ (35%) · 2 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 13:14 | Sonnet 5.5 | 393f6a0e | 13.79 $ |
+| 2026-12-03 15:11 | Sonnet 5.5 | 8a925ae4 | 3.51 $ |
+```
+
+### Reflexión para US-20
+
+- Coste de US-20 por separado: sin medir. El libro no separa por historia, change ni persona, y no indica qué sesión corresponde a qué trabajo.
+- Número de vueltas de US-20 y persona responsable: sin medir (ningún fichero de `docs/trabajo/` ni de `docs/evidencias/` lo registra).
+- Modelo del escribano (Haiku 5.5) y del revisor: sin medir. La salida solo muestra sesiones con modelo Sonnet 5.5.
+- Diferencia respecto a la salida anterior (US-24, 2026-12-03, total 15.45 $ con 2 sesiones): la sesión 393f6a0e se mantiene en 13.79 $ y la sesión 8a925ae4 pasa de 1.67 $ (13:33) a 3.51 $ (15:11), un incremento de 1.84 $. El total pasa de 15.45 $ a 17.30 $. La suma de las filas (17.30 $) coincide con el total. Los ficheros no explican el incremento; queda registrado tal cual.
+
 ## Actualización para US-42 (issue #53, rama `us-42-validar-descripcion`)
 
 Fuente: salida de `node .claude/hooks/budget.js report`, ejecutada el 2026-12-03 en esta máquina. Las salidas anteriores de este fichero se conservan.
