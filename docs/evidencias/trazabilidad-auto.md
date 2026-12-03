@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 31
+Criterios: 162 · con test: 37
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -55,12 +55,12 @@ Criterios: 162 · con test: 31
 | US-12 | CA3 | docs\trabajo\historias-E2.md | apps\api\src\routes\desbloquear.test.ts |
 | US-12 | CA4 | docs\trabajo\historias-E2.md | apps\api\src\routes\desbloquear.test.ts |
 | US-12 | CA5 | docs\trabajo\historias-E2.md | apps\api\src\routes\desbloquear.test.ts |
-| US-13 | CA1 | docs\trabajo\historias-E2.md | FALTA |
-| US-13 | CA2 | docs\trabajo\historias-E2.md | FALTA |
-| US-13 | CA3 | docs\trabajo\historias-E2.md | FALTA |
-| US-13 | CA4 | docs\trabajo\historias-E2.md | FALTA |
-| US-13 | CA5 | docs\trabajo\historias-E2.md | FALTA |
-| US-13 | CA6 | docs\trabajo\historias-E2.md | FALTA |
+| US-13 | CA1 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
+| US-13 | CA2 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
+| US-13 | CA3 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
+| US-13 | CA4 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
+| US-13 | CA5 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
+| US-13 | CA6 | docs\trabajo\historias-E2.md | apps\api\src\routes\horario.test.ts |
 | US-14 | CA1 | docs\trabajo\historias-E2.md | FALTA |
 | US-14 | CA2 | docs\trabajo\historias-E2.md | FALTA |
 | US-14 | CA3 | docs\trabajo\historias-E2.md | FALTA |

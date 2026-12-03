@@ -30,3 +30,15 @@ Fila añadida al final del fichero para no tocar la tabla anterior (evita confli
 | US | Persona | Vueltas | Veredicto | Tests | Coste |
 |---|---|---|---|---|---|
 | US-33 · Aplicar el bono vigente al inicio del préstamo (issue #35, rama `us-33-aplicar-bono`) | sin medir | 1 revisión APROBADA, 0 correcciones registradas en ficheros | APROBADO por la revisión independiente, sin hallazgos altos ni medios (2 bajos, `docs/trabajo/revision-us-33-aplicar-bono.md`); G2 APROBADO el 2026-12-03 (`docs/trabajo/g2-us-33-aplicar-bono.ok`); G3: sin registro en ficheros | 8 tests de US-33 (CA1 a CA8) en `apps/api/src/domain/tarifas.test.ts`; en rojo en `4138aab` (número de fallos sin medir) y en verde en `a8dbabd`. `npm test` en apps/api 85/85 según la revisión. No existe `docs/trabajo/tests-us-33-aplicar-bono.md`. CA8 es derivado y no está en `historias-E3.md`. | sin medir por historia (el libro no separa por US; total de la máquina 4.85 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+
+## Actualización US-13 (issue #18, rama `us-13-horario`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-13 · Restringir reserva y desbloqueo al horario de servicio (issue #18, rama `us-13-horario`) | sin medir | sin medir (el informe de revisión describe una sola revisión; ningún fichero registra correcciones de implementación) | APROBADO en G3 (aceptado por una persona, según el encargo); revisión `docs/trabajo/revision-us-13-horario.md` (revisión independiente realizada con Opus según el encargo; el informe no declara el modelo): APROBADO, sin hallazgos altos. **Hallazgo 1 (media) PENDIENTE**: no hay test que cubra R1 antes que R2 en reservar (se aceptó en G3 sin corregir; propuesta: cubrirlo en US-19, orden de validación). **Hallazgo 2 (baja) abierto**: no hay test de regresión de cambio horario. Hallazgos 3 a 5 en `docs/evidencias/pr-us-13-horario.md`. | 9 tests de US-13 en `apps/api/src/routes/horario.test.ts` (CA1 a CA6, dos de la spec de verano y «R1 antes que R2»); en rojo en `cdb45cf` (5 fallan por aserción, 4 pasan) y en verde en `765a8af`. Más tests unitarios de límites y horario en `apps/api/src/domain/horario.test.ts` (número sin medir). API: 91 tests en verde (12 ficheros) según la revisión; `npm run build` OK. La web no tiene tests. Detalle en `docs/trabajo/tests-us-13-horario.md`. | sin medir por historia (el libro no separa por US; total de la máquina 6.68 $ de 50 $ en la salida del 2026-12-03 11:39, sesión 393f6a0e, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `30/162 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia, así que los criterios de US-13 que cuenta el script son sin medir.
