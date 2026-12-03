@@ -7,14 +7,14 @@ type Resp = { status: number; body: unknown };
 type Handler = (url: string, init?: RequestInit) => Resp | undefined;
 
 const ESTACIONES = [
+  { id: 'ST-08', nombre: 'Acceso Camino de Vera', capacidad: 15, bicisDisponibles: 4, patinetesDisponibles: 2, docksLibres: 9, semaforo: 'NORMAL' },
   { id: 'ST-01', nombre: 'Ágora', capacidad: 16, bicisDisponibles: 10, patinetesDisponibles: 4, docksLibres: 2, semaforo: 'NORMAL' },
-  { id: 'ST-02', nombre: 'Biblioteca', capacidad: 16, bicisDisponibles: 8, patinetesDisponibles: 3, docksLibres: 5, semaforo: 'NORMAL' },
-  { id: 'ST-03', nombre: 'Cafetería', capacidad: 12, bicisDisponibles: 0, patinetesDisponibles: 0, docksLibres: 12, semaforo: 'VACIA' },
-  { id: 'ST-04', nombre: 'Deportes', capacidad: 12, bicisDisponibles: 6, patinetesDisponibles: 2, docksLibres: 0, semaforo: 'LLENA' },
-  { id: 'ST-05', nombre: 'Edificio Rectorado', capacidad: 14, bicisDisponibles: 7, patinetesDisponibles: 3, docksLibres: 4, semaforo: 'NORMAL' },
-  { id: 'ST-06', nombre: 'Facultad de Ciencias', capacidad: 14, bicisDisponibles: 5, patinetesDisponibles: 2, docksLibres: 7, semaforo: 'NORMAL' },
-  { id: 'ST-07', nombre: 'CPI', capacidad: 10, bicisDisponibles: 3, patinetesDisponibles: 0, docksLibres: 6, semaforo: 'NORMAL' },
-  { id: 'ST-08', nombre: 'Residencia', capacidad: 15, bicisDisponibles: 4, patinetesDisponibles: 2, docksLibres: 9, semaforo: 'NORMAL' },
+  { id: 'ST-06', nombre: 'Área Deportiva', capacidad: 16, bicisDisponibles: 10, patinetesDisponibles: 3, docksLibres: 3, semaforo: 'NORMAL' },
+  { id: 'ST-02', nombre: 'Biblioteca General', capacidad: 14, bicisDisponibles: 8, patinetesDisponibles: 3, docksLibres: 3, semaforo: 'NORMAL' },
+  { id: 'ST-07', nombre: 'CPI', capacidad: 12, bicisDisponibles: 5, patinetesDisponibles: 1, docksLibres: 6, semaforo: 'NORMAL' },
+  { id: 'ST-05', nombre: 'ETSA', capacidad: 12, bicisDisponibles: 6, patinetesDisponibles: 2, docksLibres: 4, semaforo: 'NORMAL' },
+  { id: 'ST-04', nombre: 'ETSID', capacidad: 12, bicisDisponibles: 7, patinetesDisponibles: 2, docksLibres: 3, semaforo: 'NORMAL' },
+  { id: 'ST-03', nombre: 'ETSINF', capacidad: 14, bicisDisponibles: 9, patinetesDisponibles: 3, docksLibres: 2, semaforo: 'NORMAL' },
 ];
 
 const veh = (id: string, tipo: string, estacionId: string, estado: string, bateria: number | null) => ({
