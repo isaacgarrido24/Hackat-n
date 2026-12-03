@@ -25,6 +25,8 @@ Ver `.claude/memory/glosario.md`.
 - zod valida solo la forma; las reglas con código propio las comprueba el dominio.
 - Reglas como lista ordenada de validadores; estados del vehículo en un único módulo (lo amplía CR1).
 - Mantenimiento (caducar reservas, marcar excedidos): `POST /api/mantenimiento/ejecutar`, sin cron.
+- 2026-12-03 · US-31/US-32 · `calcularImporte` (`apps/api/src/domain/tarifas.ts`) recibe los minutos ya redondeados por E2 y no redondea; devuelve céntimos enteros. Solo tarifa estándar: con `bono != null` lanza error hasta US-33. `bonoVigente` (US-33) y `calcularCargo` (US-34, US-35) previstas en design.md, sin implementar. Change solo de dominio, sin endpoint; US-20 de E2 las llamará después. · contrato acordado con PC2 (E2 US-20) · PC3
+- 2026-12-03 · US-37 · Orden de validación de POST /api/usuarios/:id/bonos: forma (VALIDACION 422) → titular (NO_ES_TITULAR 409) → fecha (FECHA_NO_PERMITIDA 422) → solapamiento (BONO_YA_ACTIVO 409) · no revelar si otro usuario tiene bono; E3 no fija el orden · PC3 en G2
 
 ## Preguntas abiertas para un coach
 - Reserva caducada (E2 R6): tras caducar el vehículo vuelve a DISPONIBLE, pero el ejemplo exige `RESERVA_CADUCADA`.
