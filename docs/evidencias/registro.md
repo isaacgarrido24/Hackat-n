@@ -67,6 +67,20 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `39/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-17 era 34/162. La salida no desglosa por historia, así que los criterios de US-16 que cuenta el script son sin medir.
 
+## Actualización US-34 y US-35 (issues #36 y #37, rama `us-34-35-tope-recargo`)
+
+Fila añadida al final del fichero, sin tocar las anteriores. Una fila por historia.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-34 · Limitar lo cobrado por el tope diario (issue #36, rama `us-34-35-tope-recargo`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros | APROBADO por la revisión independiente, sin hallazgos altos ni medios (`docs/trabajo/revision-us-34-35-tope-recargo.md`); G2 APROBADO el 2026-12-03 (`docs/trabajo/g2-us-34-35-tope-recargo.ok`); G3: sin registro en ficheros. P3 (viaje no cobrado, E4 R7) abierta: afecta al cómputo del tope. | 6 tests de US-34 en `apps/api/src/domain/tarifas-tope.test.ts` (CA1 a CA5 y «cambio de día en Madrid»); en rojo en `1d4fd84` (los 9 tests de US-34 y US-35 fallan, 0 pasan) y en verde en `f0f35d2`. Comparten fichero con US-35. `npm test` raíz 134 tests pasan según la revisión. Detalle en `docs/trabajo/tests-us-34-35-tope-recargo.md`. | sin medir por historia (el libro no separa por US; total de la máquina 6.60 $ de 50 $ en la salida del 2026-12-03, ver `coste.md`) |
+| US-35 · Sumar el recargo por exceso de 4 h (issue #37, rama `us-34-35-tope-recargo`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros | APROBADO por la revisión independiente (mismo change que US-34); G2 APROBADO el 2026-12-03; G3: sin registro en ficheros. Limitación conocida: sin test de que `calcularCargo` ignore los minutos para decidir el exceso (decidida por una persona). | 3 tests de US-35 en `apps/api/src/domain/tarifas-tope.test.ts` (CA1 a CA3); mismos commits que US-34. Detalle en `docs/trabajo/tests-us-34-35-tope-recargo.md`. | sin medir por historia (ver fila de US-34 y `coste.md`) |
+
+Notas:
+- "Persona" y "Vueltas" no están en ningún fichero del change: sin medir o como se indica en la tabla.
+- Modelos por rol según `.claude/agents`: probador sonnet, implementador sonnet, revisor-independiente sonnet, escribano haiku. El orquestador es sonnet según el encargo. El modelo de cada sesión no se puede comprobar en `coste.md`.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `54/162 criterios con test` en esta ejecución (2026-12-03). El script lee los criterios de US-34 y US-35 de `docs/trabajo/historias-E3.md` y los cuenta con test (8 filas). El cambio de día en Madrid no es un CA de `historias-E3.md`, así que no entra en el conteo.
+
 ## Actualización US-15 (issue #20, rama `us-15-usuario-bloqueado`)
 
 Fila añadida al final del fichero, sin tocar las anteriores.
@@ -91,6 +105,18 @@ Notas:
 - "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `53/162 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de US-15 era 42/162. Los CA1 a CA4 de US-14 aparecen con test en el fichero generado; la cifra no se desglosa por historia en la salida del script.
 - `docs/evidencias/trazabilidad.md` no se modifica en esta historia: es el ejemplo de US-37 y ninguna historia posterior lo ha actualizado.
+
+## Actualización US-41 (issue #52, rama `us-41-reportar-incidencia`)
+
+Fila añadida al final del fichero, sin tocar las anteriores.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-41 · Reportar una incidencia sobre un vehículo (API) (issue #52, rama `us-41-reportar-incidencia`) | sin medir | sin medir (una sola revisión registrada, APROBADO; ningún fichero registra correcciones de implementación; `docs/trabajo/impl-us-41-reportar-incidencia.md` declara «Desviaciones: ninguna») | APROBADO en G3 (aceptado por una persona, según el encargo); G2 aprobado (`docs/trabajo/g2-us-41-reportar-incidencia.ok`); revisión `docs/trabajo/revision-us-41-reportar-incidencia.md`: APROBADO, sin hallazgos altos ni medios; 3 hallazgos de baja gravedad (ver `docs/evidencias/pr-us-41-reportar-incidencia.md`). Modelo del revisor no declarado en el informe. | 19 tests de US-41: 9 en `apps/api/src/domain/incidencias.test.ts` (1 de `TIPOS_INCIDENCIA`, 6 de gravedad por tipo, 1 de IN-002, 1 de `NO_ENCONTRADO`) y 10 en `apps/api/src/routes/incidencias.test.ts` (CA1 x2, CA2 x4, CA3, CA4, sin cabecera y tipo desconocido). En rojo en `68a9fa6`: 9 de ruta fallan por aserción (404 en lugar de 201 o 422) y CA4 pasa ya (la ruta no existe y el 404 genérico coincide); los 9 de dominio no se ejecutan (módulo inexistente). En verde en `78cf1d6`: API 160/160 en 21 ficheros y build OK según la revisión. Nota: `docs/trabajo/tests-us-41-reportar-incidencia.md` dice «8 tests de dominio»; el fichero tiene 9 y la revisión también dice 9. Detalle en `docs/trabajo/tests-us-41-reportar-incidencia.md`. | sin medir por historia (el libro no separa por US; total de la máquina 0.00 $ de 50 $ en la salida del 2026-12-03, 3 sesiones, ver `coste.md`) |
+
+Notas:
+- "Persona", "Vueltas" y modelo del escribano (Haiku 5.5) no están en ningún fichero: sin medir.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `56/256 criterios con test` en esta ejecución (2026-12-03). El script registra US-41 CA1, CA3 y CA4 contra `apps/api/src/routes/incidencias.test.ts`, pero no detecta CA2 (el test está en un `it.each` con el identificador en la plantilla del título). La cifra no se desglosa por historia en la salida del script.
 
 ## Actualización US-24 (issue #29, rama `us-24-mantenimiento-excedidos`)
 
