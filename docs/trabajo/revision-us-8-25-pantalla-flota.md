@@ -32,3 +32,21 @@ EVIDENCIA:
 - `npm run build`: `tsc --noEmit && vite build` correcto (34 módulos, dist generado) y tsc de la api correcto.
 - `git diff --stat 23c35ac..691c332`: 12 ficheros, ninguno en `apps/web/test/` ni en la config de test.
 - `grep dangerouslySetInnerHTML|innerHTML|eval(` en `apps/web/src`: sin coincidencias.
+
+# Revisión 2 (vuelta 1, commit e635521)
+
+VEREDICTO: APROBADO
+
+CRITERIOS: US-8 CA1–CA5 y US-25 CA1–CA4 → `[US-8] CAn` / `[US-25] CAn` en apps/web/test/App.test.tsx → ok (9/9).
+
+HALLAZGOS:
+1. Hallazgo 1 de la revisión 1 (SPEC-DESVIADA, medio): RESUELTO. `FichaVehiculo.tsx` genera «Reserva realizada: tienes hasta las HH:MM.» desde `reserva.expiraEn` (Intl.DateTimeFormat, Europe/Madrid, h23) y «Vehículo desbloqueado. Préstamo BC-XXXX. ¡Buen viaje!» desde `prestamo.codigo`; `api.ts` tipa `RespuestaAccion` con los nombres de los contratos de US-11 y US-12. Fallback «Operación realizada.».
+2. Baja, informativa: ningún test ejercita el mensaje de éxito (no hay escenario de éxito en la spec); verificado por lectura y tsc. No bloquea.
+3. Alcance: desde la revisión 1 solo cambian `FichaVehiculo.tsx` y `api.ts`. Sin dependencias nuevas, secretos, llamadas a IA ni HTML inyectado.
+
+EVIDENCIA:
+- `git log -1 -- apps/web/src/FichaVehiculo.tsx` → e635521.
+- `git diff a56e691..HEAD -- apps/web/src`: solo `FichaVehiculo.tsx` y `api.ts`.
+- `git diff --name-only 23c35ac..HEAD -- apps/web/test/App.test.tsx`: sin salida.
+- `cd apps/web && npx vitest run test/App.test.tsx`: vitest v5.1.2, 9 passed.
+- `cd apps/web && npm run build`: build correcto (34 módulos).
