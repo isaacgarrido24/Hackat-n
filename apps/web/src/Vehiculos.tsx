@@ -11,7 +11,6 @@ export function Vehiculos({ estaciones, filtros, onFiltros, vehiculos, error, ca
   const set = (p: Partial<Filtros>) => onFiltros({ ...filtros, ...p });
   return (
     <section aria-label="Vehículos" className="bloque">
-      <h2 className="bloque__titulo">Vehículos</h2>
       <div className="filtros">
         <label>Tipo
           <select value={filtros.tipo} onChange={(e) => set({ tipo: e.target.value })}>
@@ -59,7 +58,7 @@ export function Vehiculos({ estaciones, filtros, onFiltros, vehiculos, error, ca
         ))}
       </ul>
       {cargando && !error && vehiculos.length === 0 && <p className="vacio">Cargando vehículos…</p>}
-      {!cargando && vehiculos.length === 0 && !error && <p className="vacio">No hay vehículos con estos filtros.</p>}
+      {!cargando && vehiculos.length === 0 && !error && <p className="vacio">No hay vehículos con estos filtros. Prueba a quitar alguno o elige otra estación.</p>}
     </section>
   );
 }

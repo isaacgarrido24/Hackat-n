@@ -120,6 +120,15 @@
 - US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
 - Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
 
+## US-43 BATERIA solo sobre patinetes (issue #54, commits b5fcb03, 71cd97b, 0839ba3 y cd74dcd)
+- `POST /api/vehiculos/:id/incidencias` responde 422 `TIPO_NO_APLICABLE` si `tipo` es BATERIA y el vehículo no es un patinete (sin crear incidencia), tras R1 y el 404; sobre un patinete BATERIA da 201 y los demás tipos siguen aceptándose en cualquier vehículo.
+- Verificado: 4 de los 23 tests nuevos en rojo en `71cd97b` y `npm test` 241/241 en verde según la revisión; `npm run build` sin errores; APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona. Sin pendientes; el orden de R2 frente a R3 y R4 se fija en US-44 y US-45.
+
+## Experiencia por pasos (US-8 #13 y US-25 #30, change `us-8-25-experiencia`, commits c414135, a3fe4b8, 49a3eb3)
+- US-8 (#13): portada con titular «Coge una bici o un patinete del campus en tres pasos» y resumen de la flota (59 bicis, 20 patinetes y 8 estaciones en el fixture); la pantalla se organiza en tres pasos plegables (Elige estación, Elige vehículo, Reserva o desbloquea) y «Ver vehículos» en cada estación fija el filtro y abre el paso 2.
+- US-8 verificado: 4 escenarios en `apps/web/test/Experiencia.test.tsx` (en rojo en c414135; el fixture se corrigió en 49a3eb3 tras un bloqueo); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona.
+- US-25 (#30): la ficha del vehículo queda dentro del paso 3 «Reserva o desbloquea»; solo capa web, sin cambios de API ni dependencias nuevas.
+- US-25 verificado: sin tests nuevos propios; `App.test.tsx` y `Rediseno.test.tsx` sin cambios y en verde según la revisión; G3 aceptado por una persona. El mensaje de éxito de la ficha sigue sin test.
 ## US-19 orden de las validaciones de reservar y desbloquear (issue #24, rama `us-19-orden-errores`)
 - Reservar y desbloquear responden el primer error del orden fijado: FUERA_DE_SERVICIO, VEHICULO_NO_DISPONIBLE, USUARIO_BLOQUEADO, PRESTAMO_ACTIVO, BATERIA_INSUFICIENTE y, solo al desbloquear, RESERVA_CADUCADA. Historia de solo verificación: sin código de producción ni endpoints nuevos; depende de US-18 (PR #93).
 - Verificado: 6 tests de US-19 en `apps/api/src/routes/orden-errores.test.ts` (nacen en verde, sin fase roja); API 338 tests en verde (40 ficheros) y `npm run build` EXIT=0 según la revisión; APROBADO en G3 sin hallazgos altos ni medios. La web no se probó (falta jsdom).

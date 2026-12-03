@@ -12,7 +12,7 @@ function textoExito(r: RespuestaAccion) {
   return 'Operación realizada.';
 }
 
-interface Props { vehiculo: Vehiculo; usuario: string; onCambio: (v: Vehiculo) => void; onCerrar: () => void }
+interface Props { vehiculo: Vehiculo; usuario: string; onCambio: (v: Vehiculo, r?: RespuestaAccion) => void; onCerrar: () => void }
 
 export function FichaVehiculo({ vehiculo, usuario, onCambio, onCerrar }: Props) {
   const [error, setError] = useState('');
@@ -24,7 +24,7 @@ export function FichaVehiculo({ vehiculo, usuario, onCambio, onCerrar }: Props) 
     try {
       const r = await fn(usuario, vehiculo.id);
       setOk(textoExito(r));
-      onCambio({ ...vehiculo, ...r.vehiculo });
+      onCambio({ ...vehiculo, ...r.vehiculo }, r);
     } catch (e) {
       setError(mensajeDeError(e));
     } finally {
