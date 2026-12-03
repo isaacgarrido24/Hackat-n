@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 53
+Criterios: 162 · con test: 59
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -112,12 +112,12 @@ Criterios: 162 · con test: 53
 | US-23 | CA3 | docs/trabajo/historias-E2.md | FALTA |
 | US-23 | CA4 | docs/trabajo/historias-E2.md | FALTA |
 | US-23 | CA5 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA5 | docs/trabajo/historias-E2.md | FALTA |
-| US-24 | CA6 | docs/trabajo/historias-E2.md | FALTA |
+| US-24 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
+| US-24 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
+| US-24 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
+| US-24 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
+| US-24 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/routes/mantenimiento.test.ts |
+| US-24 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/routes/mantenimiento.test.ts |
 | US-25 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-25 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-25 | CA3 | docs/trabajo/historias-E2.md | FALTA |

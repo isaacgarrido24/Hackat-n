@@ -47,3 +47,7 @@
 ## US-14 vehículos no disponibles (issue #19, commits 963ae9e, 0e4205d y 1c14eaf)
 - Reservar o desbloquear un vehículo AVERIADO, EN_USO o RESERVADO por otro (y reservar uno RESERVADO por su propio titular) responde 409 `VEHICULO_NO_DISPONIBLE` sin cambiar estados; desbloquear la reserva propia ACTIVA sigue dando 201. Sin código nuevo: R2 ya existía.
 - Verificado: 4 tests de US-14 en verde (ya pasaban en `0e4205d`, sin fase roja real), API 141/141 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: orden entre R2 y R1, R3 a R6 en US-19.
+
+## US-24 marcar préstamos excedidos desde el mantenimiento (issue #29, commits 1bb487d, 2249718 y 10744a3)
+- `POST /api/mantenimiento/ejecutar` (sin cuerpo, cabecera `X-Usuario-Id`, sin comprobación de rol) marca `excedido = 1` en los préstamos EN_CURSO con más de 4 h desde el inicio (a las 4 h exactas no); responde 200 `{ marcados: [{ codigo, excesoDesde }] }` con `excesoDesde` = inicio + 4 h en hora de Madrid. Es idempotente y no cambia el estado del préstamo.
+- Verificado: 11 tests de US-24 en verde (5 de dominio y 6 de rutas), en rojo en `2249718` (11 fallos según el encargo); API 152/152 en verde según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Pendiente: cobertura de horario de verano y cambio de hora (hallazgo 1, baja).
