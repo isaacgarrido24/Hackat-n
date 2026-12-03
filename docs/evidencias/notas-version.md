@@ -98,6 +98,10 @@
 - `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
 - Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
 
+## US-23 exceso de 4 h al devolver (issue #28, commits a82a8b2, c212e4b y c857fd9)
+- `POST /api/prestamos/:id/devolver` marca `excedido` si el préstamo ya venía marcado o si han pasado más de 4 h desde el inicio (a las 4 h exactas no; a las 4 h y 1 s sí). La respuesta 200 da `prestamo.excedido` real y el campo nuevo `prestamo.excesoDesde` (inicio + 4 h en hora de Madrid, o `null`); el nombre del campo es una suposición.
+- Verificado: 5 criterios con test (CA1 a CA5) en `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; 10 fallos en rojo en `c212e4b` según el encargo; API 310 tests en 37 ficheros y APROBADO en G3 según la revisión, sin hallazgos altos ni medios. Pendiente: test de `excesoDesde` en horario de verano (hallazgo 1, baja).
+
 ## US-8 pantalla de flota (issue #13, commits 23c35ac, 691c332, a4682cd, 42f5619)
 - Pantalla web de estaciones (cifras y semáforo NORMAL, LLENA o VACIA) y vehículos con filtros Tipo, Estación, Batería ≥ y Solo disponibles; batería baja visible y no reservable; selector de usuario de demo que envía `X-Usuario-Id`.
 - Verificado: 5 tests de US-8 en `apps/web/test/App.test.tsx` (en rojo en 23c35ac, en verde en 691c332 con vitest 5.1.2); revisión 2 APROBADO tras 1 vuelta; G3 aceptado por una persona. Hallazgo bajo abierto: `package-lock.json` sin auditar línea a línea.
@@ -105,3 +109,9 @@
 ## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
 - Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
 - Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.
+
+## Rediseño Gestalt de la pantalla de flota (US-8 y US-25, issues #13 y #30, change `us-8-25-rediseno`, commits 59ead3e, 659c985, 1375398)
+- US-8 (#13): misma pantalla con nueva jerarquía visual: saludo «Hola, {nombre}», select «Usuario» discreto, tarjetas de estación con barra de ocupación y semáforo con icono y texto, y tarjetas de vehículo con barra de batería; filtros en una barra común, rejilla responsive y resaltado breve de la tarjeta tras una acción. Solo presentación: API y mensajes sin cambios.
+- Verificado: 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (3 en rojo en 59ead3e; «Lista vacía» ya pasaba); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona («ha mejorado bastante»).
+- US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
+- Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
