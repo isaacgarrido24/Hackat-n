@@ -1,0 +1,44 @@
+## ADDED Requirements
+
+### Requirement: Desbloquear un vehículo disponible
+La API SHALL permitir desbloquear un vehículo `DISPONIBLE` mediante `POST /api/vehiculos/:id/desbloquear`. La respuesta SHALL ser 201 con el vehículo en estado `EN_USO` y el préstamo creado.
+
+#### Scenario: Desbloqueo directo desde DISPONIBLE
+- **WHEN** son las 09:10, u1 no tiene préstamo ni reserva en curso y hace `POST /api/vehiculos/B-001/desbloquear` con B-001 `DISPONIBLE` en una estación
+- **THEN** la respuesta es 201 con el vehículo B-001 en estado `EN_USO`
+- **AND** el préstamo incluye código `BC-XXXX`, inicio 09:10, fin null, minutos null y excedido false
+- **AND** el préstamo queda `EN_CURSO` con `estacionOrigenId` igual a la estación de B-001 y `estacionDestinoId` null
+
+### Requirement: Desbloquear la propia reserva
+La API SHALL permitir desbloquear un vehículo `RESERVADO` cuando la reserva activa sea del mismo usuario, y la reserva SHALL pasar a `CONSUMIDA`.
+
+#### Scenario: Desbloqueo de mi propia reserva
+- **GIVEN** P-002 está `RESERVADO` por u1 con una reserva `ACTIVA` que expira a las 09:20 y son las 09:15
+- **WHEN** u1 hace `POST /api/vehiculos/P-002/desbloquear`
+- **THEN** la respuesta es 201 con P-002 en estado `EN_USO` y el préstamo con código `BC-XXXX`
+- **AND** la reserva pasa a `CONSUMIDA`
+
+### Requirement: Rechazar vehículos no desbloqueables
+La API SHALL responder 409 con `{ code: "VEHICULO_NO_DISPONIBLE", message }` cuando el vehículo no esté `DISPONIBLE` ni `RESERVADO` por el mismo usuario, sin crear préstamo ni cambiar estados.
+
+#### Scenario: Desbloqueo de una reserva ajena
+- **GIVEN** P-003 está `RESERVADO` por u1
+- **WHEN** u2 hace `POST /api/vehiculos/P-003/desbloquear`
+- **THEN** la respuesta es 409 con code `VEHICULO_NO_DISPONIBLE`
+- **AND** P-003 sigue `RESERVADO` por u1 y no se crea ningún préstamo
+
+### Requirement: Código de préstamo único
+Cada préstamo SHALL tener un código único con el formato `BC-` seguido de 4 caracteres alfanuméricos en mayúsculas.
+
+#### Scenario: El código no se repite
+- **GIVEN** existe un préstamo con código `BC-7K3Q`
+- **WHEN** se crea otro préstamo
+- **THEN** su código es distinto de `BC-7K3Q` y cumple el formato `BC-` + 4 caracteres alfanuméricos en mayúsculas
+
+### Requirement: Desbloquear un vehículo inexistente
+La API SHALL responder 404 con `{ code, message }` cuando el vehículo indicado no exista.
+
+#### Scenario: Vehículo inexistente
+- **WHEN** u1 hace `POST /api/vehiculos/B-999/desbloquear` y B-999 no existe
+- **THEN** la respuesta es 404 con `{ code, message }`
+- **AND** no se crea ningún préstamo
