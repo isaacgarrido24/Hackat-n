@@ -1,0 +1,32 @@
+:root { --ink:#14212B; --paper:#F5F1E8; --card:#FFFDF8; --line:#E2DACA; --orange:#E0662A; --ok:#2F7D50; --warn:#8A5D00; --bad:#B23A28; --muted:#5B6770; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; }
+.app { max-width: 1040px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+h1 { margin: 8px 0; font-size: 28px; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; overflow-x: auto; }
+.prestamo { border-left: 6px solid var(--orange); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+.semaforo { font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.semaforo.NORMAL { background: var(--ok); }
+.semaforo.VACIA { background: var(--warn); }
+.semaforo.LLENA { background: var(--bad); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+select, input, button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #9AA5AD; }
+input[type=number] { width: 80px; }
+button { background: var(--orange); color: var(--ink); border-color: var(--orange); font-weight: 700; cursor: pointer; }
+button.sec { background: #EAE3D4; border-color: #C9BFAA; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.vehiculos { list-style: none; padding: 0; margin: 0; }
+.vehiculos li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.vid { font-weight: 700; min-width: 64px; }
+.estado { font-size: 13px; font-weight: 700; color: var(--muted); }
+.baja { color: var(--bad); }
+.acciones { margin-left: auto; display: flex; gap: 8px; }
+.aviso { padding: 12px 16px; border-radius: 10px; font-weight: 600; }
+.aviso.ok { background: #DDEFE3; color: #1E5434; }
+.aviso.error { background: #FBE3DC; color: #7E2414; border-left: 6px solid var(--bad); }
+.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
