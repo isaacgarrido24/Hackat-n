@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 162 · con test: 41
+Criterios: 162 · con test: 46
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -68,11 +68,11 @@ Criterios: 162 · con test: 41
 | US-15 | CA1 | docs\trabajo\historias-E2.md | FALTA |
 | US-15 | CA2 | docs\trabajo\historias-E2.md | FALTA |
 | US-15 | CA3 | docs\trabajo\historias-E2.md | FALTA |
-| US-16 | CA1 | docs\trabajo\historias-E2.md | FALTA |
-| US-16 | CA2 | docs\trabajo\historias-E2.md | FALTA |
-| US-16 | CA3 | docs\trabajo\historias-E2.md | FALTA |
-| US-16 | CA4 | docs\trabajo\historias-E2.md | FALTA |
-| US-16 | CA5 | docs\trabajo\historias-E2.md | FALTA |
+| US-16 | CA1 | docs\trabajo\historias-E2.md | apps\api\src\routes\prestamo-activo.test.ts |
+| US-16 | CA2 | docs\trabajo\historias-E2.md | apps\api\src\routes\prestamo-activo.test.ts |
+| US-16 | CA3 | docs\trabajo\historias-E2.md | apps\api\src\routes\prestamo-activo.test.ts |
+| US-16 | CA4 | docs\trabajo\historias-E2.md | apps\api\src\routes\prestamo-activo.test.ts |
+| US-16 | CA5 | docs\trabajo\historias-E2.md | apps\api\src\routes\prestamo-activo.test.ts |
 | US-17 | CA1 | docs\trabajo\historias-E2.md | apps\api\src\routes\bateria.test.ts |
 | US-17 | CA2 | docs\trabajo\historias-E2.md | apps\api\src\routes\bateria.test.ts |
 | US-17 | CA3 | docs\trabajo\historias-E2.md | apps\api\src\routes\bateria.test.ts |
