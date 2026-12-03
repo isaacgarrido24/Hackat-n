@@ -119,3 +119,7 @@
 - Verificado: 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (3 en rojo en 59ead3e; «Lista vacía» ya pasaba); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona («ha mejorado bastante»).
 - US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
 - Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
+
+## US-19 orden de las validaciones de reservar y desbloquear (issue #24, rama `us-19-orden-errores`)
+- Reservar y desbloquear responden el primer error del orden fijado: FUERA_DE_SERVICIO, VEHICULO_NO_DISPONIBLE, USUARIO_BLOQUEADO, PRESTAMO_ACTIVO, BATERIA_INSUFICIENTE y, solo al desbloquear, RESERVA_CADUCADA. Historia de solo verificación: sin código de producción ni endpoints nuevos; depende de US-18 (PR #93).
+- Verificado: 6 tests de US-19 en `apps/api/src/routes/orden-errores.test.ts` (nacen en verde, sin fase roja); API 338 tests en verde (40 ficheros) y `npm run build` EXIT=0 según la revisión; APROBADO en G3 sin hallazgos altos ni medios. La web no se probó (falta jsdom).

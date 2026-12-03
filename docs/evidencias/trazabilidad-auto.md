@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 148
+Criterios: 256 · con test: 154
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -83,12 +83,12 @@ Criterios: 256 · con test: 148
 | US-18 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/caducar-reservas.test.ts, apps/api/src/routes/caducar-reservas.test.ts |
 | US-18 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/caducar-reservas.test.ts, apps/api/src/routes/caducar-reservas.test.ts |
 | US-18 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/domain/caducar-reservas.test.ts, apps/api/src/routes/caducar-reservas.test.ts |
-| US-19 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-19 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-19 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-19 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-19 | CA5 | docs/trabajo/historias-E2.md | FALTA |
-| US-19 | CA6 | docs/trabajo/historias-E2.md | FALTA |
+| US-19 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
+| US-19 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
+| US-19 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
+| US-19 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
+| US-19 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
+| US-19 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/routes/orden-errores.test.ts |
 | US-20 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
 | US-20 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
 | US-20 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion.test.ts, apps/api/src/routes/devolver.test.ts |
