@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { listarEstaciones, listarVehiculos, type Estacion, type Filtros, type Vehiculo } from './api';
 import { mensajeDeError } from './mensajes';
 import { Estaciones } from './Estaciones';
@@ -22,12 +22,17 @@ export default function App() {
   const [vehiculos, setVehiculos] = useState<Vehiculo[]>([]);
   const [errVeh, setErrVeh] = useState('');
   const [elegido, setElegido] = useState<Vehiculo | null>(null);
+  const [cargando, setCargando] = useState(true);
+  const [cargandoVeh, setCargandoVeh] = useState(true);
+  const [resaltado, setResaltado] = useState<{ vehiculo: string; estacion: string | null } | null>(null);
+  const temporizador = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(temporizador.current), []);
 
   const cargarEstaciones = useCallback(() => {
-    listarEstaciones(usuario).then((r) => { setEstaciones(r); setErrEst(''); }).catch((e) => setErrEst(mensajeDeError(e)));
+    listarEstaciones(usuario).then((r) => { setEstaciones(r); setErrEst(''); }).catch((e) => setErrEst(mensajeDeError(e))).finally(() => setCargando(false));
   }, [usuario]);
   const cargarVehiculos = useCallback(() => {
-    listarVehiculos(usuario, filtros).then((r) => { setVehiculos(r); setErrVeh(''); }).catch((e) => { setVehiculos([]); setErrVeh(mensajeDeError(e)); });
+    listarVehiculos(usuario, filtros).then((r) => { setVehiculos(r); setErrVeh(''); }).catch((e) => { setVehiculos([]); setErrVeh(mensajeDeError(e)); }).finally(() => setCargandoVeh(false));
   }, [usuario, filtros]);
 
   useEffect(cargarEstaciones, [cargarEstaciones]);
@@ -35,25 +40,46 @@ export default function App() {
 
   function cambio(v: Vehiculo) {
     setElegido(v);
+    setResaltado({ vehiculo: v.id, estacion: v.estacionId });
+    clearTimeout(temporizador.current);
+    temporizador.current = setTimeout(() => setResaltado(null), 1800);
     cargarEstaciones();
     cargarVehiculos();
   }
 
+  const actual = USUARIOS.find((u) => u.id === usuario) ?? USUARIOS[0];
+
   return (
     <>
-      <header>
-        <h1>BiciCampus</h1>
-        <label>Usuario
-          <select value={usuario} onChange={(e) => setUsuario(e.target.value)}>
-            {USUARIOS.map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}
-          </select>
-        </label>
+      <header className="cabecera">
+        <div className="cabecera__interior">
+          <div className="marca">
+            <span className="marca__logo" aria-hidden="true">🚲</span>
+            <div>
+              <h1>BiciCampus</h1>
+              <p className="saludo">Hola, {actual.nombre.split(' ')[0]}</p>
+            </div>
+          </div>
+          <label className="demo">Usuario
+            <select value={usuario} onChange={(e) => setUsuario(e.target.value)}>
+              {USUARIOS.map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}
+            </select>
+            <span className="demo__marca" aria-hidden="true">demo</span>
+          </label>
+        </div>
       </header>
       <main>
-        <Estaciones estaciones={estaciones} error={errEst} />
+        <Estaciones estaciones={estaciones} error={errEst} cargando={cargando}
+          resaltada={resaltado?.estacion ?? null} />
         <Vehiculos estaciones={estaciones} filtros={filtros} onFiltros={setFiltros}
-          vehiculos={vehiculos} error={errVeh} onElegir={setElegido} />
-        {elegido && <FichaVehiculo key={elegido.id} vehiculo={elegido} usuario={usuario} onCambio={cambio} />}
+          vehiculos={vehiculos} error={errVeh} cargando={cargandoVeh}
+          resaltado={resaltado?.vehiculo ?? null} onElegir={setElegido} />
+        {elegido && (
+          <div className="superposicion">
+            <FichaVehiculo key={elegido.id} vehiculo={elegido} usuario={usuario}
+              onCambio={cambio} onCerrar={() => setElegido(null)} />
+          </div>
+        )}
       </main>
     </>
   );

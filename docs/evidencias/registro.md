@@ -228,3 +228,18 @@ Notas:
 - Discrepancia de hash: `docs/trabajo/revision-us-8-25-pantalla-flota.md` cita `e635521` como vuelta 1. Ese hash no está en la línea de entrega (`git log --ancestry-path 23c35ac..42e4d45` lista `a4682cd`, no `e635521`). Esta fila usa `a4682cd`. El informe no se ha modificado.
 - Dependencia: `apps/web/package.json` sube `vitest` a `^5.1.2`, aprobado por una persona. Con vitest 3.2.7 fallaban 5 de 9 tests por matchers de jest-dom no registrados (`docs/trabajo/impl-us-8-25-pantalla-flota.md`).
 - `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `119/256 criterios con test` en esta ejecución (2026-12-03). La salida no desglosa por historia.
+
+## Actualización rediseño Gestalt US-8 y US-25 (issues #13 y #30, change `us-8-25-rediseno`)
+
+Filas añadidas al final del fichero, sin tocar las anteriores. Una fila por historia; comparten change, tests y revisión. Hashes: tests en rojo `59ead3e`, implementación `659c985`, archivo del change `1375398`, revisión `a49120f`. Las dos issues ya están cerradas: el PR no lleva `Closes`.
+
+| US | Persona | Vueltas | Veredicto | Tests | Coste |
+|---|---|---|---|---|---|
+| US-8 · Ver la flota, rediseño Gestalt (issue #13, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | 1 revisión registrada, 0 correcciones registradas en ficheros (`docs/trabajo/impl-us-8-25-rediseno.md`: «Desviaciones: ninguna») | APROBADO en `docs/trabajo/revision-us-8-25-rediseno.md`, sin hallazgos altos ni medios; 2 hallazgos bajos (ficha sin `role="dialog"` ni cierre con Escape; estado escrito como texto en el chip). G3 aceptado por una persona («ha mejorado bastante»), según el encargo. G2: sin registro en ficheros. | 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (saludo, tarjeta de estación, batería baja con barra, lista vacía). En rojo en `59ead3e`: 3 fallan por aserción (saludo, barra de estación, barra de batería); «Lista vacía» ya pasa sin cambios, así que no tiene fase roja. En verde según la revisión: web 14/14 en 2 ficheros (9 previos de `App.test.tsx` sin editar, más 5 nuevos); total 28 ficheros y 253 tests. El informe no registra el hash del commit en verde. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (el libro no separa por US; total de la máquina 13.53 $ de 50 $ en la salida del 2026-12-03 15:51, 3 sesiones, ver `coste.md`) |
+| US-25 · Ficha del vehículo, rediseño Gestalt (issue #30, cerrada; rama `us-8-25-pantalla-flota`) | sin medir | igual que US-8 (mismo change y misma revisión) | APROBADO en la misma revisión que US-8; G3 aceptado por una persona («ha mejorado bastante»), según el encargo. Los hallazgos bajos de la ficha son los mismos que en US-8. | 1 test de US-25 en `apps/web/test/Rediseno.test.tsx` (`[US-25] Abrir y cerrar la ficha`, botón «Cerrar»). En rojo en `59ead3e` (sin botón «Cerrar»); en verde según la revisión, dentro de los 14/14. Detalle en `docs/trabajo/tests-us-8-25-rediseno.md`. | sin medir por historia (ver fila de US-8 y `coste.md`) |
+
+Notas:
+- "Persona" (incluida la que aceptó G3, sin nombre en ficheros), "Vueltas" por persona y el modelo del escribano (Haiku 5.5) no aparecen en ningún fichero: sin medir.
+- La revisión no declara el modelo del revisor: sin medir.
+- Verificación visual manual en `npm run dev` no realizada por el implementador (`docs/trabajo/impl-us-8-25-rediseno.md`); el contraste AA se eligió por diseño y no se midió con herramienta.
+- `trazabilidad-auto.md`: `node packages/tools/trazabilidad.mjs` imprime `137/256 criterios con test` en esta ejecución (2026-12-03). La cifra anterior de este fichero era 119/256. La salida no desglosa por historia, así que la diferencia no se puede atribuir a este change: sin medir.

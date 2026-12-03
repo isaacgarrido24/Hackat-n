@@ -109,3 +109,9 @@
 ## US-25 ficha del vehículo (issue #30, commits 23c35ac, 691c332, a4682cd, 42f5619)
 - Ficha con «Reservar 10 min» y «Desbloquear»; errores en castellano para BATERIA_INSUFICIENTE, FUERA_DE_SERVICIO y RESERVA_CADUCADA; éxito con hora de la reserva («tienes hasta las HH:MM») o código `BC-XXXX` del préstamo.
 - Verificado: 4 tests de US-25 en el mismo fichero (9/9 con US-8). El mensaje de éxito no tiene test (hallazgo bajo, revisión 2); G3 aceptado por una persona.
+
+## Rediseño Gestalt de la pantalla de flota (US-8 y US-25, issues #13 y #30, change `us-8-25-rediseno`, commits 59ead3e, 659c985, 1375398)
+- US-8 (#13): misma pantalla con nueva jerarquía visual: saludo «Hola, {nombre}», select «Usuario» discreto, tarjetas de estación con barra de ocupación y semáforo con icono y texto, y tarjetas de vehículo con barra de batería; filtros en una barra común, rejilla responsive y resaltado breve de la tarjeta tras una acción. Solo presentación: API y mensajes sin cambios.
+- Verificado: 4 tests de US-8 en `apps/web/test/Rediseno.test.tsx` (3 en rojo en 59ead3e; «Lista vacía» ya pasaba); revisión APROBADO sin hallazgos altos ni medios; G3 aceptado por una persona («ha mejorado bastante»).
+- US-25 (#30): la ficha pasa a panel con botón «Cerrar», «Desbloquear» como acción primaria y «Reservar 10 min» como secundaria; sigue con los mismos mensajes de error y éxito.
+- Verificado: 1 test de US-25 `[US-25] Abrir y cerrar la ficha` (en rojo en 59ead3e); web 14/14 y 253 tests totales en verde según la revisión; G3 aceptado por una persona. Pendiente: comprobación visual manual en `npm run dev` no realizada.
