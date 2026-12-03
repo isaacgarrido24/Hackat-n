@@ -1,52 +1,52 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 88
+Criterios: 256 · con test: 128
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
 | US-1 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones.test.ts |
 | US-1 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones.test.ts |
 | US-1 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones.test.ts |
-| US-2 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-2 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-2 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-2 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-2 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-3 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-3 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-3 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-3 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-3 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-4 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-4 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-4 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-4 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-4 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-5 | CA6 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA4 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-6 | CA6 | docs/trabajo/historias-E1.md | FALTA |
-| US-7 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-7 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-7 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-7 | CA4 | docs/trabajo/historias-E1.md | FALTA |
+| US-2 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-2 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-2 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-2 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-2 | CA5 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-3 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-3 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-3 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-3 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-3 | CA5 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-4 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-4 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-4 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-4 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-4 | CA5 | docs/trabajo/historias-E1.md | apps/api/src/routes/estaciones-disponibilidad.test.ts |
+| US-5 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-5 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-5 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-5 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-5 | CA5 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-5 | CA6 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA5 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-6 | CA6 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-7 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-7 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-7 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-7 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-8 | CA1 | docs/trabajo/historias-E1.md | FALTA |
 | US-8 | CA2 | docs/trabajo/historias-E1.md | FALTA |
 | US-8 | CA3 | docs/trabajo/historias-E1.md | FALTA |
 | US-8 | CA4 | docs/trabajo/historias-E1.md | FALTA |
 | US-8 | CA5 | docs/trabajo/historias-E1.md | FALTA |
-| US-9 | CA1 | docs/trabajo/historias-E1.md | FALTA |
-| US-9 | CA2 | docs/trabajo/historias-E1.md | FALTA |
-| US-9 | CA3 | docs/trabajo/historias-E1.md | FALTA |
-| US-9 | CA4 | docs/trabajo/historias-E1.md | FALTA |
+| US-9 | CA1 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-9 | CA2 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-9 | CA3 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
+| US-9 | CA4 | docs/trabajo/historias-E1.md | apps/api/src/routes/vehiculos.test.ts |
 | US-11 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
 | US-11 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
 | US-11 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/routes/prestamos.test.ts |
@@ -102,11 +102,11 @@ Criterios: 256 · con test: 88
 | US-21 | CA6 | docs/trabajo/historias-E2.md | apps/api/src/domain/validar-devolucion.test.ts, apps/api/src/routes/validar-devolucion.test.ts |
 | US-21 | CA7 | docs/trabajo/historias-E2.md | apps/api/src/routes/validar-devolucion.test.ts |
 | US-21 | CA8 | docs/trabajo/historias-E2.md | apps/api/src/routes/validar-devolucion.test.ts |
-| US-22 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-22 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-22 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-22 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-22 | CA5 | docs/trabajo/historias-E2.md | FALTA |
+| US-22 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
+| US-22 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
+| US-22 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
+| US-22 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
+| US-22 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
 | US-23 | CA1 | docs/trabajo/historias-E2.md | FALTA |
 | US-23 | CA2 | docs/trabajo/historias-E2.md | FALTA |
 | US-23 | CA3 | docs/trabajo/historias-E2.md | FALTA |
