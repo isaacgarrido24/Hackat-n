@@ -1,6 +1,6 @@
 # Trazabilidad automática (criterio -> test)
 
-Criterios: 256 · con test: 128
+Criterios: 256 · con test: 133
 
 | Historia | Criterio | Fichero | Test |
 |---|---|---|---|
@@ -107,11 +107,11 @@ Criterios: 256 · con test: 128
 | US-22 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
 | US-22 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
 | US-22 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/bateria-viaje.test.ts, apps/api/src/routes/bateria-devolver.test.ts |
-| US-23 | CA1 | docs/trabajo/historias-E2.md | FALTA |
-| US-23 | CA2 | docs/trabajo/historias-E2.md | FALTA |
-| US-23 | CA3 | docs/trabajo/historias-E2.md | FALTA |
-| US-23 | CA4 | docs/trabajo/historias-E2.md | FALTA |
-| US-23 | CA5 | docs/trabajo/historias-E2.md | FALTA |
+| US-23 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion-excedido.test.ts, apps/api/src/routes/excedido-devolver.test.ts |
+| US-23 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion-excedido.test.ts, apps/api/src/routes/excedido-devolver.test.ts |
+| US-23 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion-excedido.test.ts, apps/api/src/routes/excedido-devolver.test.ts |
+| US-23 | CA4 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion-excedido.test.ts, apps/api/src/routes/excedido-devolver.test.ts |
+| US-23 | CA5 | docs/trabajo/historias-E2.md | apps/api/src/domain/devolucion-excedido.test.ts, apps/api/src/routes/excedido-devolver.test.ts |
 | US-24 | CA1 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
 | US-24 | CA2 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |
 | US-24 | CA3 | docs/trabajo/historias-E2.md | apps/api/src/domain/mantenimiento.test.ts, apps/api/src/routes/mantenimiento.test.ts |

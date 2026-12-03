@@ -97,3 +97,7 @@
 ## US-22 descontar la batería del patinete al devolver (issue #27, commits f57be69, c6794d0, d9ac5f1 y 62263d6)
 - `POST /api/prestamos/:id/devolver` descuenta la batería de un patinete: `max(0, bateria - floor(minutos/3))`, con los minutos ya redondeados hacia arriba (3 min gastan 1 punto). La batería nueva se guarda en el mismo UPDATE del vehículo y se devuelve en `vehiculo.bateria`; bicis y batería nula sin cambios.
 - Verificado: 5 criterios (CA1 a CA5) con tests en `bateria-devolver.test.ts` y `bateria-viaje.test.ts`; 12 fallos en rojo en `c6794d0` según el encargo; API 265 tests en 33 ficheros y build OK según la revisión; APROBADO en G3 sin hallazgos altos ni medios. Depende de US-20 (#79) y US-21 (#83): fusionar en ese orden.
+
+## US-23 exceso de 4 h al devolver (issue #28, commits a82a8b2, c212e4b y c857fd9)
+- `POST /api/prestamos/:id/devolver` marca `excedido` si el préstamo ya venía marcado o si han pasado más de 4 h desde el inicio (a las 4 h exactas no; a las 4 h y 1 s sí). La respuesta 200 da `prestamo.excedido` real y el campo nuevo `prestamo.excesoDesde` (inicio + 4 h en hora de Madrid, o `null`); el nombre del campo es una suposición.
+- Verificado: 5 criterios con test (CA1 a CA5) en `devolucion-excedido.test.ts` y `excedido-devolver.test.ts`; 10 fallos en rojo en `c212e4b` según el encargo; API 310 tests en 37 ficheros y APROBADO en G3 según la revisión, sin hallazgos altos ni medios. Pendiente: test de `excesoDesde` en horario de verano (hallazgo 1, baja).
