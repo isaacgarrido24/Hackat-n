@@ -1,6 +1,7 @@
 import type { Db } from '../db/connection.js';
 import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
+import { dentroDeServicio } from './horario.js';
 
 export const DURACION_RESERVA_MIN = 10;
 
@@ -14,7 +15,7 @@ export const vehiculoDisponible: Validator<CtxReservar> = ({ vehiculo }) =>
     : new DomainError('VEHICULO_NO_DISPONIBLE', `El vehículo ${vehiculo.id} no está disponible (${vehiculo.estado})`);
 
 /** Lista ordenada (R1..R6); las siguientes historias insertan aquí sus validadores. */
-export const validadoresReservar: Validator<CtxReservar>[] = [vehiculoDisponible];
+export const validadoresReservar: Validator<CtxReservar>[] = [dentroDeServicio, vehiculoDisponible];
 
 export interface ReservaCreada { id: string; vehiculoId: string; usuarioId: string; creadaEn: string; expiraEn: string; estado: 'ACTIVA' }
 

@@ -2,6 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import type { Db } from '../db/connection.js';
 import { DomainError } from './errors.js';
 import { runRules, type Validator } from './rules.js';
+import { dentroDeServicio } from './horario.js';
 import type { VehiculoFila } from './reservas.js';
 
 export interface ReservaFila { id: string; vehiculo_id: string; usuario_id: string; estado: string }
@@ -18,7 +19,7 @@ export const vehiculoDesbloqueable: Validator<CtxDesbloquear> = ({ vehiculo, usu
 };
 
 /** Lista ordenada (R1..R6); las siguientes historias insertan aquí sus validadores. */
-export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [vehiculoDesbloqueable];
+export const validadoresDesbloquear: Validator<CtxDesbloquear>[] = [dentroDeServicio, vehiculoDesbloqueable];
 
 export function codigoAleatorio(): string {
   let s = 'BC-';
