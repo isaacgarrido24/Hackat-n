@@ -1,6 +1,6 @@
 # Tests US-17 (change us-17-bateria-minima)
 
-Fichero: apps/api/src/routes/bateria.test.ts (el test unitario del validador `bateriaSuficiente` lo escribe el implementador, tareas 1.1/1.2).
+Fichero: apps/api/src/routes/bateria.test.ts. El test unitario `bateriaSuficiente` está en apps/api/src/domain/bateria.test.ts (tareas 1.1/1.2) y lo escribió el probador tras la implementación, no el implementador (ver nota al final).
 
 | Criterio | Test | Resultado en rojo |
 |---|---|---|
